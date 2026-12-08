@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#fafafa">
 <title>Mi rutina</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="apple-touch-icon" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -22,6 +24,10 @@
     min-height:100vh;padding:40px 16px;display:flex;align-items:center;justify-content:center;
   }
   .wrap{width:100%;max-width:480px}
+  .brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+  .brand img{width:56px;height:56px;border-radius:18px;box-shadow:var(--shadow)}
+  .brand span{font-size:1.5rem;font-weight:800;letter-spacing:-.3px;line-height:1}
+  .brand small{display:block;font-size:.85rem;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:2px}
   .eyebrow{display:inline-block;font-size:.8rem;font-weight:700;color:var(--herb);background:var(--herb-wash);padding:3px 12px;border-radius:999px;margin-bottom:10px}
   h1{font-size:2.3rem;line-height:1.1;font-weight:800;letter-spacing:-.3px}
   h1 em{font-style:normal;color:var(--herb)}
@@ -48,6 +54,10 @@
 </head>
 <body>
 <main class="wrap">
+  <div class="brand">
+    <img src="logo.svg" alt="">
+    <span>Mi rutina<small>Entreno y comida sana</small></span>
+  </div>
   <div class="eyebrow">Hola Martina</div>
   <h1>¿Qué elegís <em>hoy</em>?</h1>
 
