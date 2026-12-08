@@ -1,0 +1,316 @@
+// Registro de comidas: tildar, anotar cambios y ver el resumen semanal.
+(function () {
+  const KEY = "dieta-registro-v1";
+  const PERSONAS = ["Ella", "Él"];
+  const ESTADOS = {
+    hecha: { label: "✓ La hice", tag: "Hecha" },
+    cambiada: { label: "↺ Otra cosa", tag: "Cambiada" },
+    salteada: { label: "✕ No la hice", tag: "No la hice" },
+  };
+
+  // ---------- estado guardado ----------
+  // store = { persona, semana, semanas: { [semanaId]: { [persona]: { [diaId]: { m: [{s, n}], obj } } } } }
+  let store = load();
+  let tab = null; // id del día o "resumen"
+
+  function load() {
+    try {
+      const s = JSON.parse(localStorage.getItem(KEY));
+      if (s && s.semanas) return s;
+    } catch (e) { /* almacenamiento no disponible */ }
+    return { persona: 0, semana: SEMANAS[0].id, semanas: {} };
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(store)); }
+    catch (e) { toast("No se pudo guardar en este navegador"); }
+  }
+
+  const semana = () => SEMANAS.find((w) => w.id === store.semana) || SEMANAS[0];
+
+  function diaReg(p, diaId) {
+    const w = (store.semanas[semana().id] ||= {});
+    const per = (w[p] ||= {});
+    return (per[diaId] ||= { m: TOMAS.map(() => ({ s: "", n: "" })), obj: false });
+  }
+
+  // ---------- helpers ----------
+  const $ = (s) => document.querySelector(s);
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  function toast(msg) {
+    const t = $("#toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toast.h);
+    toast.h = setTimeout(() => t.classList.remove("show"), 1800);
+  }
+
+  function hoyId() {
+    const map = ["dom", "lun", "mar", "mie", "jue", "vie", "sab"];
+    return map[new Date().getDay()];
+  }
+
+  function stats(p) {
+    const c = { hecha: 0, cambiada: 0, salteada: 0, pendiente: 0, obj: 0, completos: [] };
+    semana().dias.forEach((d) => {
+      const r = diaReg(p, d.id);
+      let registradas = 0;
+      r.m.forEach((m) => {
+        if (m.s) { c[m.s]++; registradas++; } else c.pendiente++;
+      });
+      if (r.obj) c.obj++;
+      c.completos.push(registradas === TOMAS.length);
+    });
+    c.total = semana().dias.length * TOMAS.length;
+    c.pct = Math.round((c.hecha / c.total) * 100);
+    return c;
+  }
+
+  // ---------- render ----------
+  function renderHeader() {
+    const sel = $("#semana");
+    sel.innerHTML = SEMANAS.map((w) => `<option value="${w.id}">${esc(w.nombre)}</option>`).join("");
+    sel.value = semana().id;
+
+    document.querySelectorAll(".person").forEach((b) => {
+      const on = Number(b.dataset.p) === store.persona;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on);
+    });
+
+    const c = stats(store.persona);
+    $("#pct").textContent = c.pct + "%";
+    $("#cnt").textContent = `${c.total - c.pendiente}/${c.total}`;
+    $("#dots").innerHTML = semana().dias
+      .map((d, i) => `<span class="dot ${c.completos[i] ? "on" : ""}" title="${d.nombre}">${d.corto[0]}</span>`)
+      .join("");
+  }
+
+  function renderTabs() {
+    const hoy = hoyId();
+    $("#tabs").innerHTML =
+      semana().dias
+        .map((d) => `<button class="tab ${tab === d.id ? "active" : ""} ${d.id === hoy ? "today" : ""}" data-t="${d.id}">${d.corto}</button>`)
+        .join("") +
+      `<button class="tab summary ${tab === "resumen" ? "active" : ""}" data-t="resumen">Resumen</button>`;
+  }
+
+  function renderDia(d) {
+    const p = store.persona;
+    const r = diaReg(p, d.id);
+    let html = `
+      <div class="day-head">
+        <h2>${d.nombre}</h2>
+        ${d.especial ? `<span class="badge">${esc(d.especial)}</span>` : ""}
+      </div>
+      <label class="goal">
+        <input type="checkbox" class="chk" id="obj" ${r.obj ? "checked" : ""}>
+        <span><span class="k">Objetivo del día</span><br>${esc(d.objetivo)}</span>
+      </label>`;
+
+    d.comidas.forEach((par, i) => {
+      const m = r.m[i];
+      const placeholder =
+        m.s === "cambiada" ? "¿Qué comiste en su lugar?" :
+        m.s === "salteada" ? "¿Por qué? (opcional)" : "Nota (opcional)";
+      html += `
+        <section class="meal ${m.s}" data-i="${i}">
+          <div class="meal-top">
+            <span class="meal-name">${TOMAS[i]}</span>
+            <span class="state">${m.s ? ESTADOS[m.s].tag : ""}</span>
+          </div>
+          <p class="meal-plan">${esc(par[p])}</p>
+          <div class="actions">
+            ${Object.keys(ESTADOS)
+              .map((s) => `<button class="act ${m.s === s ? "on" : ""}" data-s="${s}">${ESTADOS[s].label}</button>`)
+              .join("")}
+          </div>
+          ${m.s && m.s !== "hecha" || m.n
+            ? `<textarea class="note" rows="2" placeholder="${placeholder}">${esc(m.n)}</textarea>`
+            : ""}
+        </section>`;
+    });
+    return html;
+  }
+
+  function renderResumen() {
+    const w = semana();
+    let html = `<div class="day-head"><h2>Resumen · ${esc(w.nombre)}</h2></div>`;
+
+    PERSONAS.forEach((nombre, p) => {
+      const c = stats(p);
+      html += `
+        <div class="card">
+          <h3>${nombre} · ${c.pct}% del plan</h3>
+          <div class="kpis">
+            <div class="kpi g"><b>${c.hecha}</b><span>Hechas</span></div>
+            <div class="kpi s"><b>${c.cambiada}</b><span>Cambiadas</span></div>
+            <div class="kpi x"><b>${c.salteada}</b><span>No hechas</span></div>
+            <div class="kpi p"><b>${c.pendiente}</b><span>Sin anotar</span></div>
+          </div>
+        </div>`;
+    });
+
+    // tabla por día, ambas personas
+    html += `<div class="card"><h3>Día por día</h3><table>
+      <thead><tr><th>Día</th><th>Ella</th><th>Él</th><th>Objetivo</th></tr></thead><tbody>`;
+    w.dias.forEach((d) => {
+      const celdas = PERSONAS.map((_, p) => {
+        const r = diaReg(p, d.id);
+        const h = r.m.filter((m) => m.s === "hecha").length;
+        const pct = Math.round((h / TOMAS.length) * 100);
+        return `<td>${h}/${TOMAS.length}<div class="bar"><i style="width:${pct}%"></i></div></td>`;
+      }).join("");
+      const obj = PERSONAS.map((n, p) => (diaReg(p, d.id).obj ? "✓" : "–")).join(" · ");
+      html += `<tr><td>${d.nombre}</td>${celdas}<td>${obj}</td></tr>`;
+    });
+    html += `</tbody></table></div>`;
+
+    // cambios y comidas no hechas
+    PERSONAS.forEach((nombre, p) => {
+      const items = [];
+      w.dias.forEach((d) => {
+        diaReg(p, d.id).m.forEach((m, i) => {
+          if (m.s === "cambiada" || m.s === "salteada" || (m.s === "hecha" && m.n)) {
+            items.push({ d, i, m });
+          }
+        });
+      });
+      html += `<div class="card"><h3>Cambios y notas · ${nombre}</h3>`;
+      if (!items.length) {
+        html += `<p class="empty">Sin cambios anotados.</p>`;
+      } else {
+        html += `<ul class="log">` + items.map(({ d, i, m }) => `
+          <li>
+            <div class="when">${d.nombre} · ${TOMAS[i]}</div>
+            ${m.s === "cambiada"
+              ? `<span class="what">Comió: ${esc(m.n || "(sin detalle)")}</span>`
+              : m.s === "salteada"
+              ? `<span class="skip">No la hizo${m.n ? ": " + esc(m.n) : ""}</span>`
+              : `<span>Nota: ${esc(m.n)}</span>`}
+          </li>`).join("") + `</ul>`;
+      }
+      html += `</div>`;
+    });
+
+    html += `<button class="copy" id="copy">Copiar resumen para mandar</button>`;
+    return html;
+  }
+
+  function textoResumen() {
+    const w = semana();
+    const lines = [`Resumen ${w.nombre}`, ""];
+    PERSONAS.forEach((nombre, p) => {
+      const c = stats(p);
+      lines.push(`${nombre}: ${c.pct}% del plan · ${c.hecha} hechas · ${c.cambiada} cambiadas · ${c.salteada} no hechas · objetivos ${c.obj}/${w.dias.length}`);
+      w.dias.forEach((d) => {
+        diaReg(p, d.id).m.forEach((m, i) => {
+          if (m.s === "cambiada") lines.push(`- ${d.nombre} ${TOMAS[i]}: comió ${m.n || "otra cosa"}`);
+          if (m.s === "salteada") lines.push(`- ${d.nombre} ${TOMAS[i]}: no la hizo${m.n ? " (" + m.n + ")" : ""}`);
+        });
+      });
+      lines.push("");
+    });
+    return lines.join("\n").trim();
+  }
+
+  function render() {
+    renderHeader();
+    renderTabs();
+    const d = semana().dias.find((x) => x.id === tab);
+    $("#view").innerHTML = d ? renderDia(d) : renderResumen();
+  }
+
+  // ---------- eventos ----------
+  document.addEventListener("click", (e) => {
+    const person = e.target.closest(".person");
+    if (person) { store.persona = Number(person.dataset.p); save(); render(); return; }
+
+    const t = e.target.closest(".tab");
+    if (t) { tab = t.dataset.t; render(); window.scrollTo({ top: $("#tabs").offsetTop - 4, behavior: "smooth" }); return; }
+
+    const act = e.target.closest(".act");
+    if (act) {
+      const i = Number(act.closest(".meal").dataset.i);
+      const m = diaReg(store.persona, tab).m[i];
+      m.s = m.s === act.dataset.s ? "" : act.dataset.s;
+      save();
+      render();
+      if (m.s === "cambiada") {
+        const ta = document.querySelector(`.meal[data-i="${i}"] .note`);
+        if (ta) ta.focus();
+      }
+      return;
+    }
+
+    if (e.target.id === "copy") {
+      const txt = textoResumen();
+      (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject())
+        .then(() => toast("Resumen copiado"))
+        .catch(() => { window.prompt("Copiá el resumen:", txt); });
+    }
+  });
+
+  document.addEventListener("change", (e) => {
+    if (e.target.id === "obj") {
+      diaReg(store.persona, tab).obj = e.target.checked;
+      save();
+      renderHeader();
+    }
+    if (e.target.id === "semana") {
+      store.semana = e.target.value;
+      save();
+      render();
+    }
+  });
+
+  document.addEventListener("input", (e) => {
+    if (e.target.classList.contains("note")) {
+      const i = Number(e.target.closest(".meal").dataset.i);
+      diaReg(store.persona, tab).m[i].n = e.target.value;
+      save();
+    }
+  });
+
+  // respaldo
+  $("#export").addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(store, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `dieta-respaldo-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+  $("#import").addEventListener("click", () => $("#importFile").click());
+  $("#importFile").addEventListener("change", async (e) => {
+    const f = e.target.files[0];
+    if (!f) return;
+    try {
+      const data = JSON.parse(await f.text());
+      if (!data.semanas) throw new Error();
+      store = data;
+      save();
+      render();
+      toast("Respaldo cargado");
+    } catch (err) {
+      toast("Ese archivo no es un respaldo válido");
+    }
+    e.target.value = "";
+  });
+  $("#reset").addEventListener("click", () => {
+    if (!confirm(`¿Borrar todo lo anotado en ${semana().nombre} (de los dos)?`)) return;
+    delete store.semanas[semana().id];
+    save();
+    render();
+    toast("Semana en blanco");
+  });
+
+  // reemplazos
+  $("#swaps").innerHTML = REEMPLAZOS
+    .map(([a, b]) => `<li>${esc(a)} → <span>${esc(b)}</span></li>`)
+    .join("");
+
+  // inicio: abre en el día de hoy
+  tab = semana().dias.some((d) => d.id === hoyId()) ? hoyId() : semana().dias[0].id;
+  render();
+})();

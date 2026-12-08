@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi rutina · Comidas de la semana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="home" href="../index.html">← Inicio</a>
+    <div class="eyebrow">Dieta · low FODMAP</div>
+    <h1>Comidas de <em>la semana</em></h1>
+    <p class="sub">Tildá lo que comiste. Si comiste otra cosa, anotala. Al final, mirá el resumen.</p>
+
+    <label class="weekpick">Semana
+      <select id="semana"></select>
+    </label>
+
+    <div class="people" role="tablist" aria-label="Persona">
+      <button class="person" data-p="0" role="tab">Ella</button>
+      <button class="person" data-p="1" role="tab">Él</button>
+    </div>
+
+    <div class="streak">
+      <div class="block"><span class="num" id="pct">0%</span><span class="lbl">Plan cumplido</span></div>
+      <div class="block"><span class="num small" id="cnt">0/49</span><span class="lbl">Comidas registradas</span></div>
+      <div class="week">
+        <div class="dots" id="dots"></div>
+        <span class="cap">Días completos</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs"></nav>
+
+  <main id="view"></main>
+
+  <details class="tip">
+    <summary><b>Reemplazos low FODMAP</b></summary>
+    <ul class="swaps" id="swaps"></ul>
+  </details>
+
+  <footer class="foot">
+    <div class="backup">
+      <button id="export">Descargar respaldo</button>
+      <button id="import">Cargar respaldo</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </div>
+    <button class="danger" id="reset">Borrar el registro de esta semana</button>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
