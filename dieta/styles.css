@@ -165,3 +165,5 @@ td:first-child,th:first-child{text-align:left}
   .week{margin-left:0;align-items:flex-start}
   .kpis{grid-template-columns:repeat(2,1fr)}
 }
+.goal.extra{cursor:default;border-left-color:var(--coral)}
+.goal.extra .k{color:var(--coral)}

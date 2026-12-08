@@ -106,7 +106,10 @@
       <label class="goal">
         <input type="checkbox" class="chk" id="obj" ${r.obj ? "checked" : ""}>
         <span><span class="k">Objetivo del día</span><br>${esc(d.objetivo)}</span>
-      </label>`;
+      </label>
+      <div class="goal extra">
+        <span><span class="k">Si hoy entrenás · pancakes</span><br>${esc(PANCAKES[p])}</span>
+      </div>`;
 
     d.comidas.forEach((par, i) => {
       const m = r.m[i];

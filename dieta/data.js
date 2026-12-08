@@ -141,3 +141,11 @@ const REEMPLAZOS = [
   ["Golosinas y mermeladas sin azúcar", "Sin polioles (sorbitol, maltitol, xilitol)"],
   ["Té de manzanilla", "Té verde, negro suave, menta o jengibre"],
 ];
+
+// Pancakes Granger para los días de entreno (reemplazan el pan del desayuno o la merienda).
+const PANCAKES = [
+  // Ella: solo los salados (avena y quinoa). Los keto tienen inulina y cajú: no van con SIBO.
+  "Salados (avena y quinoa): 2 cdas (25 g) en vez de 1 rebanada de pan + queso untable y 1 feta de jamón, o 1 huevo. Empezá con media porción por la lactosa.",
+  // Él: salados o keto.
+  "Salados: 4 cdas (50 g) en vez de 2 rebanadas de pan + 2 fetas de jamón y queso, o 2 huevos. Keto de vainilla: 4 cdas (50 g) + 2 huevos, o con yogur y frutillas. Si los keto le dan gases, volver a los salados.",
+];
