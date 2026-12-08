@@ -15,6 +15,7 @@
     fruta: svg('<path d="M12 7c-3-2-8-1-8 5 0 4 3 8 5 8 1.2 0 1.8-.6 3-.6s1.8.6 3 .6c2 0 5-4 5-8 0-6-5-7-8-5Z"/><path d="M12 7c0-2 1-3.5 3-4"/>'),
     plato: svg('<circle cx="12" cy="13" r="6.5"/><circle cx="12" cy="13" r="3"/><path d="M3 4v5a1.5 1.5 0 0 0 1.5 1.5M3 4v16M21 4c-1.5 1-2 3-2 6h2v10"/>'),
     luna: svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>'),
+    libro: svg('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/>'),
     rayo: svg('<path d="M13 2.5 5 13.5h6l-1 8 8-11h-6Z"/>'),
   };
   const ICONO_TOMA = ["taza", "fruta", "plato", "fruta", "taza", "fruta", "luna"];
@@ -23,6 +24,20 @@
   function textoComida(p, d, i, m) {
     if (entrena(p, d.id) && i === ENTRENO.toma && m.v !== "normal") return ENTRENO.merienda[p];
     return d.comidas[i][p];
+  }
+
+  function recetaHTML(diaId, i) {
+    const r = RECETAS[`${diaId}-${i}`];
+    if (!r) return "";
+    return `
+      <details class="receta">
+        <summary>${ICONOS.libro}Receta: ${esc(r.titulo)}</summary>
+        <h4>Ingredientes</h4>
+        <ul>${r.ingredientes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        <h4>Preparación</h4>
+        <ol>${r.pasos.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
+        ${r.nota ? `<p class="receta-nota">${esc(r.nota)}</p>` : ""}
+      </details>`;
   }
 
   // ---------- estado guardado ----------
@@ -152,6 +167,7 @@ ${entrena(p, d.id) ? `
               .map((s) => `<button class="act ${m.s === s ? "on" : ""}" data-s="${s}">${ESTADOS[s].label}</button>`)
               .join("")}
           </div>
+          ${recetaHTML(d.id, i)}
           ${m.s && m.s !== "hecha" || m.n
             ? `<textarea class="note" rows="2" placeholder="${placeholder}">${esc(m.n)}</textarea>`
             : ""}
@@ -341,6 +357,11 @@ ${entrena(p, d.id) ? `
     render();
     toast("Semana en blanco");
   });
+
+  // básicos
+  $("#basicos").innerHTML = BASICOS
+    .map((b) => `<div class="basico"><h4>${esc(b.titulo)}</h4><p>${esc(b.texto)}</p></div>`)
+    .join("");
 
   // reemplazos
   $("#swaps").innerHTML = REEMPLAZOS
