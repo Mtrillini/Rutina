@@ -3,10 +3,27 @@
   const KEY = "dieta-registro-v1";
   const PERSONAS = ["Ella", "Él"];
   const ESTADOS = {
-    hecha: { label: "✓ La hice", tag: "Hecha" },
-    cambiada: { label: "↺ Otra cosa", tag: "Cambiada" },
-    salteada: { label: "✕ No la hice", tag: "No la hice" },
+    hecha: { label: "La hice", tag: "Hecha" },
+    cambiada: { label: "Otra cosa", tag: "Cambiada" },
+    salteada: { label: "No la hice", tag: "No la hice" },
   };
+
+  // Íconos de línea (mismo estilo que Alacena: 24x24, trazo 1.9, puntas redondas)
+  const svg = (d) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const ICONOS = {
+    taza: svg('<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1 1 1.5 1 2.5M12 3.5c0 1 1 1.5 1 2.5"/>'),
+    fruta: svg('<path d="M12 7c-3-2-8-1-8 5 0 4 3 8 5 8 1.2 0 1.8-.6 3-.6s1.8.6 3 .6c2 0 5-4 5-8 0-6-5-7-8-5Z"/><path d="M12 7c0-2 1-3.5 3-4"/>'),
+    plato: svg('<circle cx="12" cy="13" r="6.5"/><circle cx="12" cy="13" r="3"/><path d="M3 4v5a1.5 1.5 0 0 0 1.5 1.5M3 4v16M21 4c-1.5 1-2 3-2 6h2v10"/>'),
+    luna: svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>'),
+    rayo: svg('<path d="M13 2.5 5 13.5h6l-1 8 8-11h-6Z"/>'),
+  };
+  const ICONO_TOMA = ["taza", "fruta", "plato", "fruta", "taza", "fruta", "luna"];
+
+  const entrena = (p, diaId) => ENTRENO.dias[p].includes(diaId);
+  function textoComida(p, d, i, m) {
+    if (entrena(p, d.id) && i === ENTRENO.toma && m.v !== "normal") return ENTRENO.merienda[p];
+    return d.comidas[i][p];
+  }
 
   // ---------- estado guardado ----------
   // store = { persona, semana, semanas: { [semanaId]: { [persona]: { [diaId]: { m: [{s, n}], obj } } } } }
@@ -107,9 +124,11 @@
         <input type="checkbox" class="chk" id="obj" ${r.obj ? "checked" : ""}>
         <span><span class="k">Objetivo del día</span><br>${esc(d.objetivo)}</span>
       </label>
+${entrena(p, d.id) ? `
       <div class="goal extra">
-        <span><span class="k">Si hoy entrenás · pancakes</span><br>${esc(PANCAKES[p])}</span>
-      </div>`;
+        ${ICONOS.rayo}
+        <span><span class="k">Hoy ${p ? "entrena él" : "entrenás"}</span><br>La merienda es la versión de entreno. Si no ${p ? "fue" : "fuiste"}, elegí la normal.</span>
+      </div>` : ""}`;
 
     d.comidas.forEach((par, i) => {
       const m = r.m[i];
@@ -119,10 +138,15 @@
       html += `
         <section class="meal ${m.s}" data-i="${i}">
           <div class="meal-top">
-            <span class="meal-name">${TOMAS[i]}</span>
+            <span class="meal-name">${ICONOS[ICONO_TOMA[i]]}${TOMAS[i]}</span>
             <span class="state">${m.s ? ESTADOS[m.s].tag : ""}</span>
           </div>
-          <p class="meal-plan">${esc(par[p])}</p>
+          ${entrena(p, d.id) && i === ENTRENO.toma ? `
+          <div class="variant">
+            <button class="var ${m.v !== "normal" ? "on" : ""}" data-v="entreno">${ICONOS.rayo}Fui a entrenar</button>
+            <button class="var ${m.v === "normal" ? "on" : ""}" data-v="normal">No fui</button>
+          </div>` : ""}
+          <p class="meal-plan">${esc(textoComida(p, d, i, m))}</p>
           <div class="actions">
             ${Object.keys(ESTADOS)
               .map((s) => `<button class="act ${m.s === s ? "on" : ""}" data-s="${s}">${ESTADOS[s].label}</button>`)
@@ -210,6 +234,7 @@
         diaReg(p, d.id).m.forEach((m, i) => {
           if (m.s === "cambiada") lines.push(`- ${d.nombre} ${TOMAS[i]}: comió ${m.n || "otra cosa"}`);
           if (m.s === "salteada") lines.push(`- ${d.nombre} ${TOMAS[i]}: no la hizo${m.n ? " (" + m.n + ")" : ""}`);
+          if (entrena(p, d.id) && i === ENTRENO.toma && m.v === "normal") lines.push(`- ${d.nombre}: no fue a entrenar`);
         });
       });
       lines.push("");
@@ -231,6 +256,15 @@
 
     const t = e.target.closest(".tab");
     if (t) { tab = t.dataset.t; render(); window.scrollTo({ top: $("#tabs").offsetTop - 4, behavior: "smooth" }); return; }
+
+    const v = e.target.closest(".var");
+    if (v) {
+      const i = Number(v.closest(".meal").dataset.i);
+      diaReg(store.persona, tab).m[i].v = v.dataset.v;
+      save();
+      render();
+      return;
+    }
 
     const act = e.target.closest(".act");
     if (act) {

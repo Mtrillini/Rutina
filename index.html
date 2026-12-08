@@ -3,42 +3,47 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fafafa">
 <title>Mi rutina</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#17111A; --bg2:#1F1622; --surface:#261A2B; --line:#3A2A42;
-    --coral:#FF7E6B; --gold:#F5C36B; --text:#F6EFEA; --muted:#B6A4BD; --muted-2:#7E6C87;
-    --radius:20px; --shadow:0 10px 30px rgba(0,0,0,.35);
+    --bg:#fafafa; --surface:#ffffff; --surface-2:#f3f4f6; --line:#d1d5db;
+    --ink:#111111; --muted:#6b7280;
+    --herb:#0e7a43; --herb-wash:#e6f4ec; --orange:#ff8a00; --orange-dark:#e67c00; --orange-wash:#fff3e0;
+    --shadow:0 4px 12px rgba(16,24,40,.08); --shadow-lg:0 8px 24px rgba(16,24,40,.12);
+    --ease:cubic-bezier(.22,1,.36,1);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{
-    background:
-      radial-gradient(1200px 500px at 15% -10%, rgba(255,126,107,.10), transparent 60%),
-      radial-gradient(1000px 480px at 100% 0%, rgba(245,195,107,.07), transparent 55%),
-      var(--bg);
-    color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.5;
+    background:var(--bg);color:var(--ink);font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;line-height:1.45;
     min-height:100vh;padding:40px 16px;display:flex;align-items:center;justify-content:center;
   }
-  .wrap{width:100%;max-width:520px}
-  .eyebrow{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--coral);font-weight:600;margin-bottom:6px}
-  h1{font-family:'Fraunces',serif;font-weight:900;font-size:2.6rem;line-height:1.02;letter-spacing:-.01em}
-  h1 em{font-style:italic;color:var(--gold);font-weight:600}
-  .choices{display:grid;gap:14px;margin-top:28px}
+  .wrap{width:100%;max-width:480px}
+  .eyebrow{display:inline-block;font-size:.8rem;font-weight:700;color:var(--herb);background:var(--herb-wash);padding:3px 12px;border-radius:999px;margin-bottom:10px}
+  h1{font-size:2.3rem;line-height:1.1;font-weight:800;letter-spacing:-.3px}
+  h1 em{font-style:normal;color:var(--herb)}
+  .choices{display:grid;gap:12px;margin-top:24px}
   .choice{
-    display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--text);
-    background:linear-gradient(160deg,var(--surface),var(--bg2));border:1px solid var(--line);
-    border-radius:var(--radius);padding:22px 20px;box-shadow:var(--shadow);
-    transition:border-color .15s, transform .15s;
+    display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);
+    transition:transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease);
   }
-  .choice:hover{border-color:var(--coral);transform:translateY(-2px)}
-  .choice:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-  .icon{width:52px;height:52px;flex:0 0 52px;border-radius:16px;display:grid;place-items:center;font-size:1.6rem;background:var(--bg)}
-  .choice h2{font-family:'Fraunces',serif;font-weight:600;font-size:1.4rem;line-height:1.1}
-  .choice p{color:var(--muted);font-size:.88rem}
-  .arrow{margin-left:auto;color:var(--muted-2);font-size:1.3rem}
+  .choice:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .choice:active{transform:scale(.98)}
+  .choice:focus-visible{outline:2px solid var(--herb);outline-offset:3px}
+  .icon{width:56px;height:56px;flex:0 0 56px;border-radius:16px;display:grid;place-items:center}
+  .icon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .rutina .icon{background:var(--orange-wash);color:var(--orange-dark)}
+  .rutina:hover{border-color:var(--orange)}
+  .dieta .icon{background:var(--herb-wash);color:var(--herb)}
+  .dieta:hover{border-color:var(--herb)}
+  .choice h2{font-size:1.4rem;font-weight:700;line-height:1.1}
+  .choice p{color:var(--muted);font-size:.95rem}
+  .arrow{margin-left:auto;color:var(--muted)}
+  .arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
@@ -47,15 +52,19 @@
   <h1>¿Qué elegís <em>hoy</em>?</h1>
 
   <nav class="choices">
-    <a class="choice" href="rutina/index.html">
-      <span class="icon" aria-hidden="true">🏋️</span>
+    <a class="choice rutina" href="rutina/index.html">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>
+      </span>
       <span><h2>Rutina</h2><p>Entrenamiento y pesos</p></span>
-      <span class="arrow" aria-hidden="true">→</span>
+      <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
     </a>
-    <a class="choice" href="dieta/index.html">
-      <span class="icon" aria-hidden="true">🥗</span>
+    <a class="choice dieta" href="dieta/index.html">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19 13 11"/></svg>
+      </span>
       <span><h2>Dieta</h2><p>Plan de la semana y registro de comidas</p></span>
-      <span class="arrow" aria-hidden="true">→</span>
+      <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
     </a>
   </nav>
 </main>
