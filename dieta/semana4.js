@@ -81,7 +81,7 @@ const SEMANA_4 = [
     comidas: [
       ["Infusión con leche + 2 rieras con queso untable, canela y edulcorante + 1 feta de queso"],
       ["1 feta de jamón y 1 de queso"],
-      ["Caldo + hamburguesa casera de carne (120 g) a la parrilla con salsa criolla + verduras grilladas + ensalada + 3 frutillas"],
+      ["Caldo + churrasco (120 g) con salsa criolla + verduras grilladas + ensalada + 3 frutillas"],
       ["Heladito casero de frutilla"],
       ["Infusión con leche + pavlova de claras con yogur deslactosado y frutillas"],
       ["½ banana firme"],
@@ -143,7 +143,7 @@ const RECETAS_4 = {
   "mar-6": {
     titulo: "Pan de carne relleno",
     ingredientes: [
-      "450 g de carne picada magra (salen 4 porciones: 1 para hoy, 1 para el domingo y 2 al freezer)",
+      "450 g de carne picada magra (salen 4 porciones: vos comés 1, unos 120 g; el resto al freezer)",
       "1 cda de aceite de ajo (en vez de 2 dientes de ajo)",
       "2 cdas de perejil, 1 cdita de pimentón, sal y pimienta",
       "Relleno: queso por salud light, albahaca y tomate en cubitos",
@@ -153,7 +153,7 @@ const RECETAS_4 = {
       "Dividí en porciones, aplanalas, poné el relleno en el centro y cerrá formando panes chicos.",
       "Horno medio, sobre hoja teflonada, 25 a 30 minutos.",
     ],
-    nota: "Separá 120 g de la carne cruda, formá una hamburguesa y guardala en la heladera para el almuerzo del domingo (o freezala). Opción fácil: hamburguesa casera con queso por salud arriba + ensalada.",
+    nota: "Opción fácil: hamburguesa casera con queso por salud arriba + ensalada.",
   },
   "mie-0": {
     titulo: "Pan de leche",
@@ -321,19 +321,19 @@ const RECETAS_4 = {
     nota: "El papel de arroz es apto low FODMAP (30 a 35 kcal la hoja).",
   },
   "dom-2": {
-    titulo: "Hamburguesa casera con salsa criolla",
+    titulo: "Churrasco con salsa criolla",
     ingredientes: [
-      "La hamburguesa de 120 g que separaste el martes de la carne picada",
+      "1 churrasco de 120 g",
       "Salsa: morrones de colores y tomate en cubitos, lo verde del verdeo, vinagre de manzana, limón, 1 cdita de aceite de oliva, perejil y cilantro",
       "Verduras para grillar: zapallito, morrón y zapallo",
       "Ensalada de zanahoria y rúcula",
     ],
     pasos: [
-      "Cociná la hamburguesa a la parrilla o a la plancha, 4 a 5 minutos por lado.",
+      "Cociná el churrasco a la parrilla o en plancha bien caliente, 3 a 4 minutos por lado.",
       "Mezclá las verduras de la salsa y aliñalas justo antes de servir.",
       "Grillá las verduras y armá la ensalada.",
     ],
-    nota: "Reemplaza la picaña porque no tenés. Si no separaste la carne el martes, usá 120 g de pechuga a la parrilla.",
+    nota: "Reemplaza la picaña. Pesá el churrasco: 120 g es la porción del PDF para menos de 75 kg.",
   },
   "dom-4": {
     titulo: "Pavlova liviana",
