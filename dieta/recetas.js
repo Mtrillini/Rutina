@@ -243,6 +243,10 @@ const RECETAS = {
 // Preparaciones que se usan en varias recetas.
 const BASICOS = [
   {
+    titulo: "Salsa de yogur (para carnes, pescado y ensaladas)",
+    texto: "Mezclá 1 yogur natural deslactosado sin azúcar con jugo de ½ limón, perejil o ciboulette picados, lo verde de 1 verdeo, sal, pimienta y 1 cdita de aceite de oliva (o de ajo). Para aderezo de ensalada, aflojala con un chorrito de agua. Dura 3 días en la heladera.",
+  },
+  {
     titulo: "Caldo casero sin cebolla ni ajo",
     texto: "Herví 1,5 litros de agua con 2 zanahorias, 1 trozo de zapallo, la parte verde de 1 puerro y de 2 verdeos, perejil, laurel y sal, durante 40 minutos. Colalo. Dura 4 días en la heladera o se puede freezar.",
   },

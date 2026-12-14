@@ -11,7 +11,7 @@ const SEMANA_4 = [
       ["5 tomates cherry + 1 huevo duro"],
       ["Caldo + rolls de huevo rellenos de queso en hebras, rúcula, tomate y zanahoria + 1 kiwi"],
       ["10 frutillas"],
-      ["Infusión con leche + yogur deslactosado + chips de banana firme con canela (½ banana)"],
+      ["Infusión con leche + 1 huevo duro + chips de banana firme con canela (½ banana)"],
       ["Tiras de zanahoria con dip de queso untable y verdeo"],
       ["Caldo + frittata de verduras al horno (2 huevos + 1 clara) + gelatina light"],
     ],
@@ -20,22 +20,22 @@ const SEMANA_4 = [
     id: "mar", corto: "Mar", nombre: "Martes", especial: "", objetivo: "Collage",
     comidas: [
       ["Infusión con leche + 2 rieras con queso untable, canela y edulcorante + 1 feta de queso"],
-      ["Yogur deslactosado con chía (pudding)"],
+      ["30 g de queso por salud"],
       ["Caldo + ensalada de 5 componentes con 1 lata de atún al natural + gelatina light"],
       ["10 almendras + líquido"],
       ["Infusión con leche + 2 rieras con queso untable + 1 feta de jamón + tomate"],
       ["1 porción de gelatina light de frutilla"],
-      ["Caldo + pan de carne relleno (120 g) + ensalada + 1 kiwi"],
+      ["Caldo + pan de carne relleno (120 g) con salsa de yogur + ensalada + 1 kiwi"],
     ],
   },
   {
     id: "mie", corto: "Mié", nombre: "Miércoles", especial: "Día especial HIPER: sin verduras, frutas ni harinas", objetivo: "3x3",
     comidas: [
       ["Infusión con leche + 1 pan de leche con queso untable"],
-      ["Yogur bebible protein (deslactosado)"],
+      ["1 feta de jamón y 1 de queso en rollito"],
       ["Caldo colado + pollo cremoso al limón (120 g) con tortilla de 2 claras y queso + gelatina light"],
       ["Postre light deslactosado con copete de queso untable"],
-      ["Milkshake: 100 cc de leche deslactosada + 1 yogur deslactosado + 2 cdas de gelatina"],
+      ["Infusión con leche + gelatina light con copete de queso untable"],
       ["Infusión con leche + 1 pan de leche con queso untable"],
       ["Caldo colado + rolls de jamón y queso + gelatina light"],
     ],
@@ -43,21 +43,21 @@ const SEMANA_4 = [
   {
     id: "jue", corto: "Jue", nombre: "Jueves", especial: "", objetivo: "Sin picoteos",
     comidas: [
-      ["Yogur protein deslactosado + 10 almendras + ½ banana firme"],
+      ["Infusión con leche + 1 huevo revuelto + 10 almendras + ½ banana firme"],
       ["1 huevo duro"],
       ["Caldo + medallones de atún y zanahoria con 20 g de queso fundido + ensalada + 1 kiwi"],
       ["10 almendras + líquido"],
       ["Postre de chía con leche deslactosada y cacao + 10 frutillas"],
       ["30 g de queso por salud en provoleta con orégano"],
-      ["Caldo + milanesa de merluza al horno + puré de ½ papa + ensalada + ½ banana firme"],
+      ["Caldo + milanesa de merluza al horno con salsa de yogur y limón + puré de ½ papa + ensalada + ½ banana firme"],
     ],
   },
   {
     id: "vie", corto: "Vie", nombre: "Viernes", especial: "Día especial frutas, verduras, leche y pollo", objetivo: "3x3",
     comidas: [
-      ["Infusión con leche + yogur deslactosado + ½ banana firme"],
+      ["Infusión con leche + ½ banana firme + 1 porción de pan de pollo (hacé doble el de la merienda)"],
       ["10 almendras"],
-      ["Caldo + ensalada de 5 componentes con 120 g de pollo grillado + 1 kiwi"],
+      ["Caldo + ensalada de 5 componentes con 120 g de pollo grillado y aderezo de yogur + 1 kiwi"],
       ["Postre light deslactosado + líquido"],
       ["Licuado de 5 frutillas, zanahoria y espinaca + pan de pollo con verduras"],
       ["Café con leche deslactosada"],
@@ -83,7 +83,7 @@ const SEMANA_4 = [
       ["1 feta de jamón y 1 de queso"],
       ["Caldo + churrasco (120 g) con salsa criolla + verduras grilladas + ensalada + 3 frutillas"],
       ["Heladito casero de frutilla"],
-      ["Infusión con leche + pavlova de claras con yogur deslactosado y frutillas"],
+      ["Infusión con leche + pavlova de claras con queso untable y frutillas"],
       ["½ banana firme"],
       ["Caldo + 2 tartitas de papel de arroz (o el arrollado que sobró) + ensalada + té de menta o verde"],
     ],
@@ -178,11 +178,6 @@ const RECETAS_4 = {
       "Aparte, volcá las claras en la sartén, poné el queso encima, doblá y cociná 1 minuto.",
     ],
     nota: "Reemplaza el pollo a la mostaza porque no tenés mostaza. Día HIPER: sin verduras ni frutas. Opción fácil: atún + huevo duro.",
-  },
-  "mie-4": {
-    titulo: "Milkshake",
-    ingredientes: ["100 cc de leche deslactosada", "1 yogur deslactosado", "2 cdas de gelatina light preparada"],
-    pasos: ["Procesá todo hasta que quede espumoso."],
   },
   "mie-6": {
     titulo: "Rolls de jamón",
@@ -337,13 +332,13 @@ const RECETAS_4 = {
   },
   "dom-4": {
     titulo: "Pavlova liviana",
-    ingredientes: ["2 claras", "Edulcorante apto para horno (sucralosa)", "1 yogur deslactosado firme", "5 frutillas"],
+    ingredientes: ["2 claras", "Edulcorante apto para horno (sucralosa)", "2 cdas de queso untable batido con edulcorante y vainilla", "5 frutillas"],
     pasos: [
       "Batí las claras a punto nieve firme con el edulcorante.",
       "Formá un nido sobre papel manteca y horneá a 100 °C, 1 hora. Dejá enfriar en el horno.",
-      "Rellená con el yogur y las frutillas.",
+      "Rellená con el queso untable y las frutillas.",
     ],
-    nota: "El PDF no trae la receta. Esta la armé sin crema para que tenga más proteína y nada de lactosa.",
+    nota: "El PDF no trae la receta. Esta la armé sin crema ni yogur.",
   },
   "dom-6": {
     titulo: "Tartita de papel de arroz (repetir)",
@@ -364,9 +359,9 @@ SEMANAS.unshift({
     merienda: [
       {
         // Lunes es día de frutas, verduras, leche y huevo: sin pancakes (son de avena).
-        lun: "Infusión con leche + yogur protein deslactosado + 1 huevo duro + chips de banana firme con canela (½ banana)",
+        lun: "Infusión con leche + 1 huevo duro + 1 feta de queso + chips de banana firme con canela (½ banana)",
         // Miércoles es día HIPER: los pancakes (avena) son harina, así que va proteína sin harina.
-        mie: "Milkshake proteico: 100 cc de leche deslactosada + 1 yogur protein deslactosado + 2 cdas de gelatina + 1 huevo duro",
+        mie: "Infusión con leche + 2 huevos duros + 1 feta de jamón + gelatina light",
         jue: "Pancakes salados de avena y quinoa (2 cdas, 25 g) con queso untable y 1 feta de jamón + 10 frutillas",
       },
     ],
