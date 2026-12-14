@@ -200,9 +200,9 @@
 <div class="wrap">
   <header>
     <a class="home" href="../index.html">← Inicio</a>
-    <div class="eyebrow">Vuelta al gym · 3 días</div>
+    <div class="eyebrow">Rutina del lunes</div>
     <h1>Firme y <em>constante</em></h1>
-    <p class="sub">Tren inferior y cadera al frente, brazos, espalda, core y cardio en cada sesión. Anotá el peso de cada serie: se guarda solo y te muestra la vez anterior para ir subiendo de a poco.</p>
+    <p class="sub">Glúteos y piernas. Tildá cada serie cuando la termines. Si cambiás la carga, anotala: se guarda y la próxima vez te muestra la anterior.</p>
 
     <div class="streak">
       <div class="block">
@@ -222,10 +222,6 @@
 
   <nav class="tabs" id="tabs"></nav>
   <main id="dayContent"></main>
-
-  <div class="tip">
-    <b>Arranque suave.</b> Las primeras 1-2 semanas no busques el fallo: técnica prolija, peso conservador. Calentá 8-10 min siempre. Los centímetros de pierna y cadera bajan con déficit calórico sostenido + proteína suficiente; el gym firma la zona y acelera. Los días libres, una caminata larga suma un montón.
-  </div>
 
   <div class="foot">
     <div class="backup">
@@ -253,54 +249,24 @@
 
 <script>
 const RUTINA = {
-  A:{
-    titulo:"Día A",
-    nombre:"Piernas y cadera",
+  L:{
+    titulo:"Lunes",
+    nombre:"Glúteos y piernas",
     ejercicios:[
-      {n:"Sentadilla goblet",   note:"Con mancuerna o barra", s:3, r:"12"},
-      {n:"Peso muerto rumano",  note:"Glúteo e isquios",      s:3, r:"12"},
-      {n:"Estocadas caminando", note:"Por pierna",            s:3, r:"12"},
-      {n:"Hip thrust / puente", note:"Clave para cadera",     s:3, r:"15"},
-      {n:"Abducción de cadera", note:"Máquina o banda · lateral de cadera", s:3, r:"15-20"},
-      {n:"Elevación de gemelos",note:"",                       s:3, r:"15"},
-    ],
-    core:"Plancha 3x30-45s · Dead bug (bicho muerto) 3x10 c/lado",
-    cardio:"20-25 min · cinta inclinada, bici o elíptica a ritmo moderado"
-  },
-  B:{
-    titulo:"Día B",
-    nombre:"Espalda, brazos y hombros",
-    ejercicios:[
-      {n:"Jalón al pecho",        note:"Polea",              s:3, r:"12"},
-      {n:"Remo",                  note:"Máquina o mancuerna",s:3, r:"12"},
-      {n:"Press de hombro",       note:"Mancuernas",         s:3, r:"12"},
-      {n:"Curl de bíceps",        note:"",                   s:3, r:"12"},
-      {n:"Extensión de tríceps",  note:"Polea",              s:3, r:"12"},
-      {n:"Face pull o pájaros",   note:"Postura y hombro posterior", s:3, r:"15"},
-    ],
-    core:"Plancha lateral 3x20-30s c/lado · Crunch 3x15",
-    cardio:"20-25 min · continuo, o intervalos suaves si te copa"
-  },
-  C:{
-    titulo:"Día C",
-    nombre:"Piernas y glúteos + full",
-    ejercicios:[
-      {n:"Prensa de piernas",     note:"",                   s:3, r:"12-15"},
-      {n:"Peso muerto rumano",    note:"O 'buenos días'",    s:3, r:"12"},
-      {n:"Sentadilla búlgara",    note:"Por pierna · glúteo y cadera", s:3, r:"10"},
-      {n:"Patada de glúteo",      note:"Polea o banda · por lado", s:3, r:"15"},
-      {n:"Abductores + aductores",note:"Máquina · cada uno", s:3, r:"15"},
-      {n:"Tren superior liviano", note:"Opcional: un jalón o un press", s:2, r:"12"},
-    ],
-    core:"Plancha 3x40s · Elevación de piernas/rodillas 3x12",
-    cardio:"25-30 min · continuo o intervalos"
+      {n:"Hip thrust en máquina", note:"Como te enseñé el otro día", s:3, r:"8-10", c:"4", u:"ladrillos"},
+      {n:"Sentadilla",            note:"10 kg por lado",             s:4, r:"5",    c:"10", u:"kg x lado"},
+      {n:"Glúteo en máquina",     note:"",                           s:3, r:"15",   c:"20", u:"kg"},
+      {n:"Glúteo en máquina parada", note:"",                        s:3, r:"15",   c:"2", u:"ladrillos"},
+      {n:"Camilla de isquios",    note:"",                           s:2, r:"10",   c:"4", u:"ladrillos"},
+      {n:"Cinta",                 note:"Al final",                   s:1, r:"15 min", c:"15", u:"min"},
+    ]
   }
 };
 
 const KEY="gymtrack_v1";
 const empty={weights:{},prev:{},done:{},history:[]};
 let store=load();
-let activeDay="A";
+let activeDay="L";
 
 function load(){
   try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.weights?s:structuredClone(empty);}
@@ -361,7 +327,7 @@ function renderDay(){
   d.ejercicios.forEach((ex,ei)=>{
     html+=`<div class="ex"><div class="ex-top"><div>
       <div class="ex-name">${ex.n}</div>${ex.note?`<div class="ex-note">${ex.note}</div>`:""}
-      </div><div class="ex-target">${ex.s} × ${ex.r}</div></div><div class="sets">`;
+      </div><div class="ex-target">${ex.s} × ${ex.r}${ex.c?` · ${ex.c} ${ex.u}`:""}</div></div><div class="sets">`;
     for(let si=0;si<ex.s;si++){
       const id=`${activeDay}-${ei}-${si}`;
       const w=store.weights[id]||"";
@@ -369,8 +335,8 @@ function renderDay(){
       const done=store.done[id]?"checked":"";
       html+=`<div class="set${store.done[id]?" done":""}" data-set="${id}">
         <span class="sn">${si+1}</span>
-        <input type="text" inputmode="decimal" placeholder="—" value="${w}" data-w="${id}">
-        <span class="unit">kg</span>
+        <input type="text" inputmode="decimal" placeholder="${ex.c||"—"}" value="${w}" data-w="${id}">
+        <span class="unit">${ex.u||"kg"}</span>
         <span class="prev">${prev?`<b>${prev}</b>`:""}</span>
         <input type="checkbox" class="chk" data-c="${id}" ${done}>
       </div>`;
@@ -378,9 +344,7 @@ function renderDay(){
     html+=`</div></div>`;
   });
 
-  html+=`<div class="extra"><div class="k">Core</div><div class="v">${d.core}</div></div>
-    <div class="extra gold"><div class="k">Cardio</div><div class="v">${d.cardio}</div></div>
-    <button class="finish" id="finishBtn">Finalizar sesión de hoy</button>`;
+  html+=`<button class="finish" id="finishBtn">Finalizar sesión de hoy</button>`;
 
   main.innerHTML=html;
   bind();
