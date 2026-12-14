@@ -362,6 +362,8 @@ SEMANAS.unshift({
     toma: 4,
     merienda: [
       {
+        // Lunes es día de frutas, verduras, leche y huevo: sin pancakes (son de avena).
+        lun: "Infusión con leche + yogur protein deslactosado + 1 huevo duro + chips de banana firme con canela (½ banana)",
         // Miércoles es día HIPER: los pancakes (avena) son harina, así que va proteína sin harina.
         mie: "Milkshake proteico: 100 cc de leche deslactosada + 1 yogur protein deslactosado + 2 cdas de gelatina + 1 huevo duro",
         jue: "Pancakes salados de avena y quinoa (2 cdas, 25 g) con queso untable y 1 feta de jamón + 10 frutillas",
