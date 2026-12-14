@@ -122,7 +122,28 @@ const SEMANA_3 = [
 // Para sumar una semana nueva: copiá el bloque SEMANA_3, cambiale el nombre
 // (por ejemplo SEMANA_4) y agregala al principio de SEMANAS.
 const SEMANAS = [
-  { id: "semana-3", nombre: "Semana 3", dias: SEMANA_3 },
+  {
+    id: "semana-3", nombre: "Semana 3", dias: SEMANA_3,
+    // Pesaje de ella: lunes 7/12 y domingo 13/12. Él no se pesó.
+    pesos: [{ ini: 56.7, fin: 58.3 }, { ini: null, fin: null }],
+    // Cierre anotado el domingo 13/12 a partir del resumen copiado de la app.
+    cierre: [
+      {
+        hechas: 8, cambiadas: 9, salteadas: 24, sinAnotar: 8, objetivos: 0,
+        notas: [
+          "Martes: sin desayuno ni colaciones.",
+          "Miércoles: desayuno de huevo duro y mate; colación con 3 galletitas dietéticas; merienda de entreno con pancake salado y salmón ahumado; cena de caldo de pescado, hamburguesa de salmón y batata.",
+          "Jueves: salmas con queso; almuerzo de carne con barbacoa, puré de calabaza y cherrys; merienda de banana y turrón; cena de lasaña de zucchini con carne.",
+          "Viernes: solo el almuerzo (lasaña de zucchini que sobró).",
+          "Sábado y domingo: no se hizo ninguna comida del plan.",
+        ],
+      },
+      {
+        hechas: 0, cambiadas: 1, salteadas: 1, sinAnotar: 47, objetivos: 0,
+        notas: ["Solo anotó el miércoles: 2 tostadas con 2 huevos y 2 fetas de jamón en el desayuno."],
+      },
+    ],
+  },
 ];
 
 const REEMPLAZOS = [

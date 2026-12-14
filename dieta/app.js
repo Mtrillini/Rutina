@@ -20,14 +20,25 @@
   };
   const ICONO_TOMA = ["taza", "fruta", "plato", "fruta", "taza", "fruta", "luna"];
 
-  const entrena = (p, diaId) => ENTRENO.dias[p].includes(diaId);
-  function textoComida(p, d, i, m) {
-    if (entrena(p, d.id) && i === ENTRENO.toma && m.v !== "normal") return ENTRENO.merienda[p];
-    return d.comidas[i][p];
+  // Cada semana puede traer su propia merienda de entreno; si no, se usa ENTRENO (Semana 3).
+  function entrenoMerienda(p, diaId) {
+    const e = semana().entreno;
+    if (e) return (e.merienda[p] || {})[diaId] || null;
+    return ENTRENO.dias[p].includes(diaId) ? ENTRENO.merienda[p] : null;
   }
+  const tomaEntreno = () => (semana().entreno || ENTRENO).toma;
+  const entrena = (p, diaId) => entrenoMerienda(p, diaId) !== null;
+  function textoComida(p, d, i, m) {
+    if (entrena(p, d.id) && i === tomaEntreno() && m.v !== "normal") return entrenoMerienda(p, d.id);
+    const par = d.comidas[i];
+    return par[p] ?? par[0];
+  }
+  // Quién hace esta semana: por defecto los dos.
+  const personasSemana = () => semana().personas || [0, 1];
+  const persona = () => (personasSemana().includes(store.persona) ? store.persona : personasSemana()[0]);
 
   function recetaHTML(diaId, i) {
-    const r = RECETAS[`${diaId}-${i}`];
+    const r = (semana().recetas || RECETAS)[`${diaId}-${i}`];
     if (!r) return "";
     return `
       <details class="receta">
@@ -104,13 +115,15 @@
     sel.innerHTML = SEMANAS.map((w) => `<option value="${w.id}">${esc(w.nombre)}</option>`).join("");
     sel.value = semana().id;
 
+    const solo = personasSemana().length === 1;
+    $(".people").hidden = solo;
     document.querySelectorAll(".person").forEach((b) => {
-      const on = Number(b.dataset.p) === store.persona;
+      const on = Number(b.dataset.p) === persona();
       b.classList.toggle("active", on);
       b.setAttribute("aria-selected", on);
     });
 
-    const c = stats(store.persona);
+    const c = stats(persona());
     $("#pct").textContent = c.pct + "%";
     $("#cnt").textContent = `${c.total - c.pendiente}/${c.total}`;
     $("#dots").innerHTML = semana().dias
@@ -128,7 +141,7 @@
   }
 
   function renderDia(d) {
-    const p = store.persona;
+    const p = persona();
     const r = diaReg(p, d.id);
     let html = `
       <div class="day-head">
@@ -156,7 +169,7 @@ ${entrena(p, d.id) ? `
             <span class="meal-name">${ICONOS[ICONO_TOMA[i]]}${TOMAS[i]}</span>
             <span class="state">${m.s ? ESTADOS[m.s].tag : ""}</span>
           </div>
-          ${entrena(p, d.id) && i === ENTRENO.toma ? `
+          ${entrena(p, d.id) && i === tomaEntreno() ? `
           <div class="variant">
             <button class="var ${m.v !== "normal" ? "on" : ""}" data-v="entreno">${ICONOS.rayo}Fui a entrenar</button>
             <button class="var ${m.v === "normal" ? "on" : ""}" data-v="normal">No fui</button>
@@ -176,65 +189,98 @@ ${entrena(p, d.id) ? `
     return html;
   }
 
+  // ---------- pesaje ----------
+  function peso(p) {
+    const guardado = ((store.semanas[semana().id] || {}).pesos || {})[p];
+    const base = (semana().pesos || [])[p] || {};
+    return { ini: base.ini ?? null, fin: base.fin ?? null, ...(guardado || {}) };
+  }
+  function difPeso(p) {
+    const { ini, fin } = peso(p);
+    if (ini == null || fin == null || ini === "" || fin === "") return null;
+    return Math.round((Number(fin) - Number(ini)) * 10) / 10;
+  }
+  const fmtKg = (n) => (n > 0 ? "+" : "") + String(n).replace(".", ",") + " kg";
+
+  function pesajeHTML(p) {
+    const { ini, fin } = peso(p);
+    const d = difPeso(p);
+    return `
+      <div class="pesaje">
+        <label>Lunes<input type="number" inputmode="decimal" step="0.1" class="peso" data-p="${p}" data-k="ini" value="${ini ?? ""}" placeholder="kg"></label>
+        <label>Domingo<input type="number" inputmode="decimal" step="0.1" class="peso" data-p="${p}" data-k="fin" value="${fin ?? ""}" placeholder="kg"></label>
+        <div class="dif ${d == null ? "" : d > 0 ? "sube" : "baja"}"><span>Diferencia</span><b>${d == null ? "–" : fmtKg(d)}</b></div>
+      </div>`;
+  }
+
+  // ---------- resumen ----------
+  const pct = (n, t) => Math.round((n / t) * 100);
+
   function renderResumen() {
     const w = semana();
+    const quien = personasSemana();
+    const total = w.dias.length * TOMAS.length;
     let html = `<div class="day-head"><h2>Resumen · ${esc(w.nombre)}</h2></div>`;
 
-    PERSONAS.forEach((nombre, p) => {
-      const c = stats(p);
+    quien.forEach((p) => {
+      const nombre = PERSONAS[p];
+      const cierre = (w.cierre || [])[p];
+      const c = cierre
+        ? { hecha: cierre.hechas, cambiada: cierre.cambiadas, salteada: cierre.salteadas, pendiente: cierre.sinAnotar, obj: cierre.objetivos }
+        : stats(p);
       html += `
         <div class="card">
-          <h3>${nombre} · ${c.pct}% del plan</h3>
+          <h3>${nombre} · ${pct(c.hecha, total)}% del plan</h3>
+          ${cierre ? `<p class="cierre-tag">Cierre anotado</p>` : ""}
           <div class="kpis">
-            <div class="kpi g"><b>${c.hecha}</b><span>Hechas</span></div>
-            <div class="kpi s"><b>${c.cambiada}</b><span>Cambiadas</span></div>
-            <div class="kpi x"><b>${c.salteada}</b><span>No hechas</span></div>
-            <div class="kpi p"><b>${c.pendiente}</b><span>Sin anotar</span></div>
+            <div class="kpi g"><b>${c.hecha}</b><span>Hechas · ${pct(c.hecha, total)}%</span></div>
+            <div class="kpi s"><b>${c.cambiada}</b><span>Cambiadas · ${pct(c.cambiada, total)}%</span></div>
+            <div class="kpi x"><b>${c.salteada}</b><span>No hechas · ${pct(c.salteada, total)}%</span></div>
+            <div class="kpi p"><b>${c.pendiente}</b><span>Sin anotar · ${pct(c.pendiente, total)}%</span></div>
           </div>
+          <p class="cuenta">Comió algo en ${c.hecha + c.cambiada} de ${total} comidas (${pct(c.hecha + c.cambiada, total)}%) · objetivos ${c.obj}/${w.dias.length}</p>
+          <h4 class="sub-h">Pesaje</h4>
+          ${pesajeHTML(p)}
+          ${cierre && cierre.notas.length ? `<ul class="log">${cierre.notas.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}
         </div>`;
     });
 
-    // tabla por día, ambas personas
-    html += `<div class="card"><h3>Día por día</h3><table>
-      <thead><tr><th>Día</th><th>Ella</th><th>Él</th><th>Objetivo</th></tr></thead><tbody>`;
-    w.dias.forEach((d) => {
-      const celdas = PERSONAS.map((_, p) => {
-        const r = diaReg(p, d.id);
-        const h = r.m.filter((m) => m.s === "hecha").length;
-        const pct = Math.round((h / TOMAS.length) * 100);
-        return `<td>${h}/${TOMAS.length}<div class="bar"><i style="width:${pct}%"></i></div></td>`;
-      }).join("");
-      const obj = PERSONAS.map((n, p) => (diaReg(p, d.id).obj ? "✓" : "–")).join(" · ");
-      html += `<tr><td>${d.nombre}</td>${celdas}<td>${obj}</td></tr>`;
-    });
-    html += `</tbody></table></div>`;
-
-    // cambios y comidas no hechas
-    PERSONAS.forEach((nombre, p) => {
-      const items = [];
+    if (!w.cierre) {
+      // tabla por día con lo anotado en este celular
+      html += `<div class="card"><h3>Día por día</h3><table>
+        <thead><tr><th>Día</th>${quien.map((p) => `<th>${PERSONAS[p]}</th>`).join("")}<th>Objetivo</th></tr></thead><tbody>`;
       w.dias.forEach((d) => {
-        diaReg(p, d.id).m.forEach((m, i) => {
-          if (m.s === "cambiada" || m.s === "salteada" || (m.s === "hecha" && m.n)) {
-            items.push({ d, i, m });
-          }
-        });
+        const celdas = quien.map((p) => {
+          const h = diaReg(p, d.id).m.filter((m) => m.s === "hecha").length;
+          return `<td>${h}/${TOMAS.length}<div class="bar"><i style="width:${pct(h, TOMAS.length)}%"></i></div></td>`;
+        }).join("");
+        const obj = quien.map((p) => (diaReg(p, d.id).obj ? "✓" : "–")).join(" · ");
+        html += `<tr><td>${d.nombre}</td>${celdas}<td>${obj}</td></tr>`;
       });
-      html += `<div class="card"><h3>Cambios y notas · ${nombre}</h3>`;
-      if (!items.length) {
-        html += `<p class="empty">Sin cambios anotados.</p>`;
-      } else {
-        html += `<ul class="log">` + items.map(({ d, i, m }) => `
-          <li>
-            <div class="when">${d.nombre} · ${TOMAS[i]}</div>
-            ${m.s === "cambiada"
-              ? `<span class="what">Comió: ${esc(m.n || "(sin detalle)")}</span>`
-              : m.s === "salteada"
-              ? `<span class="skip">No la hizo${m.n ? ": " + esc(m.n) : ""}</span>`
-              : `<span>Nota: ${esc(m.n)}</span>`}
-          </li>`).join("") + `</ul>`;
-      }
-      html += `</div>`;
-    });
+      html += `</tbody></table></div>`;
+
+      quien.forEach((p) => {
+        const items = [];
+        w.dias.forEach((d) => {
+          diaReg(p, d.id).m.forEach((m, i) => {
+            if (m.s === "cambiada" || m.s === "salteada" || (m.s === "hecha" && m.n)) items.push({ d, i, m });
+          });
+        });
+        html += `<div class="card"><h3>Cambios y notas · ${PERSONAS[p]}</h3>`;
+        html += !items.length
+          ? `<p class="empty">Sin cambios anotados.</p>`
+          : `<ul class="log">` + items.map(({ d, i, m }) => `
+            <li>
+              <div class="when">${d.nombre} · ${TOMAS[i]}</div>
+              ${m.s === "cambiada"
+                ? `<span class="what">Comió: ${esc(m.n || "(sin detalle)")}</span>`
+                : m.s === "salteada"
+                ? `<span class="skip">No la hizo${m.n ? ": " + esc(m.n) : ""}</span>`
+                : `<span>Nota: ${esc(m.n)}</span>`}
+            </li>`).join("") + `</ul>`;
+        html += `</div>`;
+      });
+    }
 
     html += `<button class="copy" id="copy">Copiar resumen para mandar</button>`;
     return html;
@@ -242,17 +288,31 @@ ${entrena(p, d.id) ? `
 
   function textoResumen() {
     const w = semana();
+    const total = w.dias.length * TOMAS.length;
     const lines = [`Resumen ${w.nombre}`, ""];
-    PERSONAS.forEach((nombre, p) => {
-      const c = stats(p);
-      lines.push(`${nombre}: ${c.pct}% del plan · ${c.hecha} hechas · ${c.cambiada} cambiadas · ${c.salteada} no hechas · objetivos ${c.obj}/${w.dias.length}`);
-      w.dias.forEach((d) => {
-        diaReg(p, d.id).m.forEach((m, i) => {
-          if (m.s === "cambiada") lines.push(`- ${d.nombre} ${TOMAS[i]}: comió ${m.n || "otra cosa"}`);
-          if (m.s === "salteada") lines.push(`- ${d.nombre} ${TOMAS[i]}: no la hizo${m.n ? " (" + m.n + ")" : ""}`);
-          if (entrena(p, d.id) && i === ENTRENO.toma && m.v === "normal") lines.push(`- ${d.nombre}: no fue a entrenar`);
+    personasSemana().forEach((p) => {
+      const nombre = PERSONAS[p];
+      const cierre = (w.cierre || [])[p];
+      const c = cierre
+        ? { hecha: cierre.hechas, cambiada: cierre.cambiadas, salteada: cierre.salteadas, obj: cierre.objetivos }
+        : stats(p);
+      lines.push(`${nombre}: ${pct(c.hecha, total)}% del plan · ${c.hecha} hechas · ${c.cambiada} cambiadas · ${c.salteada} no hechas · objetivos ${c.obj}/${w.dias.length}`);
+      const { ini, fin } = peso(p);
+      const d = difPeso(p);
+      if (ini != null || fin != null) {
+        lines.push(`Peso: lunes ${ini ?? "–"} kg · domingo ${fin ?? "–"} kg${d == null ? "" : " · diferencia " + fmtKg(d)}`);
+      }
+      if (cierre) {
+        cierre.notas.forEach((n) => lines.push(`- ${n}`));
+      } else {
+        w.dias.forEach((d) => {
+          diaReg(p, d.id).m.forEach((m, i) => {
+            if (m.s === "cambiada") lines.push(`- ${d.nombre} ${TOMAS[i]}: comió ${m.n || "otra cosa"}`);
+            if (m.s === "salteada") lines.push(`- ${d.nombre} ${TOMAS[i]}: no la hizo${m.n ? " (" + m.n + ")" : ""}`);
+            if (entrena(p, d.id) && i === tomaEntreno() && m.v === "normal") lines.push(`- ${d.nombre}: no fue a entrenar`);
+          });
         });
-      });
+      }
       lines.push("");
     });
     return lines.join("\n").trim();
@@ -276,7 +336,7 @@ ${entrena(p, d.id) ? `
     const v = e.target.closest(".var");
     if (v) {
       const i = Number(v.closest(".meal").dataset.i);
-      diaReg(store.persona, tab).m[i].v = v.dataset.v;
+      diaReg(persona(), tab).m[i].v = v.dataset.v;
       save();
       render();
       return;
@@ -285,7 +345,7 @@ ${entrena(p, d.id) ? `
     const act = e.target.closest(".act");
     if (act) {
       const i = Number(act.closest(".meal").dataset.i);
-      const m = diaReg(store.persona, tab).m[i];
+      const m = diaReg(persona(), tab).m[i];
       m.s = m.s === act.dataset.s ? "" : act.dataset.s;
       save();
       render();
@@ -306,9 +366,18 @@ ${entrena(p, d.id) ? `
 
   document.addEventListener("change", (e) => {
     if (e.target.id === "obj") {
-      diaReg(store.persona, tab).obj = e.target.checked;
+      diaReg(persona(), tab).obj = e.target.checked;
       save();
       renderHeader();
+    }
+    if (e.target.classList.contains("peso")) {
+      const w = (store.semanas[semana().id] ||= {});
+      const pesos = (w.pesos ||= {});
+      const p = Number(e.target.dataset.p);
+      const v = e.target.value === "" ? null : Number(e.target.value);
+      pesos[p] = { ...peso(p), [e.target.dataset.k]: v };
+      save();
+      render();
     }
     if (e.target.id === "semana") {
       store.semana = e.target.value;
@@ -320,7 +389,7 @@ ${entrena(p, d.id) ? `
   document.addEventListener("input", (e) => {
     if (e.target.classList.contains("note")) {
       const i = Number(e.target.closest(".meal").dataset.i);
-      diaReg(store.persona, tab).m[i].n = e.target.value;
+      diaReg(persona(), tab).m[i].n = e.target.value;
       save();
     }
   });
@@ -368,7 +437,8 @@ ${entrena(p, d.id) ? `
     .map(([a, b]) => `<li>${esc(a)} → <span>${esc(b)}</span></li>`)
     .join("");
 
-  // inicio: abre en el día de hoy
+  // inicio: siempre abre la semana más nueva, en el día de hoy
+  store.semana = SEMANAS[0].id;
   tab = semana().dias.some((d) => d.id === hoyId()) ? hoyId() : semana().dias[0].id;
   render();
 })();

@@ -218,3 +218,20 @@ td:first-child,th:first-child{text-align:left;font-weight:600}
 .basicos{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 .basico h4{font-size:.95rem;font-weight:700;color:var(--ink)}
 .basico p{margin-top:2px}
+
+[hidden]{display:none !important}
+
+/* Resumen: cierre y pesaje */
+.cierre-tag{display:inline-block;margin:-4px 0 10px;font-size:.78rem;font-weight:700;color:var(--herb-dark);background:var(--herb-wash);padding:2px 10px;border-radius:999px}
+.cuenta{margin-top:10px;font-size:.9rem;color:var(--ink-soft)}
+.sub-h{margin:14px 0 6px;font-size:.85rem;font-weight:700;color:var(--muted)}
+.pesaje{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:end;margin-bottom:12px}
+.pesaje label{display:flex;flex-direction:column;gap:2px;font-size:.78rem;font-weight:600;color:var(--muted)}
+.pesaje input{width:100%;background:var(--surface-2);border:1.5px solid transparent;border-radius:var(--r-sm);
+  padding:8px 10px;font:inherit;font-size:1rem;font-weight:700;color:var(--ink)}
+.pesaje input:focus{outline:none;border-color:var(--herb);background:var(--surface)}
+.dif{border-radius:var(--r-sm);padding:6px 10px;background:var(--surface-2);text-align:center}
+.dif span{display:block;font-size:.72rem;font-weight:600;color:var(--muted)}
+.dif b{font-size:1.1rem;font-weight:800}
+.dif.sube{background:var(--tomato-wash)} .dif.sube b{color:var(--tomato)}
+.dif.baja{background:var(--herb-wash)} .dif.baja b{color:var(--herb-dark)}
