@@ -106,6 +106,22 @@ details.more summary{font-size:.9rem;color:var(--muted)}
 .rows .x{margin-left:4px;width:28px;height:28px;border-radius:8px;color:var(--muted);font-size:1.1rem;line-height:1}
 .rows .x:hover{background:var(--tomato-wash);color:var(--tomato)}
 
+/* resumen del mes: cobrado y gastado desplegables, y lo que queda */
+.resumen-item{border-top:1px solid var(--surface-2)}
+.resumen-item:first-of-type{border-top:none}
+.resumen-item summary{display:flex;align-items:baseline;gap:10px;padding:9px 0}
+.resumen-item summary span{flex:1}
+.resumen-item summary::after{order:-1;content:"›";display:inline-block;width:12px;transition:transform .15s}
+.resumen-item[open] summary::after{content:"›";transform:rotate(90deg)}
+.resumen-item summary b{font-family:var(--display);font-weight:800}
+.resumen-item summary b.in{color:var(--herb)}
+.resumen-item .rows{padding:0 0 8px 22px;font-size:.92rem}
+.resumen-item .note{padding:0 0 8px 22px}
+.resumen-queda{display:flex;align-items:baseline;gap:10px;margin-top:6px;padding:10px 12px;border-radius:var(--r-sm);background:var(--surface-2)}
+.resumen-queda span{flex:1;font-weight:800}
+.resumen-queda b{font-family:var(--display);font-size:1.3rem;font-weight:800}
+.resumen-queda b.neg{color:var(--tomato)}
+
 @media (max-width:420px){
   header .top > :not(.hero-art){max-width:72%}
   header .top .hero-art{width:30%}
