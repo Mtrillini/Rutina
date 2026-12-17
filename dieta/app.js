@@ -66,7 +66,39 @@
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(store)); }
     catch (e) { toast("No se pudo guardar en este navegador"); }
+    subirLuego();
   }
+
+  // ---------- base de datos (../db.js) ----------
+  // Guarda al instante en el dispositivo y sube a la base unos segundos después.
+  // Al abrir, lo de la base reemplaza lo del dispositivo. Si la base está vacía, sube lo del dispositivo.
+  let sincronizada = false;
+  let tSubir = null;
+  function subirLuego() {
+    if (!sincronizada || !window.RutinaDB || !RutinaDB.conectada()) return;
+    clearTimeout(tSubir);
+    tSubir = setTimeout(() => RutinaDB.guardar("dieta", store).catch(() => toast("No pude guardar en la base")), 1500);
+  }
+  async function sincronizar() {
+    if (!window.RutinaDB) return;
+    await RutinaDB.listo;
+    if (!RutinaDB.conectada()) return;
+    try {
+      const remoto = await RutinaDB.leer("dieta");
+      if (remoto && remoto.semanas) {
+        store = remoto;
+        localStorage.setItem(KEY, JSON.stringify(store));
+        render();
+      } else if (!remoto) {
+        await RutinaDB.guardar("dieta", store);
+      }
+      sincronizada = true;
+    } catch (e) { /* sin conexión: sigue con lo del dispositivo */ }
+  }
+  window.addEventListener("rutinadb:sesion", (e) => {
+    if (e.detail.conectada) sincronizar();
+    else sincronizada = false;
+  });
 
   const semana = () => SEMANAS.find((w) => w.id === store.semana) || SEMANAS[0];
 
