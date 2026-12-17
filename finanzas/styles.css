@@ -1,13 +1,15 @@
-/* Mismo sistema que Dieta (Alacena): Baloo 2, verde, naranja, apoyo rojo/amarillo/azul. */
+/* Estilo de finanzas: azul marino de banco, verde para la plata que entra o se ahorra,
+   letra Manrope y números alineados. Mismas clases que antes: solo cambia el aspecto. */
 :root{
-  --bg:#fafafa; --surface:#ffffff; --surface-2:#f3f4f6; --line:#d1d5db;
-  --ink:#111111; --ink-soft:#374151; --muted:#6b7280;
-  --herb:#0e7a43; --herb-wash:#e6f4ec; --orange:#ff8a00; --orange-dark:#e67c00; --orange-wash:#fff3e0;
-  --tomato:#e63946; --tomato-wash:#fdecee; --butter-dark:#b26a00; --butter-wash:#fff8e1;
-  --blue:#1e88e5; --blue-dark:#1565c0; --blue-wash:#e7f1fd;
-  --r-sm:12px; --r:16px; --r-lg:20px;
-  --shadow:0 4px 12px rgba(16,24,40,.08);
-  --font:"Baloo 2",ui-rounded,system-ui,sans-serif;
+  --bg:#EEF2F7; --surface:#ffffff; --surface-2:#EEF2F7; --line:#D5DDE8;
+  --ink:#0B1B2E; --ink-soft:#33465E; --muted:#66788F;
+  --navy:#0F2A4A; --navy-2:#173B66;
+  --herb:#11845B; --herb-wash:#E3F4EC; --orange:#E8892B; --orange-dark:#B8651A; --orange-wash:#FCEEDD;
+  --tomato:#D64545; --tomato-wash:#FBE7E7; --butter-dark:#8A6A10; --butter-wash:#FBF3D9;
+  --blue:#2563EB; --blue-dark:#1D4ED8; --blue-wash:#E6EEFE;
+  --r-sm:10px; --r:14px; --r-lg:18px;
+  --shadow:0 4px 14px rgba(15,42,74,.08);
+  --font:"Manrope",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -16,33 +18,43 @@ button,textarea{font-family:inherit;color:inherit}
 button{cursor:pointer;border:none;background:none}
 :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .wrap{max-width:540px;margin:0 auto}
-.num{font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.2px}
 
-header{margin-bottom:14px}
-.home{display:inline-flex;color:var(--muted);font-size:.9rem;font-weight:600;text-decoration:none;margin-bottom:12px}
-.home:hover{color:var(--blue)}
-.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;color:var(--blue-dark);background:var(--blue-wash);padding:3px 10px;border-radius:999px;margin-bottom:8px}
-h1{font-size:2rem;line-height:1.15;font-weight:800;letter-spacing:-.3px}
-h1 em{font-style:normal;color:var(--blue)}
-.sub{color:var(--muted);font-size:.9rem;margin-top:2px}
+/* encabezado en azul marino de punta a punta de la pantalla */
+header{margin:-20px 0 14px;padding:20px 0 22px;background:var(--navy);
+  box-shadow:0 0 0 100vmax var(--navy);clip-path:inset(0 -100vmax)}
+.home{display:inline-flex;color:#A9BCD6;font-size:.9rem;font-weight:600;text-decoration:none;margin-bottom:12px}
+.home:hover{color:#fff}
+.eyebrow{display:inline-block;font-size:.74rem;font-weight:700;color:#CFE0F7;background:rgba(255,255,255,.1);padding:3px 10px;border-radius:999px;margin-bottom:8px;text-transform:uppercase;letter-spacing:.08em}
+h1{font-size:2rem;line-height:1.15;font-weight:800;letter-spacing:-.6px;color:#fff}
+h1 em{font-style:normal;color:#7FD3A8}
+.sub{color:#A9BCD6;font-size:.9rem;margin-top:2px}
 
 .monthpick{display:flex;align-items:center;gap:8px;margin-top:14px}
-.monthpick button{width:38px;height:38px;border-radius:var(--r-sm);background:var(--surface);border:1px solid var(--line);font-size:1.1rem;font-weight:700}
+.monthpick button{width:38px;height:38px;border-radius:var(--r-sm);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:1.1rem;font-weight:700}
 .monthpick button:disabled{opacity:.35;cursor:default}
-.monthpick strong{flex:1;text-align:center;font-size:1.15rem;font-weight:700;text-transform:capitalize}
+.monthpick strong{flex:1;text-align:center;font-size:1.15rem;font-weight:700;text-transform:capitalize;color:#fff}
 
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;box-shadow:var(--shadow);margin-top:12px}
-.card h2{font-size:1.05rem;font-weight:700;margin-bottom:8px;display:flex;align-items:baseline;gap:8px}
+.card h2{font-size:1rem;font-weight:800;letter-spacing:-.2px;margin-bottom:8px;display:flex;align-items:baseline;gap:8px}
 .card h2 small{margin-left:auto;font-size:.82rem;font-weight:600;color:var(--muted)}
 
-.hero{background:linear-gradient(160deg,var(--blue-wash),var(--surface) 70%)}
-.hero .lbl{font-size:.8rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
-.hero .big{font-size:2.6rem;font-weight:800;line-height:1.05;margin-top:2px}
-.hero .big.neg{color:var(--tomato)}
-.hero .week{color:var(--ink-soft);font-weight:600}
+/* tarjeta principal con aspecto de tarjeta de banco */
+.hero{position:relative;overflow:hidden;color:#fff;border:none;
+  background:radial-gradient(420px 220px at 110% -20%,rgba(127,211,168,.35),transparent 60%),linear-gradient(150deg,var(--navy-2),var(--navy) 70%);
+  box-shadow:0 14px 30px rgba(15,42,74,.28)}
+.hero::after{content:"";position:absolute;top:16px;right:16px;width:34px;height:26px;border-radius:6px;
+  background:linear-gradient(135deg,#E9C46A,#C99A2E);opacity:.9}
+.hero .lbl{font-size:.78rem;font-weight:700;color:#A9BCD6;text-transform:uppercase;letter-spacing:.08em}
+.hero .big{font-size:2.7rem;font-weight:800;line-height:1.05;margin-top:2px;letter-spacing:-.5px}
+.hero .big.neg{color:#FF9B9B}
+.hero .week{color:#CFE0F7;font-weight:600}
+.hero .note{color:#A9BCD6}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 .split div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:8px 10px}
+.hero .split div{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14)}
 .split span{display:block;font-size:.75rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.hero .split span{color:#A9BCD6}
 .split b{font-size:1.15rem}
 
 .rows{list-style:none}
@@ -81,7 +93,7 @@ details[open] summary::after{content:" −"}
 
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .btn{padding:8px 14px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--surface);font-weight:700}
-.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
 .btn.danger{color:var(--tomato)}
 textarea{width:100%;min-height:140px;margin-top:10px;border:1px solid var(--line);border-radius:var(--r-sm);padding:10px;font:13px/1.4 ui-monospace,monospace}
 .msg{margin-top:8px;font-size:.88rem;font-weight:600}
@@ -99,3 +111,10 @@ details.more summary{font-size:.9rem;color:var(--muted)}
 .form .btn{justify-self:start}
 .rows .x{margin-left:4px;width:28px;height:28px;border-radius:8px;color:var(--muted);font-size:1.1rem;line-height:1}
 .rows .x:hover{background:var(--tomato-wash);color:var(--tomato)}
+
+/* botón de entrar a la base, con los colores de esta solapa */
+body #rdb{font-family:var(--font)}
+body #rdb button{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:var(--shadow)}
+body #rdb form{background:var(--surface);border-color:var(--line)}
+body #rdb input{border-color:var(--line)}
+body #rdb .dot{background:#7FD3A8}
