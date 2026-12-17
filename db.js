@@ -3,14 +3,14 @@
 // Las reglas de la tabla (supabase/esquema.sql) hacen que cada usuaria vea solo sus filas,
 // por eso la clave publicable puede estar en este repo público.
 (function () {
-  const URL = "PEGAR_URL_DEL_PROYECTO"; // la completa Claude cuando el proyecto existe
-  const CLAVE = "PEGAR_CLAVE_PUBLICABLE";
+  const URL = "https://htjtunuxfvziulvlpjdj.supabase.co";
+  const CLAVE = "sb_publishable_zYsqOvWECCV7Giz2bI6GRQ_807aY_-6";
   const LIB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.min.js";
 
   let cliente = null;
   let usuaria = null;
   const listo = cargarLib().then(async () => {
-    if (!window.supabase || URL.startsWith("PEGAR")) return;
+    if (!window.supabase || !URL) return;
     cliente = window.supabase.createClient(URL, CLAVE);
     const { data } = await cliente.auth.getSession();
     usuaria = data.session ? data.session.user : null;
