@@ -89,3 +89,6 @@ textarea{width:100%;min-height:140px;margin-top:10px;border:1px solid var(--line
 .empty{text-align:center;padding:28px 16px}
 .empty p{color:var(--muted);margin-top:6px}
 .hidden{display:none}
+input[type=password]{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:var(--r-sm);padding:10px;font:14px ui-monospace,monospace}
+details.more{margin-top:14px}
+details.more summary{font-size:.9rem;color:var(--muted)}

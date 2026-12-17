@@ -31,16 +31,32 @@
 
   <section class="card" id="datos">
     <h2>Datos <small id="fuente"></small></h2>
-    <p class="note">Tus montos no están en este repo: se cargan en este dispositivo.</p>
-    <div class="btns">
-      <button class="btn primary" id="btn-import">Pegar datos</button>
-      <button class="btn" id="btn-export">Copiar datos</button>
-      <button class="btn danger" id="btn-clear">Borrar de este dispositivo</button>
+    <p class="note">Tus montos no están en este repo: se leen de tu repo privado y quedan guardados en este dispositivo.</p>
+    <div id="sin-token">
+      <div class="btns"><button class="btn primary" id="btn-conectar">Conectar con GitHub</button></div>
+      <div id="token-box" class="hidden">
+        <p class="note" style="margin-top:10px">Pegá el token de solo lectura del repo de datos. Queda guardado solo en este navegador.</p>
+        <input id="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+        <div class="btns"><button class="btn primary" id="btn-token">Guardar y leer</button></div>
+      </div>
     </div>
-    <div id="import-box" class="hidden">
-      <textarea id="import-text" placeholder="Pegá acá el bloque de datos"></textarea>
-      <div class="btns"><button class="btn primary" id="btn-save">Guardar</button></div>
+    <div id="con-token" class="hidden">
+      <div class="btns">
+        <button class="btn primary" id="btn-actualizar">Actualizar</button>
+        <button class="btn danger" id="btn-desconectar">Desconectar este dispositivo</button>
+      </div>
     </div>
+    <details class="more">
+      <summary>Otras opciones</summary>
+      <div class="btns">
+        <button class="btn" id="btn-import">Pegar datos a mano</button>
+        <button class="btn" id="btn-export">Copiar datos</button>
+      </div>
+      <div id="import-box" class="hidden">
+        <textarea id="import-text" placeholder="Pegá acá el bloque de datos"></textarea>
+        <div class="btns"><button class="btn primary" id="btn-save">Guardar</button></div>
+      </div>
+    </details>
     <p class="msg" id="msg"></p>
   </section>
 </div>

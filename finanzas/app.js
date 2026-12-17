@@ -1,7 +1,10 @@
 // Solapa de finanzas: muestra lo libre del mes, el desglose, tarjeta, deudas y ahorro.
-// Los datos viven en este dispositivo (localStorage); nunca en el repo.
+// Los datos se leen de un repo privado aparte (con un token de solo lectura guardado en el
+// navegador) y quedan en este dispositivo (localStorage). Nunca van en este repo, que es público.
 (function () {
   const KEY = "finanzas-datos-v1";
+  const TOKEN_KEY = "finanzas-token-v1";
+  const REMOTO = "https://api.github.com/repos/Mtrillini/rutina-datos/contents/finanzas.json";
   const F = window.Finanzas;
   const $ = (id) => document.getElementById(id);
 
@@ -30,6 +33,34 @@
     try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; }
   }
   function guardar(d) { localStorage.setItem(KEY, JSON.stringify(d)); }
+  const token = () => localStorage.getItem(TOKEN_KEY) || "";
+
+  async function leerRemoto() {
+    if (!token()) return;
+    $("fuente").textContent = "leyendo…";
+    let res;
+    try {
+      res = await fetch(REMOTO, {
+        cache: "no-store",
+        headers: { Accept: "application/vnd.github.raw+json", Authorization: "Bearer " + token() },
+      });
+    } catch {
+      $("fuente").textContent = datos ? "sin conexión, último guardado" : "";
+      return aviso("No pude conectarme a GitHub. Muestro lo último guardado en este dispositivo.");
+    }
+    if (res.status === 401 || res.status === 403) { render(); return aviso("GitHub no aceptó el token. Puede estar vencido: generá uno nuevo y volvé a conectar."); }
+    if (res.status === 404) { render(); return aviso("No encontré los datos. Revisá que el token tenga acceso al repo de datos."); }
+    if (!res.ok) { render(); return aviso("GitHub respondió con un error (" + res.status + ")."); }
+    let d;
+    try { d = await res.json(); } catch { render(); return aviso("El archivo de datos tiene un error de formato."); }
+    const err = validar(d);
+    if (err) { render(); return aviso(err); }
+    guardar(d);
+    datos = d;
+    aviso("", true);
+    render();
+    $("fuente").textContent = "leído de GitHub";
+  }
 
   function validar(d) {
     if (!d || typeof d !== "object") return "No es un bloque de datos válido.";
@@ -48,11 +79,13 @@
 
   function render() {
     const app = $("app");
-    $("fuente").textContent = datos ? "en este dispositivo" : "";
+    $("fuente").textContent = datos ? "guardado en este dispositivo" : "";
+    $("sin-token").classList.toggle("hidden", !!token());
+    $("con-token").classList.toggle("hidden", !token());
     if (!datos) {
       $("monthpick").classList.add("hidden");
       $("actualizado").textContent = "";
-      app.innerHTML = `<section class="card empty"><h2 style="justify-content:center">Todavía no hay datos</h2><p>Pegá el bloque de datos que te pasa Claude con el botón de abajo.</p></section>`;
+      app.innerHTML = `<section class="card empty"><h2 style="justify-content:center">Todavía no hay datos</h2><p>${token() ? "Tocá Actualizar para leerlos de GitHub." : "Conectá este dispositivo con GitHub desde el botón de abajo."}</p></section>`;
       return;
     }
     $("monthpick").classList.remove("hidden");
@@ -165,6 +198,24 @@
 
   $("prev").onclick = () => { mes = F.addMonths(mes, -1); render(); };
   $("next").onclick = () => { mes = F.addMonths(mes, 1); render(); };
+  $("btn-conectar").onclick = () => { $("token-box").classList.toggle("hidden"); $("token").focus(); };
+  $("btn-token").onclick = () => {
+    const t = $("token").value.trim();
+    if (!t) return aviso("Pegá el token primero.");
+    localStorage.setItem(TOKEN_KEY, t);
+    $("token").value = "";
+    $("token-box").classList.add("hidden");
+    leerRemoto();
+  };
+  $("btn-actualizar").onclick = () => leerRemoto();
+  $("btn-desconectar").onclick = () => {
+    if (!confirm("¿Borrar el token y tus datos de finanzas de este dispositivo?")) return;
+    localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(KEY);
+    datos = null;
+    aviso("Listo, este dispositivo quedó desconectado.", true);
+    render();
+  };
   $("btn-import").onclick = () => $("import-box").classList.toggle("hidden");
   $("btn-save").onclick = () => {
     let d;
@@ -183,13 +234,7 @@
     try { await navigator.clipboard.writeText(JSON.stringify(datos, null, 2)); aviso("Copiado.", true); }
     catch { aviso("No pude copiar desde este navegador."); }
   };
-  $("btn-clear").onclick = () => {
-    if (!datos || !confirm("¿Borrar tus datos de finanzas de este dispositivo?")) return;
-    localStorage.removeItem(KEY);
-    datos = null;
-    aviso("Borrados de este dispositivo.", true);
-    render();
-  };
 
   render();
+  leerRemoto();
 })();

@@ -3,7 +3,16 @@
 Solapa para ver cuánto queda libre cada mes después de fijos, deudas, tarjeta y ahorro.
 
 **Los montos reales no van en este repo** (es público y se publica con GitHub Pages).
-Se pegan en la solapa con "Pegar datos" y quedan guardados en ese dispositivo (localStorage).
+Viven en el repo privado `Mtrillini/rutina-datos`, en `finanzas.json`. La solapa lo lee con un
+token de GitHub de solo lectura para ese repo, que se pega una vez por dispositivo y queda en el
+navegador. Lo último leído también queda en el dispositivo, para verlo sin conexión.
+Claude actualiza `finanzas.json` con un commit cada vez que hay un cambio.
+
+### Token (una vez por dispositivo)
+
+GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.
+Repository access: *Only select repositories* → `rutina-datos`. Permissions → Repository → Contents: *Read-only*.
+Copiar el token y pegarlo en la solapa, en "Conectar con GitHub".
 
 ## Formato de los datos
 
