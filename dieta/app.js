@@ -91,6 +91,10 @@
         render();
       } else if (!remoto) {
         await RutinaDB.guardar("dieta", store);
+      } else {
+        // Hay una fila pero no tiene la forma esperada: no la piso con lo del dispositivo.
+        toast("No pude leer la dieta guardada en la base");
+        return;
       }
       sincronizada = true;
     } catch (e) { /* sin conexión: sigue con lo del dispositivo */ }
@@ -473,4 +477,6 @@ ${entrena(p, d.id) ? `
   store.semana = SEMANAS[0].id;
   tab = semana().dias.some((d) => d.id === hoyId()) ? hoyId() : semana().dias[0].id;
   render();
+  // Si ya había sesión abierta, db.js no avisa ningún cambio: hay que leer la base al abrir.
+  sincronizar();
 })();
