@@ -29,6 +29,30 @@
 
   <main id="app"></main>
 
+  <section class="card hidden" id="cargar">
+    <h2>Cargar</h2>
+    <form id="form-gasto" class="form">
+      <label>Qué fue<input id="g-nombre" autocomplete="off" placeholder="Ej: súper, uber, regalo"></label>
+      <div class="two">
+        <label>Cuánto<input id="g-monto" inputmode="numeric" placeholder="$"></label>
+        <label>Fecha<input id="g-fecha" type="date"></label>
+      </div>
+      <label>Sale de<select id="g-para"></select></label>
+      <button class="btn primary">Guardar gasto</button>
+    </form>
+    <details class="more">
+      <summary>Anotar un aumento de un gasto fijo</summary>
+      <form id="form-aumento" class="form">
+        <label>Gasto fijo<select id="a-fijo"></select></label>
+        <div class="two">
+          <label>Monto nuevo<input id="a-monto" inputmode="numeric" placeholder="$"></label>
+          <label>Desde<select id="a-desde"></select></label>
+        </div>
+        <button class="btn primary">Guardar aumento</button>
+      </form>
+    </details>
+  </section>
+
   <section class="card" id="datos">
     <h2>Datos <small id="fuente"></small></h2>
     <p class="note">Tus montos no están en este repo: se leen de tu repo privado y quedan guardados en este dispositivo.</p>

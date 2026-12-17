@@ -93,11 +93,24 @@
     const comprometido = tFijos + tDeudas + tTarjeta + tAhorro + tGastos;
     const libre = ingreso - comprometido;
 
+    // Gastos que se van cargando. Si un gasto va "para" algo planeado (ej. Regalos),
+    // sale de ese presupuesto y solo resta lo que se pase. El resto resta de lo libre.
+    const cargados = (datos.gastos || []).filter((g) => g.fecha && g.fecha.startsWith(mes));
+    const presupuestos = gastos.map((p) => {
+      const usado = sum(cargados.filter((g) => g.para === p.nombre).map((g) => g.monto));
+      return { nombre: p.nombre, monto: p.monto, usado };
+    });
+    const nombresPlan = new Set(gastos.map((p) => p.nombre));
+    const sueltos = cargados.filter((g) => !nombresPlan.has(g.para));
+    const exceso = sum(presupuestos.map((p) => Math.max(0, p.usado - p.monto)));
+    const gastado = sum(sueltos.map((g) => g.monto)) + exceso;
+    const queda = libre - gastado;
+
     return {
       mes, sueldo, extras, ingreso,
       fijos, tFijos, deudas, tDeudas, tarjeta, tTarjeta,
       ahorro, tAhorro, gastos, tGastos, delColchon,
-      comprometido, libre,
+      comprometido, libre, cargados, presupuestos, sueltos, gastado, queda,
       // Sin dólar cargado, los USD de la tarjeta quedan aparte y no se restan.
       usdSinConvertir: tarjeta && tarjeta.usd && !datos.dolar ? tarjeta.usd : 0,
     };

@@ -14,6 +14,9 @@ GitHub → Settings → Developer settings → Personal access tokens → Fine-g
 Repository access: *Only select repositories* → `rutina-datos`. Permissions → Repository → Contents: *Read-only*.
 Copiar el token y pegarlo en la solapa, en "Conectar con GitHub".
 
+Para cargar gastos y aumentos desde la solapa, el token necesita Contents en *Read and write*
+(solo para `rutina-datos`). Cada carga es un commit en `rutina-datos`.
+
 ## Formato de los datos
 
 Los meses van como `"AAAA-MM"` y las fechas como `"AAAA-MM-DD"`. Los montos de este ejemplo son inventados.
@@ -44,6 +47,7 @@ Los meses van como `"AAAA-MM"` y las fechas como `"AAAA-MM-DD"`. Los montos de e
     { "mes": "2027-01", "tipo": "ahorro", "nombre": "Ahorro", "monto": 20000 },
     { "mes": "2027-01", "nombre": "Médico", "monto": 15000, "fecha": "2027-01-13", "de": "colchon" }
   ],
+  "gastos": [{ "id": "abc123", "fecha": "2027-01-04", "nombre": "Médico", "monto": 15000, "para": "Médico" }],
   "historial": [{ "fecha": "2027-01-05", "texto": "Subió la luz" }]
 }
 ```
@@ -53,6 +57,7 @@ Los meses van como `"AAAA-MM"` y las fechas como `"AAAA-MM-DD"`. Los montos de e
 - **sueldo** de un mes es el que se cobra a fin del mes anterior y se gasta en ese mes.
 - **tarjeta.pagos**: el resumen que se paga ese mes. Si un mes no tiene pago cargado, se cuentan solo las `cuotas` que vencen.
 - **dolar**: opcional. Si está, los USD de la tarjeta se pasan a pesos y se restan; si no, se muestran aparte.
+- **gastos**: lo que se va gastando, cargado desde la solapa. Con `para`, sale del gasto planeado con ese nombre en el mismo mes y solo resta lo que se pase; sin `para`, resta de lo libre.
 - **plan**: movimientos de un mes. `tipo` es `gasto` (por defecto), `ahorro` o `ingreso`. Un gasto con `"de": "colchon"` se muestra pero no se resta del mes.
 
 Las cuentas están en `calc.js` (sin DOM, se puede probar con Node) y la pantalla en `app.js`.
