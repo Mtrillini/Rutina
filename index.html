@@ -42,12 +42,18 @@
   .choice:focus-visible{outline:2px solid var(--herb);outline-offset:3px}
   .icon{width:56px;height:56px;flex:0 0 56px;border-radius:16px;display:grid;place-items:center}
   .icon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-  .rutina .icon{background:var(--orange-wash);color:var(--orange-dark)}
-  .rutina:hover{border-color:var(--orange)}
-  .dieta .icon{background:var(--herb-wash);color:var(--herb)}
-  .dieta:hover{border-color:var(--herb)}
-  .finanzas .icon{background:#e7f1fd;color:#1565c0}
-  .finanzas:hover{border-color:#1e88e5}
+  /* cada tarjeta anticipa el estilo de su solapa */
+  .choice{position:relative;overflow:hidden}
+  .choice::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px}
+  .rutina::before{background:#FF6A1A}
+  .rutina .icon{background:#16181B;color:#FF6A1A}
+  .rutina:hover{border-color:#FF6A1A}
+  .dieta::before{background:#3E7B4F}
+  .dieta .icon{background:#E6F0E2;color:#3E7B4F;box-shadow:inset 0 0 0 1px #CFE0C8}
+  .dieta:hover{border-color:#3E7B4F}
+  .finanzas::before{background:#0F2A4A}
+  .finanzas .icon{background:#0F2A4A;color:#7FD3A8}
+  .finanzas:hover{border-color:#0F2A4A}
   .choice h2{font-size:1.4rem;font-weight:700;line-height:1.1}
   .choice p{color:var(--muted);font-size:.95rem}
   .arrow{margin-left:auto;color:var(--muted)}
