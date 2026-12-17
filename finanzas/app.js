@@ -122,6 +122,9 @@
       </div>
     </section>`;
 
+    // Resumen del mes: lo cobrado, lo gastado y lo que queda, si el mes tiene resumen cargado.
+    html += tarjetaResumen((datos.resumen || {})[mes]);
+
     // Desglose
     const d = [];
     if (r.sueldo) d.push(fila("Sueldo", plata(r.sueldo), { amtCls: "in", det: "Lo que cobrás a fin del mes anterior" }));
@@ -214,6 +217,35 @@
       };
     });
     llenarFormularios(r);
+  }
+
+  // Tarjeta con datos.resumen["AAAA-MM"]: total cobrado y total gastado (cada uno con su detalle
+  // desplegable) y lo que queda. Sin resumen para el mes, no se muestra nada.
+  function tarjetaResumen(res) {
+    if (!res || typeof res !== "object") return "";
+    const lista = (xs) => (Array.isArray(xs) ? xs.filter((x) => x && typeof x === "object") : []);
+    const cobrado = lista(res.cobrado);
+    const gastado = lista(res.gastado);
+    const suma = (xs) => xs.reduce((a, x) => a + (Number(x.monto) || 0), 0);
+    const num = (v, def) => (typeof v === "number" && isFinite(v) ? v : def);
+    const tCobrado = num(res.total_cobrado, suma(cobrado));
+    const tGastado = num(res.total_gastado, suma(gastado));
+    const queda = num(res.queda, tCobrado - tGastado);
+    const detalle = (xs, cls) => xs.length
+      ? filas(xs.map((x) => fila(esc(x.nombre), plata(x.monto), {
+          amtCls: cls,
+          det: [x.fecha ? fecha(x.fecha) : "", x.nota ? esc(x.nota) : ""].filter(Boolean).join(" · "),
+        })))
+      : `<p class="note">Sin detalle cargado.</p>`;
+    const bloque = (titulo, total, xs, cls) => `<details class="resumen-item">
+        <summary><span>${titulo}</span><b class="num ${cls}">${plata(total)}</b></summary>
+        ${detalle(xs, cls)}
+      </details>`;
+    return `<section class="card resumen"><h2>Resumen del mes</h2>
+      ${bloque("Total cobrado", tCobrado, cobrado, "in")}
+      ${bloque("Total gastado", tGastado, gastado, "")}
+      <div class="resumen-queda"><span>Queda</span><b class="num ${queda < 0 ? "neg" : ""}">${plata(queda)}</b></div>
+    </section>`;
   }
 
   // ---------- Cargar desde la solapa ----------

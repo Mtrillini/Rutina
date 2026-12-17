@@ -40,7 +40,14 @@ Los meses van como `"AAAA-MM"` y las fechas como `"AAAA-MM-DD"`. Los montos de e
     { "mes": "2027-01", "nombre": "Médico", "monto": 15000, "fecha": "2027-01-13", "de": "colchon" }
   ],
   "gastos": [{ "id": "abc123", "fecha": "2027-01-04", "nombre": "Médico", "monto": 15000, "para": "Médico" }],
-  "historial": [{ "fecha": "2027-01-05", "texto": "Subió la luz" }]
+  "historial": [{ "fecha": "2027-01-05", "texto": "Subió la luz" }],
+  "resumen": {
+    "2027-01": {
+      "cobrado": [{ "nombre": "Sueldo", "monto": 1000000 }],
+      "gastado": [{ "nombre": "Luz", "monto": 50000, "fecha": "2027-01-10", "nota": "Texto libre" }],
+      "total_cobrado": 1000000, "total_gastado": 50000, "queda": 950000
+    }
+  }
 }
 ```
 
@@ -50,6 +57,7 @@ Los meses van como `"AAAA-MM"` y las fechas como `"AAAA-MM-DD"`. Los montos de e
 - **tarjeta.pagos**: el resumen que se paga ese mes. Si un mes no tiene pago cargado, se cuentan solo las `cuotas` que vencen.
 - **dolar**: opcional. Si está, los USD de la tarjeta se pasan a pesos y se restan; si no, se muestran aparte.
 - **gastos**: lo que se va gastando, cargado desde la solapa. Con `para`, sale del gasto planeado con ese nombre en el mismo mes y solo resta lo que se pase; sin `para`, resta de lo libre.
+- **resumen**: opcional, por mes. Si el mes elegido tiene uno, la solapa muestra una tarjeta con el total cobrado y el total gastado (cada uno con su detalle desplegable) y lo que queda. `fecha` y `nota` son opcionales. Si faltan los totales, se suman las listas. La solapa solo lo lee: al cargar un gasto o un aumento se guarda sin tocarlo.
 - **plan**: movimientos de un mes. `tipo` es `gasto` (por defecto), `ahorro` o `ingreso`. Un gasto con `"de": "colchon"` se muestra pero no se resta del mes.
 
 Las cuentas están en `calc.js` (sin DOM, se puede probar con Node) y la pantalla en `app.js`.
