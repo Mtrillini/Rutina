@@ -3,82 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fafafa">
-<title>Mi rutina</title>
+<meta name="theme-color" content="#FFFAF4">
+<title>Ritmo</title>
+<link rel="stylesheet" href="ritmo.css">
+<script src="ritmo.js" data-base="" data-seccion="inicio"></script>
 <link rel="icon" type="image/svg+xml" href="logo.svg">
 <link rel="apple-touch-icon" href="logo.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --bg:#fafafa; --surface:#ffffff; --surface-2:#f3f4f6; --line:#d1d5db;
-    --ink:#111111; --muted:#6b7280;
-    --herb:#0e7a43; --herb-wash:#e6f4ec; --orange:#ff8a00; --orange-dark:#e67c00; --orange-wash:#fff3e0;
-    --shadow:0 4px 12px rgba(16,24,40,.08); --shadow-lg:0 8px 24px rgba(16,24,40,.12);
-    --ease:cubic-bezier(.22,1,.36,1);
-  }
+  /* Ritmo · Inicio: el saludo y una tarjeta por sección, cada una con su color y su ilustración. */
   *{box-sizing:border-box;margin:0;padding:0}
-  body{
-    background:var(--bg);color:var(--ink);font-family:"Baloo 2",ui-rounded,system-ui,sans-serif;line-height:1.45;
-    min-height:100vh;padding:40px 16px;display:flex;align-items:center;justify-content:center;
-  }
-  .wrap{width:100%;max-width:480px}
-  h1{font-size:2.3rem;line-height:1.1;font-weight:800;letter-spacing:-.3px}
-  h1 em{font-style:normal;color:var(--herb)}
-  .choices{display:grid;gap:12px;margin-top:24px}
+  body{background:var(--r-bg);color:var(--r-ink);font-family:var(--r-text);line-height:1.45;min-height:100vh;padding:20px 16px}
+  .wrap{width:100%;max-width:480px;margin:0 auto}
+  h1{font-family:var(--r-title);font-size:clamp(32px,9vw,44px);line-height:1.08;font-weight:800;letter-spacing:-.04em;margin-top:8px}
+  h1 em{font-style:normal;color:var(--r-accent)}
+  .choices{display:grid;gap:14px;margin-top:22px}
+  /* cada tarjeta entera es el botón */
   .choice{
-    display:flex;align-items:center;gap:16px;text-decoration:none;color:var(--ink);
-    background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);
-    transition:transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s var(--ease);
+    position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;min-height:132px;
+    text-decoration:none;color:#282326;background:var(--pop);border-radius:28px;padding:20px;
+    transition:transform .2s ease, box-shadow .2s ease;
   }
-  .choice:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+  .choice:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(40,35,38,.12)}
   .choice:active{transform:scale(.98)}
-  .choice:focus-visible{outline:2px solid var(--herb);outline-offset:3px}
-  .icon{width:56px;height:56px;flex:0 0 56px;border-radius:16px;display:grid;place-items:center}
-  .icon svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-  /* cada tarjeta anticipa el estilo de su solapa */
-  .choice{position:relative;overflow:hidden}
-  .choice::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px}
-  .rutina::before{background:#FF6A1A}
-  .rutina .icon{background:#16181B;color:#FF6A1A}
-  .rutina:hover{border-color:#FF6A1A}
-  .dieta::before{background:#3E7B4F}
-  .dieta .icon{background:#E6F0E2;color:#3E7B4F;box-shadow:inset 0 0 0 1px #CFE0C8}
-  .dieta:hover{border-color:#3E7B4F}
-  .finanzas::before{background:#0F2A4A}
-  .finanzas .icon{background:#0F2A4A;color:#7FD3A8}
-  .finanzas:hover{border-color:#0F2A4A}
-  .choice h2{font-size:1.4rem;font-weight:700;line-height:1.1}
-  .choice p{color:var(--muted);font-size:.95rem}
-  .arrow{margin-left:auto;color:var(--muted)}
-  .arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .choice:focus-visible{outline:3px solid var(--r-ink);outline-offset:3px}
+  .txt{position:relative;flex:1;max-width:60%}
+  .choice h2{font-family:var(--r-title);font-size:1.6rem;font-weight:800;line-height:1.1;letter-spacing:-.03em}
+  .choice p{color:#4A423D;font-size:.95rem;font-weight:500;margin-top:2px}
+  .art{position:absolute;right:52px;top:50%;transform:translateY(-50%);width:min(30%,128px);pointer-events:none}
+  .arrow{position:relative;margin-left:auto;width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:rgba(255,255,255,.7);
+    display:grid;place-items:center;color:#282326}
+  .arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  @media (max-width:380px){.choice{padding:16px;min-height:118px}.choice h2{font-size:1.35rem}.art{right:46px}}
 </style>
 </head>
 <body>
 <main class="wrap">
   <h1>¡Hola <em>Martina</em>!</h1>
 
-  <nav class="choices">
-    <a class="choice rutina" href="rutina/index.html">
-      <span class="icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>
-      </span>
-      <span><h2>Rutina</h2><p>Entrenamiento y pesos</p></span>
+  <nav class="choices" aria-label="Elegí una sección">
+    <a class="choice sec-rutina" href="rutina/index.html">
+      <span class="txt"><h2>Rutina</h2><p>Entrenamiento y pesos</p></span>
+      <img class="art" src="img/rutina-pesa.svg" alt="">
       <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
     </a>
-    <a class="choice dieta" href="dieta/index.html">
-      <span class="icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19 13 11"/></svg>
-      </span>
-      <span><h2>Dieta</h2><p>Plan de la semana y registro de comidas</p></span>
+    <a class="choice sec-dieta" href="dieta/index.html">
+      <span class="txt"><h2>Dieta</h2><p>Plan de la semana y registro de comidas</p></span>
+      <img class="art" src="img/dieta-palta.svg" alt="">
       <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
     </a>
-    <a class="choice finanzas" href="finanzas/index.html">
-      <span class="icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18v3"/><path d="M4 7.5V17a2 2 0 0 0 2 2h14V8H6.5A2.5 2.5 0 0 1 4 7.5Z"/><path d="M16 13.5h.01"/></svg>
-      </span>
-      <span><h2>Finanzas</h2><p>Sueldo, fijos, tarjeta y ahorro</p></span>
+    <a class="choice sec-finanzas" href="finanzas/index.html">
+      <span class="txt"><h2>Finanzas</h2><p>Sueldo, fijos, tarjeta y ahorro</p></span>
+      <img class="art" src="img/finanzas-billetera.svg" alt="">
       <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
     </a>
   </nav>

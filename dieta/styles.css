@@ -1,47 +1,57 @@
-/* Estilo de comida sana: tonos de cocina y huerta, títulos con letra de recetario (Fraunces)
-   y texto en Nunito. Mismas clases que antes: solo cambia el aspecto. */
+/* Ritmo · Dieta: color palta. Usa la paleta, las letras y el modo oscuro de ritmo.css.
+   Mismas clases que antes: solo cambia el aspecto. */
 :root{
-  /* Comida sana: papel crema de recetario, verde hoja, zanahoria, tomate y limón de apoyo. */
-  --bg:#FBF6EC;
-  --surface:#ffffff;
-  --surface-2:#F3ECDD;
-  --line:#E6DCC8;
-  --line-strong:#CDBF9F;
-  --ink:#2A2620;
-  --ink-soft:#4A4339;
-  --muted:#857B6B;
+  --bg:var(--r-bg);
+  --surface:var(--r-paper);
+  --surface-2:var(--r-paper-2);
+  --line:var(--r-line);
+  --line-strong:#D8CDC1;
+  --ink:var(--r-ink);
+  --ink-soft:#4A423D;
+  --muted:var(--r-muted);
 
-  --herb:#3E7B4F;
-  --herb-dark:#2C5A39;
-  --herb-wash:#E6F0E2;
-  --orange:#EE8444;
-  --orange-dark:#D06A2B;
-  --orange-wash:#FDEBDD;
-  --tomato:#D9503F;
-  --tomato-wash:#FBE4E0;
-  --butter:#F2C14E;
-  --butter-dark:#9A6A07;
-  --butter-wash:#FCF2D6;
-  --blue:#3F86A6;
-  --blue-wash:#E2F0F5;
+  /* palta: el verde para texto cambia en modo oscuro (strong-ink) */
+  --herb:var(--strong-ink);
+  --herb-dark:var(--strong-ink);
+  --herb-wash:#D9EDB8;
+  --orange:#F45D42;
+  --orange-dark:#A63A1F;
+  --orange-wash:#FFE3D6;
+  --tomato:#B53821;
+  --tomato-wash:#FFD1BD;
+  --butter:#FFDFAC;
+  --butter-dark:#744400;
+  --butter-wash:#FFF1D6;
+  --blue:#744400;
+  --blue-wash:#FFDFAC;
 
-  --r-sm:12px;
-  --r:18px;
-  --r-lg:22px;
-  --shadow-xs:0 1px 2px rgba(74,60,30,.06);
-  --shadow:0 4px 14px rgba(74,60,30,.08);
-  --shadow-lg:0 10px 26px rgba(74,60,30,.12);
+  --r-sm:14px;
+  --r:20px;
+  --r-lg:24px;
+  --shadow-xs:var(--r-shadow);
+  --shadow:var(--r-shadow);
+  --shadow-lg:0 10px 26px rgba(40,35,38,.14);
   --ease:cubic-bezier(.22,1,.36,1);
-  --font:"Nunito",ui-rounded,system-ui,sans-serif;
-  --display:"Fraunces",Georgia,serif;
+  --font:var(--r-text);
+  --display:var(--r-title);
+}
+html.dark{
+  --line-strong:#5A5358;
+  --ink-soft:#E4D9CF;
+  --herb-wash:rgba(180,220,134,.16);
+  --orange-dark:#FFB59E;
+  --orange-wash:rgba(244,93,66,.18);
+  --tomato:#FF9E85;
+  --tomato-wash:rgba(255,158,133,.16);
+  --butter-dark:#FFDFAC;
+  --butter-wash:rgba(255,223,172,.12);
+  --blue:#FFC56B;
+  --blue-wash:rgba(255,223,172,.14);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{
-  background:
-    radial-gradient(700px 360px at 105% -8%, rgba(62,123,79,.13), transparent 60%),
-    radial-gradient(600px 320px at -10% 0%, rgba(238,132,68,.10), transparent 60%),
-    var(--bg);color:var(--ink);font-family:var(--font);
+  background:var(--bg);color:var(--ink);font-family:var(--font);
   font-size:15px;line-height:1.45;min-height:100vh;padding:20px 16px 80px;
 }
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
@@ -52,15 +62,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 
 /* ---------- HEADER ---------- */
 header{margin-bottom:16px;position:relative}
-/* hojita decorativa arriba a la derecha */
-header::before{content:"";position:absolute;top:-4px;right:0;width:84px;height:84px;opacity:.9;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 52C12 26 28 10 54 10c0 28-16 42-42 42z' fill='%23E6F0E2' stroke='%233E7B4F' stroke-width='2.4' stroke-linejoin='round'/%3E%3Cpath d='M12 52 40 24' fill='none' stroke='%233E7B4F' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M24 40h10M30 34h8' fill='none' stroke='%233E7B4F' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/contain}
-.home{display:inline-flex;align-items:center;gap:4px;color:var(--muted);font-size:.9rem;font-weight:600;text-decoration:none;margin-bottom:12px}
-.home:hover{color:var(--herb)}
 .eyebrow{display:inline-block;font-size:.78rem;font-weight:700;color:var(--herb);background:var(--herb-wash);
   padding:3px 10px;border-radius:999px;margin-bottom:8px}
-h1{font-family:var(--display);font-size:2.1rem;line-height:1.1;font-weight:700;letter-spacing:-.4px;padding-right:80px}
-h1 em{font-style:italic;font-weight:600;color:var(--herb)}
+h1{font-family:var(--display);font-size:clamp(30px,8vw,40px);line-height:1.08;font-weight:800;letter-spacing:-.04em}
+h1 em{font-style:normal;color:var(--strong)}
 .sub{color:var(--muted);font-size:.95rem;margin-top:4px;max-width:46ch}
 
 .weekpick{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:.85rem;font-weight:600;color:var(--ink-soft)}
@@ -89,7 +94,7 @@ h1 em{font-style:italic;font-weight:600;color:var(--herb)}
 
 /* ---------- TABS ---------- */
 .tabs{display:flex;gap:6px;margin:18px -16px 4px;padding:10px 16px;position:sticky;top:0;z-index:5;
-  background:rgba(251,246,236,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  background:var(--bg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
   overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:1 0 auto;min-width:50px;background:var(--surface);border:1px solid var(--line);color:var(--ink-soft);
@@ -192,13 +197,13 @@ td:first-child,th:first-child{text-align:left;font-weight:600}
 .foot .backup button:hover{background:var(--surface-2)}
 .foot .danger{color:var(--tomato);text-decoration:underline;font-size:.82rem}
 
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(160%);
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));z-index:40;transform:translateX(-50%) translateY(calc(100% + 120px));
   background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:.92rem;font-weight:600;
   box-shadow:var(--shadow-lg);transition:transform .25s var(--ease)}
 .toast.show{transform:translateX(-50%) translateY(0)}
+.toast{background:var(--r-ink);color:var(--r-bg)}
 
 @media (max-width:420px){
-  h1{font-size:1.75rem}
   .week{margin-left:0;align-items:flex-start}
   .kpis{grid-template-columns:repeat(2,1fr)}
   .act{font-size:.82rem}
@@ -244,15 +249,58 @@ td:first-child,th:first-child{text-align:left;font-weight:600}
 .dif.sube{background:var(--tomato-wash)} .dif.sube b{color:var(--tomato)}
 .dif.baja{background:var(--herb-wash)} .dif.baja b{color:var(--herb-dark)}
 
-/* botón de entrar a la base, con los colores de esta solapa */
-body #rdb{font-family:var(--font)}
-body #rdb button{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow)}
-body #rdb form{background:var(--surface);border-color:var(--line)}
-body #rdb input{border-color:var(--line)}
-body #rdb form button{background:var(--herb);color:#fff;border-color:var(--herb)}
-body #rdb .dot{background:var(--herb)}
+/* ---------- RITMO ---------- */
+/* títulos en Manrope 800 */
+.day-head h2,.card h3,.streak .num,.kpi b,.tip b{font-weight:800;letter-spacing:-.03em}
+/* cabecera: tarjeta palta con la ilustración */
+.hero{position:relative;overflow:hidden;background:var(--pop);color:#282326;border-radius:28px;padding:22px 20px;min-height:170px}
+.hero-art{position:absolute;right:2%;top:50%;transform:translateY(-50%);width:min(34%,170px);pointer-events:none}
+.hero > :not(.hero-art){position:relative;max-width:66%}
+.hero .eyebrow{background:rgba(255,255,255,.65);color:#315421}
+.hero .sub{color:#4A423D}
+.hero h1 em{color:#376625}
+/* selector de persona, días y tilde con el verde fuerte */
+.person.active,.dot.on,.chk:checked{background:var(--strong);border-color:var(--strong);color:#fff}
+.chk{border-radius:50%;width:26px;height:26px;flex-basis:26px}
+.bar i{background:var(--strong-ink)}
+/* solapas como píldoras: la activa con el fondo palta */
+.tab{min-height:40px}
+.tab.active{background:var(--pop);border-color:transparent;color:#282326}
+.tab.today::after{background:var(--r-accent)}
+.tab.summary{color:var(--ink-soft);border-color:var(--line)}
+.tab.summary.active{background:var(--r-ink);border-color:var(--r-ink);color:var(--r-bg)}
+.meal-name .ico{background:var(--pop);color:#315421}
+.badge,.cierre-tag{background:var(--pop);color:#315421}
+.eyebrow{color:#315421;background:var(--pop)}
+
+/* estados: siempre con texto, símbolo y color */
+.meal.hecha{border-color:#8DBE6A;background:var(--surface)}
+.meal.cambiada{border-color:#E0A54A}
+.meal.salteada{border-color:#A99E95}
+.meal.hecha .state{color:var(--r-ok);background:var(--r-ok-bg)}
+.meal.cambiada .state{color:var(--r-swap);background:var(--r-swap-bg)}
+.meal.salteada .state{color:var(--r-skip);background:var(--r-skip-bg)}
+.meal.hecha .state::before{content:"✓ "}
+.meal.cambiada .state::before{content:"⇄ "}
+.meal.salteada .state::before{content:"– "}
+.act{min-height:44px}
+.act[data-s="hecha"]::before{content:"✓ "}
+.act[data-s="cambiada"]::before{content:"⇄ "}
+.act[data-s="salteada"]::before{content:"– "}
+.act.on[data-s="hecha"]{background:var(--r-ok-bg);border-color:var(--r-ok);color:var(--r-ok)}
+.act.on[data-s="cambiada"]{background:var(--r-swap-bg);border-color:var(--r-swap);color:var(--r-swap)}
+.act.on[data-s="salteada"]{background:var(--r-skip-bg);border-color:var(--r-skip);color:var(--r-skip)}
+.kpi.g{background:var(--r-ok-bg);color:var(--r-ok)}
+.kpi.s{background:var(--r-swap-bg);color:var(--r-swap)}
+.kpi.x{background:var(--r-skip-bg);color:var(--r-skip)}
+.log .skip{color:var(--muted)}
+.dif.baja b{color:var(--strong-ink)}
+
+/* botón principal en tinta, como en Ritmo */
+.copy{background:var(--r-ink);color:var(--r-bg);border-radius:999px;min-height:52px}
+.copy:hover{background:var(--r-ink);opacity:.9}
 
 @media (max-width:420px){
-  header::before{width:64px;height:64px}
-  h1{padding-right:56px}
+  .hero > :not(.hero-art){max-width:72%}
+  .hero-art{width:30%}
 }
