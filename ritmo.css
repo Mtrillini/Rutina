@@ -1,0 +1,61 @@
+/* Ritmo: identidad común a todas las pantallas.
+   Paleta, tipografías, modo claro y oscuro, barra de arriba y navegación inferior.
+   Cada solapa suma su color: Rutina coral (pesa rusa), Dieta palta, Finanzas billetera. */
+:root{
+  --r-bg:#FFFAF4; --r-paper:#FFFFFF; --r-paper-2:#F6EFE7; --r-ink:#282326; --r-muted:#70665F; --r-line:#E9E1D9;
+  --r-accent:#F45D42;
+  --r-shadow:0 2px 10px rgba(40,35,38,.06);
+  --r-title:Manrope,Arial,sans-serif;
+  --r-text:"DM Sans",Arial,sans-serif;
+  /* estados: texto, símbolo y color */
+  --r-ok-bg:#D9EDB8; --r-ok:#315421;
+  --r-skip-bg:#ECE7E1; --r-skip:#5A504A;
+  --r-swap-bg:#FFDFAC; --r-swap:#744400;
+  --pop:#FFD1BD; --strong:#B53821; --strong-ink:#B53821;
+  color-scheme:light;
+}
+html.dark{
+  --r-bg:#201E21; --r-paper:#302D31; --r-paper-2:#3A363B; --r-ink:#FFF7EC; --r-muted:#CDC3BB; --r-line:#484347;
+  --r-shadow:0 2px 12px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+/* color de cada sección: fondo suave (pop), color fuerte (strong) y su versión para texto sobre la superficie */
+.sec-rutina{--pop:#FFD1BD;--strong:#B53821;--strong-ink:#B53821}
+.sec-dieta{--pop:#D9EDB8;--strong:#376625;--strong-ink:#376625}
+.sec-finanzas{--pop:#D9DEFF;--strong:#414FA8;--strong-ink:#414FA8}
+html.dark.sec-rutina,html.dark .sec-rutina{--strong-ink:#FF9E85}
+html.dark.sec-dieta,html.dark .sec-dieta{--strong-ink:#B4DC86}
+html.dark.sec-finanzas,html.dark .sec-finanzas{--strong-ink:#AEB8FF}
+
+/* barra de arriba: isotipo, nombre y modo oscuro */
+.r-top{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:760px;margin:0 auto 10px;height:56px}
+.r-brand{display:inline-flex;align-items:center;gap:4px;text-decoration:none;color:var(--r-ink);
+  font:800 26px/1 var(--r-title);letter-spacing:-1.5px;min-height:44px}
+.r-brand img{width:36px;height:36px}
+.r-round{width:44px;height:44px;border-radius:50%;border:1px solid var(--r-line);background:var(--r-paper);color:var(--r-ink);
+  display:grid;place-items:center;cursor:pointer;padding:0}
+.r-round svg{width:22px;height:22px}
+.r-round:focus-visible,.r-nav a:focus-visible,.r-brand:focus-visible{outline:2px solid var(--r-accent);outline-offset:2px}
+
+/* navegación inferior, siempre visible */
+.r-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;
+  background:var(--r-paper);border-top:1px solid var(--r-line);padding:8px 0 calc(8px + env(safe-area-inset-bottom))}
+.r-nav a{width:min(25%,128px);min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  text-decoration:none;color:var(--r-muted);font:700 13px/1.1 var(--r-text);border-radius:14px}
+.r-nav a span{display:grid;place-items:center;width:56px;height:31px;border-radius:20px}
+.r-nav a svg{width:22px;height:22px}
+.r-nav a[aria-current="page"]{color:var(--r-ink)}
+.r-nav a[aria-current="page"] span{background:var(--pop);color:#282326}
+.r-nav a.sec-inicio[aria-current="page"] span{background:#FFD1BD}
+
+/* botón de entrar a la base: arriba de la navegación y con los colores de Ritmo */
+body #rdb{bottom:calc(80px + env(safe-area-inset-bottom));font-family:var(--r-text)}
+body #rdb button{background:var(--r-paper);color:var(--r-ink);border-color:var(--r-line);box-shadow:var(--r-shadow);min-height:40px;font-weight:700}
+body #rdb form{background:var(--r-paper);border-color:var(--r-line)}
+body #rdb input{background:var(--r-bg);color:var(--r-ink);border-color:var(--r-line)}
+body #rdb form button{background:var(--r-ink);color:var(--r-bg);border-color:var(--r-ink)}
+body #rdb .dot{border:0;background:#376625}
+
+/* las pantallas dejan lugar abajo para la navegación */
+body{padding-bottom:calc(150px + env(safe-area-inset-bottom)) !important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
