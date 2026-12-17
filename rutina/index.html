@@ -251,6 +251,7 @@ async function sincronizar(){
       localStorage.setItem(KEY,JSON.stringify(store));
       renderStreak();renderDay();
     }else if(!remoto){await RutinaDB.guardar("rutina",store);}
+    else return; // hay una fila pero no tiene la forma esperada: no la piso con lo del dispositivo
     sincronizada=true;
   }catch(e){/* sin conexión: sigue con lo del dispositivo */}
 }
