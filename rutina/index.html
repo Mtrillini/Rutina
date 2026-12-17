@@ -229,7 +229,7 @@
       <button id="importBtn">↑ Importar respaldo</button>
       <input type="file" id="importFile" accept="application/json" hidden>
     </div>
-    <div>Se guarda en este navegador. <button class="danger" id="resetAll">Borrar todos los datos</button></div>
+    <div>Se guarda en este navegador y, si entraste, en la base. <button class="danger" id="resetAll">Borrar todos los datos</button></div>
   </div>
 </div>
 
@@ -247,6 +247,7 @@
   <button class="tclose" id="tClose">✕</button>
 </div>
 
+<script src="../db.js"></script>
 <script>
 const RUTINA = {
   L:{
@@ -272,7 +273,31 @@ function load(){
   try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.weights?s:structuredClone(empty);}
   catch(e){return structuredClone(empty);}
 }
-function save(){localStorage.setItem(KEY,JSON.stringify(store));}
+function save(){localStorage.setItem(KEY,JSON.stringify(store));subirLuego();}
+
+/* ---------- base de datos (../db.js) ---------- */
+// Guarda al instante en el dispositivo y sube a la base unos segundos después.
+// Al abrir, lo de la base reemplaza lo del dispositivo. Si la base está vacía, sube lo del dispositivo.
+let sincronizada=false,tSubir=null;
+function subirLuego(){
+  if(!sincronizada||!window.RutinaDB||!RutinaDB.conectada())return;
+  clearTimeout(tSubir);tSubir=setTimeout(()=>RutinaDB.guardar("rutina",store).catch(()=>{}),1500);
+}
+async function sincronizar(){
+  if(!window.RutinaDB)return;
+  await RutinaDB.listo;
+  if(!RutinaDB.conectada())return;
+  try{
+    const remoto=await RutinaDB.leer("rutina");
+    if(remoto&&remoto.weights){
+      store={...structuredClone(empty),...remoto};
+      localStorage.setItem(KEY,JSON.stringify(store));
+      renderStreak();renderDay();
+    }else if(!remoto){await RutinaDB.guardar("rutina",store);}
+    sincronizada=true;
+  }catch(e){/* sin conexión: sigue con lo del dispositivo */}
+}
+window.addEventListener("rutinadb:sesion",e=>{if(e.detail.conectada)sincronizar();else sincronizada=false;});
 
 /* ---------- semana ISO (lunes) ---------- */
 function weekId(d){
@@ -464,6 +489,7 @@ document.getElementById("importFile").onchange=e=>{
 };
 
 renderStreak();renderTabs();renderDay();
+sincronizar();
 </script>
 </body>
 </html>
