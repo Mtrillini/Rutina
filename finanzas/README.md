@@ -3,19 +3,11 @@
 Solapa para ver cuánto queda libre cada mes después de fijos, deudas, tarjeta y ahorro.
 
 **Los montos reales no van en este repo** (es público y se publica con GitHub Pages).
-Viven en el repo privado `Mtrillini/rutina-datos`, en `finanzas.json`. La solapa lo lee con un
-token de GitHub de solo lectura para ese repo, que se pega una vez por dispositivo y queda en el
-navegador. Lo último leído también queda en el dispositivo, para verlo sin conexión.
-Claude actualiza `finanzas.json` con un commit cada vez que hay un cambio.
-
-### Token (una vez por dispositivo)
-
-GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token.
-Repository access: *Only select repositories* → `rutina-datos`. Permissions → Repository → Contents: *Read-only*.
-Copiar el token y pegarlo en la solapa, en "Conectar con GitHub".
-
-Para cargar gastos y aumentos desde la solapa, el token necesita Contents en *Read and write*
-(solo para `rutina-datos`). Cada carga es un commit en `rutina-datos`.
+Viven en Supabase, en la tabla `datos`, en la fila con `solapa = 'finanzas'` (el contenido es el
+JSON de abajo). Las reglas de la tabla dejan ver y cambiar solo la fila propia, así que hay que
+entrar con la cuenta (botón "Entrar para guardar en la base", de `../db.js`). Lo último leído también queda en el
+dispositivo, para verlo sin conexión. Claude actualiza esa fila con el conector de Supabase, y
+desde la solapa se pueden cargar gastos y aumentos.
 
 ## Formato de los datos
 

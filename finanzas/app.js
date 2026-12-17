@@ -1,10 +1,11 @@
 // Solapa de finanzas: muestra lo libre del mes, el desglose, tarjeta, deudas y ahorro.
-// Los datos se leen de un repo privado aparte (con un token de solo lectura guardado en el
-// navegador) y quedan en este dispositivo (localStorage). Nunca van en este repo, que es público.
+// Los datos se leen y se guardan en Supabase (fila "finanzas" de la tabla datos, solo visible
+// con tu sesión) a través de ../db.js, y quedan copiados en este dispositivo (localStorage).
+// Nunca van en este repo, que es público.
 (function () {
   const KEY = "finanzas-datos-v1";
-  const TOKEN_KEY = "finanzas-token-v1";
-  const REMOTO = "https://api.github.com/repos/Mtrillini/rutina-datos/contents/finanzas.json";
+  const SOLAPA = "finanzas";
+  const DB = () => window.RutinaDB;
   const F = window.Finanzas;
   const $ = (id) => document.getElementById(id);
 
@@ -44,33 +45,26 @@
     try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; }
   }
   function guardar(d) { localStorage.setItem(KEY, JSON.stringify(d)); }
-  const token = () => localStorage.getItem(TOKEN_KEY) || "";
+  const conectada = () => !!(DB() && DB().conectada());
 
   async function leerRemoto() {
-    if (!token()) return;
+    if (!conectada()) return render();
     $("fuente").textContent = "leyendo…";
-    let res;
-    try {
-      res = await fetch(REMOTO, {
-        cache: "no-store",
-        headers: { Accept: "application/vnd.github.raw+json", Authorization: "Bearer " + token() },
-      });
-    } catch {
-      $("fuente").textContent = datos ? "sin conexión, último guardado" : "";
-      return aviso("No pude conectarme a GitHub. Muestro lo último guardado en este dispositivo.");
-    }
-    if (res.status === 401 || res.status === 403) { render(); return aviso("GitHub no aceptó el token. Puede estar vencido: generá uno nuevo y volvé a conectar."); }
-    if (res.status === 404) { render(); return aviso("No encontré los datos. Revisá que el token tenga acceso al repo de datos."); }
-    if (!res.ok) { render(); return aviso("GitHub respondió con un error (" + res.status + ")."); }
     let d;
-    try { d = await res.json(); } catch { render(); return aviso("El archivo de datos tiene un error de formato."); }
+    try { d = await DB().leer(SOLAPA); }
+    catch {
+      render();
+      $("fuente").textContent = datos ? "sin conexión, último guardado" : "";
+      return aviso("No pude conectarme a la base de datos. Muestro lo último guardado en este dispositivo.");
+    }
+    if (d == null) { render(); return aviso("Todavía no hay datos de finanzas en la base."); }
     const err = validar(d);
     if (err) { render(); return aviso(err); }
     guardar(d);
     datos = d;
     aviso("", true);
     render();
-    $("fuente").textContent = "leído de GitHub";
+    $("fuente").textContent = "leído de la base";
   }
 
   function validar(d) {
@@ -91,13 +85,13 @@
   function render() {
     const app = $("app");
     $("fuente").textContent = datos ? "guardado en este dispositivo" : "";
-    $("sin-token").classList.toggle("hidden", !!token());
-    $("con-token").classList.toggle("hidden", !token());
+    $("sin-sesion").classList.toggle("hidden", conectada());
+    $("con-sesion").classList.toggle("hidden", !conectada());
     if (!datos) {
       $("monthpick").classList.add("hidden");
       $("cargar").classList.add("hidden");
       $("actualizado").textContent = "";
-      app.innerHTML = `<section class="card empty"><h2 style="justify-content:center">Todavía no hay datos</h2><p>${token() ? "Tocá Actualizar para leerlos de GitHub." : "Conectá este dispositivo con GitHub desde el botón de abajo."}</p></section>`;
+      app.innerHTML = `<section class="card empty"><h2 style="justify-content:center">Todavía no hay datos</h2><p>${conectada() ? "Tocá Actualizar para leerlos de la base." : "Tocá el botón de entrar, abajo a la derecha, para ver tus datos."}</p></section>`;
       return;
     }
     $("monthpick").classList.remove("hidden");
@@ -216,7 +210,7 @@
         const id = b.dataset.borrar;
         const g = (datos.gastos || []).find((x) => x.id === id);
         if (!g || !confirm(`¿Borrar "${g.nombre}" de ${plata(g.monto)}?`)) return;
-        cambiar((d) => { d.gastos = (d.gastos || []).filter((x) => x.id !== id); }, "Borrar gasto: " + g.nombre);
+        cambiar((d) => { d.gastos = (d.gastos || []).filter((x) => x.id !== id); });
       };
     });
     llenarFormularios(r);
@@ -235,37 +229,23 @@
     $("a-desde").value = prev || F.addMonths(mesHoy(), 1);
   }
 
-  const b64 = {
-    leer: (c) => new TextDecoder().decode(Uint8Array.from(atob(c.replace(/\n/g, "")), (ch) => ch.charCodeAt(0))),
-    escribir: (t) => { let bin = ""; for (const x of new TextEncoder().encode(t)) bin += String.fromCharCode(x); return btoa(bin); },
-  };
-
-  // Aplica un cambio sobre la última versión de los datos en GitHub y la guarda con un commit.
-  async function cambiar(fn, mensaje) {
-    if (!token()) return aviso("Conectá este dispositivo con GitHub para poder cargar.");
-    const h = { Authorization: "Bearer " + token(), Accept: "application/vnd.github+json" };
+  // Aplica un cambio sobre la última versión de los datos en la base y la guarda.
+  async function cambiar(fn) {
+    if (!conectada()) return aviso("Entrá con tu cuenta para poder cargar.");
     aviso("Guardando…", true);
     try {
-      for (let intento = 0; intento < 3; intento++) {
-        const r = await fetch(REMOTO, { headers: h, cache: "no-store" });
-        if (!r.ok) throw r.status;
-        const j = await r.json();
-        const d = JSON.parse(b64.leer(j.content));
+      let final = null;
+      await DB().cambiar(SOLAPA, (d) => {
+        if (!d || !Array.isArray(d.sueldo)) throw new Error("vacio");
         fn(d);
         d.actualizado = hoyISO();
-        const put = await fetch(REMOTO, {
-          method: "PUT",
-          headers: { ...h, "Content-Type": "application/json" },
-          body: JSON.stringify({ message: mensaje, content: b64.escribir(JSON.stringify(d, null, 2) + "\n"), sha: j.sha }),
-        });
-        if (put.ok) { guardar(d); datos = d; render(); aviso("Guardado.", true); return true; }
-        if (put.status !== 409) throw put.status;
-      }
-      throw 409;
+        final = d;
+        return d;
+      });
+      guardar(final); datos = final; render(); aviso("Guardado.", true);
+      return true;
     } catch (e) {
-      if (e === 401 || e === 403 || e === 404) aviso("Tu token no tiene permiso para guardar. Tiene que tener Contents en Read and write para rutina-datos.");
-      else if (typeof e === "number") aviso("GitHub respondió con un error (" + e + "). No se guardó.");
-      else aviso("No pude conectarme a GitHub. No se guardó.");
+      aviso(e && e.message === "vacio" ? "Todavía no hay datos de finanzas en la base. No se guardó." : "No pude guardar en la base de datos. No se guardó.");
       return false;
     }
   }
@@ -278,7 +258,7 @@
     if (!nombre || !monto || !fechaG) return aviso("Completá qué fue, cuánto y la fecha.");
     const g = { id: Date.now().toString(36), fecha: fechaG, nombre, monto };
     if ($("g-para").value) g.para = $("g-para").value;
-    if (await cambiar((d) => { (d.gastos = d.gastos || []).push(g); }, "Gasto: " + nombre)) {
+    if (await cambiar((d) => { (d.gastos = d.gastos || []).push(g); })) {
       $("g-nombre").value = ""; $("g-monto").value = "";
     }
   };
@@ -295,7 +275,7 @@
       fx.montos = fx.montos.filter((m) => m.desde !== desde);
       fx.montos.push({ desde, monto });
       (d.historial = d.historial || []).push({ fecha: hoyISO(), texto: `${f.nombre} pasa a ${plata(monto)} desde ${nombreMes(desde)}` });
-    }, "Aumento: " + f.nombre);
+    });
     if (ok) $("a-monto").value = "";
   };
 
@@ -307,22 +287,12 @@
 
   $("prev").onclick = () => { mes = F.addMonths(mes, -1); render(); };
   $("next").onclick = () => { mes = F.addMonths(mes, 1); render(); };
-  $("btn-conectar").onclick = () => { $("token-box").classList.toggle("hidden"); $("token").focus(); };
-  $("btn-token").onclick = () => {
-    const t = $("token").value.trim();
-    if (!t) return aviso("Pegá el token primero.");
-    localStorage.setItem(TOKEN_KEY, t);
-    $("token").value = "";
-    $("token-box").classList.add("hidden");
-    leerRemoto();
-  };
   $("btn-actualizar").onclick = () => leerRemoto();
   $("btn-desconectar").onclick = () => {
-    if (!confirm("¿Borrar el token y tus datos de finanzas de este dispositivo?")) return;
-    localStorage.removeItem(TOKEN_KEY);
+    if (!confirm("¿Borrar la copia de tus datos de finanzas de este dispositivo?")) return;
     localStorage.removeItem(KEY);
     datos = null;
-    aviso("Listo, este dispositivo quedó desconectado.", true);
+    aviso("Listo, borré la copia de este dispositivo.", true);
     render();
   };
   $("btn-import").onclick = () => $("import-box").classList.toggle("hidden");
@@ -344,6 +314,8 @@
     catch { aviso("No pude copiar desde este navegador."); }
   };
 
+  window.addEventListener("rutinadb:sesion", () => leerRemoto());
   render();
-  leerRemoto();
+  // La sesión se conoce recién cuando db.js termina de cargar.
+  Promise.resolve(DB() && DB().listo).then(leerRemoto, leerRemoto);
 })();
