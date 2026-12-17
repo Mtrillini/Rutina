@@ -92,3 +92,10 @@ textarea{width:100%;min-height:140px;margin-top:10px;border:1px solid var(--line
 input[type=password]{width:100%;margin-top:8px;border:1px solid var(--line);border-radius:var(--r-sm);padding:10px;font:14px ui-monospace,monospace}
 details.more{margin-top:14px}
 details.more summary{font-size:.9rem;color:var(--muted)}
+.form{display:grid;gap:10px;margin-top:6px}
+.form label{display:grid;gap:3px;font-size:.82rem;font-weight:700;color:var(--muted)}
+.form input,.form select{font:inherit;font-size:1rem;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--r-sm);padding:9px 10px;width:100%}
+.form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form .btn{justify-self:start}
+.rows .x{margin-left:4px;width:28px;height:28px;border-radius:8px;color:var(--muted);font-size:1.1rem;line-height:1}
+.rows .x:hover{background:var(--tomato-wash);color:var(--tomato)}

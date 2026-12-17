@@ -1,10 +1,11 @@
 // Solapa de finanzas: muestra lo libre del mes, el desglose, tarjeta, deudas y ahorro.
-// Los datos se leen de un repo privado aparte (con un token de solo lectura guardado en el
-// navegador) y quedan en este dispositivo (localStorage). Nunca van en este repo, que es público.
+// Los datos se leen y se guardan en Supabase (fila "finanzas" de la tabla datos, solo visible
+// con tu sesión) a través de ../db.js, y quedan copiados en este dispositivo (localStorage).
+// Nunca van en este repo, que es público.
 (function () {
   const KEY = "finanzas-datos-v1";
-  const TOKEN_KEY = "finanzas-token-v1";
-  const REMOTO = "https://api.github.com/repos/Mtrillini/rutina-datos/contents/finanzas.json";
+  const SOLAPA = "finanzas";
+  const DB = () => window.RutinaDB;
   const F = window.Finanzas;
   const $ = (id) => document.getElementById(id);
 
@@ -20,6 +21,17 @@
     const [y, m, d] = iso.split("-").map(Number);
     return new Date(y, m - 1, d).toLocaleDateString("es-AR", { day: "numeric", month: "long" });
   };
+  const hoyISO = () => {
+    const d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  };
+  // Semanas que le quedan al mes: el mes entero, o desde hoy si es el mes actual.
+  const semanasDe = (m) => {
+    const [y, mm] = m.split("-").map(Number);
+    const dias = new Date(y, mm, 0).getDate();
+    const desde = m === mesHoy() ? new Date().getDate() : 1;
+    return Math.max(1, (dias - desde + 1) / 7);
+  };
   const mesHoy = () => {
     const d = new Date();
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0");
@@ -33,33 +45,26 @@
     try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; }
   }
   function guardar(d) { localStorage.setItem(KEY, JSON.stringify(d)); }
-  const token = () => localStorage.getItem(TOKEN_KEY) || "";
+  const conectada = () => !!(DB() && DB().conectada());
 
   async function leerRemoto() {
-    if (!token()) return;
+    if (!conectada()) return render();
     $("fuente").textContent = "leyendo…";
-    let res;
-    try {
-      res = await fetch(REMOTO, {
-        cache: "no-store",
-        headers: { Accept: "application/vnd.github.raw+json", Authorization: "Bearer " + token() },
-      });
-    } catch {
-      $("fuente").textContent = datos ? "sin conexión, último guardado" : "";
-      return aviso("No pude conectarme a GitHub. Muestro lo último guardado en este dispositivo.");
-    }
-    if (res.status === 401 || res.status === 403) { render(); return aviso("GitHub no aceptó el token. Puede estar vencido: generá uno nuevo y volvé a conectar."); }
-    if (res.status === 404) { render(); return aviso("No encontré los datos. Revisá que el token tenga acceso al repo de datos."); }
-    if (!res.ok) { render(); return aviso("GitHub respondió con un error (" + res.status + ")."); }
     let d;
-    try { d = await res.json(); } catch { render(); return aviso("El archivo de datos tiene un error de formato."); }
+    try { d = await DB().leer(SOLAPA); }
+    catch {
+      render();
+      $("fuente").textContent = datos ? "sin conexión, último guardado" : "";
+      return aviso("No pude conectarme a la base de datos. Muestro lo último guardado en este dispositivo.");
+    }
+    if (d == null) { render(); return aviso("Todavía no hay datos de finanzas en la base."); }
     const err = validar(d);
     if (err) { render(); return aviso(err); }
     guardar(d);
     datos = d;
     aviso("", true);
     render();
-    $("fuente").textContent = "leído de GitHub";
+    $("fuente").textContent = "leído de la base";
   }
 
   function validar(d) {
@@ -80,20 +85,19 @@
   function render() {
     const app = $("app");
     $("fuente").textContent = datos ? "guardado en este dispositivo" : "";
-    $("sin-token").classList.toggle("hidden", !!token());
-    $("con-token").classList.toggle("hidden", !token());
+    $("sin-sesion").classList.toggle("hidden", conectada());
+    $("con-sesion").classList.toggle("hidden", !conectada());
     if (!datos) {
       $("monthpick").classList.add("hidden");
+      $("cargar").classList.add("hidden");
       $("actualizado").textContent = "";
-      app.innerHTML = `<section class="card empty"><h2 style="justify-content:center">Todavía no hay datos</h2><p>${token() ? "Tocá Actualizar para leerlos de GitHub." : "Conectá este dispositivo con GitHub desde el botón de abajo."}</p></section>`;
+      app.innerHTML = `<section class="card empty"><h2 style="justify-content:center">Todavía no hay datos</h2><p>${conectada() ? "Tocá Actualizar para leerlos de la base." : "Tocá el botón de entrar, abajo a la derecha, para ver tus datos."}</p></section>`;
       return;
     }
     $("monthpick").classList.remove("hidden");
     $("actualizado").textContent = datos.actualizado ? "Actualizado el " + fecha(datos.actualizado) : "";
 
-    // Arranca en el mes actual, o en el primero con sueldo cargado si es posterior.
-    const primero = [...datos.sueldo].map((x) => x.desde).sort()[0];
-    const inicio = primero > mesHoy() ? primero : mesHoy();
+    const inicio = mesHoy();
     const fin = F.addMonths(inicio, MESES_ADELANTE - 1);
     if (mes < inicio) mes = inicio;
     if (mes > fin) mes = fin;
@@ -102,26 +106,27 @@
     $("next").disabled = mes >= fin;
 
     const r = F.resumenMes(datos, mes);
-    const semanas = 4.3;
+    const semanas = semanasDe(mes);
+    const actual = mes === mesHoy();
     let html = "";
 
-    // Lo libre
+    // Lo que queda: lo libre del mes menos lo que ya se cargó como gastado.
     html += `<section class="card hero">
-      <div class="lbl">Libre para gastar</div>
-      <div class="big num ${r.libre < 0 ? "neg" : ""}">${plata(r.libre)}</div>
-      <div class="week num">${r.libre > 0 ? "Unos " + plata(r.libre / semanas) + " por semana" : r.libre < 0 ? "Este mes no cierra" : ""}</div>
+      <div class="lbl">${r.cargados.length || actual ? "Te queda para gastar" : "Libre para gastar"}</div>
+      <div class="big num ${r.queda < 0 ? "neg" : ""}">${plata(r.queda)}</div>
+      <div class="week num">${r.queda > 0 ? "Unos " + plata(r.queda / semanas) + " por semana" + (actual ? " hasta fin de mes" : "") : r.queda < 0 ? "Este mes no cierra" : ""}</div>
       ${r.usdSinConvertir ? `<p class="note">Además de esto, la tarjeta trae ${usd(r.usdSinConvertir)} que no están restados.</p>` : ""}
       <div class="split">
-        <div><span>Entra</span><b class="num">${plata(r.ingreso)}</b></div>
-        <div><span>Comprometido</span><b class="num">${plata(r.comprometido)}</b></div>
+        <div><span>Libre del mes</span><b class="num">${plata(r.libre)}</b></div>
+        <div><span>Ya gastaste</span><b class="num">${plata(r.gastado)}</b></div>
       </div>
     </section>`;
 
     // Desglose
     const d = [];
-    d.push(fila("Sueldo", plata(r.sueldo), { amtCls: "in", det: "Lo que cobrás a fin del mes anterior" }));
+    if (r.sueldo) d.push(fila("Sueldo", plata(r.sueldo), { amtCls: "in", det: "Lo que cobrás a fin del mes anterior" }));
     for (const e of r.extras) d.push(fila(esc(e.nombre), "+" + plata(e.monto), { amtCls: "in" }));
-    d.push(fila("Gastos fijos", "−" + plata(r.tFijos), { det: r.fijos.length + " pagos" }));
+    if (r.fijos.length) d.push(fila("Gastos fijos", "−" + plata(r.tFijos), { det: r.fijos.length + " pagos" }));
     for (const f of r.fijos) {
       const tag = f.anterior !== null ? `<span class="tag up">subió</span>` : f.nuevo ? `<span class="tag new">nuevo</span>` : "";
       const det = [f.dia ? "día " + f.dia : "", f.anterior !== null ? "antes " + plata(f.anterior) : ""].filter(Boolean).join(" · ");
@@ -135,11 +140,23 @@
       d.push(fila(esc(datos.tarjeta.nombre || "Tarjeta") + tag, "−" + plata(r.tTarjeta), { det }));
     }
     for (const a of r.ahorro) d.push(fila(esc(a.nombre) + `<span class="tag save">ahorro</span>`, "−" + plata(a.monto)));
-    for (const g of r.gastos) d.push(fila(esc(g.nombre), "−" + plata(g.monto), { det: g.fecha ? fecha(g.fecha) : "" }));
-    d.push(fila("Libre", plata(r.libre), { cls: "total" }));
+    for (const g of r.gastos) {
+      const p = r.presupuestos.find((x) => x.nombre === g.nombre);
+      const det = [g.fecha ? fecha(g.fecha) : "", p && p.usado ? `Gastaste ${plata(p.usado)} de ${plata(p.monto)}` : ""].filter(Boolean).join(" · ");
+      d.push(fila(esc(g.nombre), "−" + plata(g.monto), { det }));
+    }
+    d.push(fila("Libre del mes", plata(r.libre), { cls: "total" }));
     html += `<section class="card"><h2>Desglose</h2>${filas(d)}
       ${r.delColchon.length ? `<p class="note">Sale del colchón: ${r.delColchon.map((p) => esc(p.nombre) + " " + plata(p.monto)).join(", ")}.</p>` : ""}
     </section>`;
+
+    // Gastos cargados en el mes
+    if (r.cargados.length) {
+      const lista = [...r.cargados].sort((a, b) => b.fecha.localeCompare(a.fecha));
+      html += `<section class="card"><h2>Gastos del mes <small class="num">${plata(r.cargados.reduce((a, g) => a + g.monto, 0))}</small></h2>${filas(lista.map((g) =>
+        `<li><span class="name">${esc(g.nombre)}${g.para ? `<span class="tag est">${esc(g.para)}</span>` : ""}<small>${fecha(g.fecha)}</small></span><span class="amt num">${plata(g.monto)}</span>${g.id ? `<button class="x" data-borrar="${esc(g.id)}" aria-label="Borrar ${esc(g.nombre)}">×</button>` : ""}</li>`
+      ))}</section>`;
+    }
 
     // Próximos meses
     const meses = F.rangoMeses(datos, inicio, MESES_ADELANTE);
@@ -188,7 +205,79 @@
     }
 
     app.innerHTML = html;
+    app.querySelectorAll("[data-borrar]").forEach((b) => {
+      b.onclick = () => {
+        const id = b.dataset.borrar;
+        const g = (datos.gastos || []).find((x) => x.id === id);
+        if (!g || !confirm(`¿Borrar "${g.nombre}" de ${plata(g.monto)}?`)) return;
+        cambiar((d) => { d.gastos = (d.gastos || []).filter((x) => x.id !== id); });
+      };
+    });
+    llenarFormularios(r);
   }
+
+  // ---------- Cargar desde la solapa ----------
+  function llenarFormularios(r) {
+    $("cargar").classList.remove("hidden");
+    if (!$("g-fecha").value) $("g-fecha").value = hoyISO();
+    const paras = r.gastos.map((g) => g.nombre);
+    $("g-para").innerHTML = `<option value="">Gasto suelto</option>` + paras.map((n) => `<option>${esc(n)}</option>`).join("");
+    $("a-fijo").innerHTML = (datos.fijos || []).map((f, i) => `<option value="${i}">${esc(f.nombre)}</option>`).join("");
+    const meses = F.rangoMeses(datos, mesHoy(), 6);
+    const prev = $("a-desde").value;
+    $("a-desde").innerHTML = meses.map((m) => `<option value="${m}">${nombreMes(m)}</option>`).join("");
+    $("a-desde").value = prev || F.addMonths(mesHoy(), 1);
+  }
+
+  // Aplica un cambio sobre la última versión de los datos en la base y la guarda.
+  async function cambiar(fn) {
+    if (!conectada()) return aviso("Entrá con tu cuenta para poder cargar.");
+    aviso("Guardando…", true);
+    try {
+      let final = null;
+      await DB().cambiar(SOLAPA, (d) => {
+        if (!d || !Array.isArray(d.sueldo)) throw new Error("vacio");
+        fn(d);
+        d.actualizado = hoyISO();
+        final = d;
+        return d;
+      });
+      guardar(final); datos = final; render(); aviso("Guardado.", true);
+      return true;
+    } catch (e) {
+      aviso(e && e.message === "vacio" ? "Todavía no hay datos de finanzas en la base. No se guardó." : "No pude guardar en la base de datos. No se guardó.");
+      return false;
+    }
+  }
+
+  $("form-gasto").onsubmit = async (ev) => {
+    ev.preventDefault();
+    const monto = Math.round(Number(String($("g-monto").value).replace(/[^0-9]/g, "")));
+    const nombre = $("g-nombre").value.trim();
+    const fechaG = $("g-fecha").value;
+    if (!nombre || !monto || !fechaG) return aviso("Completá qué fue, cuánto y la fecha.");
+    const g = { id: Date.now().toString(36), fecha: fechaG, nombre, monto };
+    if ($("g-para").value) g.para = $("g-para").value;
+    if (await cambiar((d) => { (d.gastos = d.gastos || []).push(g); })) {
+      $("g-nombre").value = ""; $("g-monto").value = "";
+    }
+  };
+
+  $("form-aumento").onsubmit = async (ev) => {
+    ev.preventDefault();
+    const i = Number($("a-fijo").value);
+    const monto = Math.round(Number(String($("a-monto").value).replace(/[^0-9]/g, "")));
+    const desde = $("a-desde").value;
+    const f = (datos.fijos || [])[i];
+    if (!f || !monto) return aviso("Elegí el gasto fijo y el monto nuevo.");
+    const ok = await cambiar((d) => {
+      const fx = d.fijos.find((x) => x.nombre === f.nombre);
+      fx.montos = fx.montos.filter((m) => m.desde !== desde);
+      fx.montos.push({ desde, monto });
+      (d.historial = d.historial || []).push({ fecha: hoyISO(), texto: `${f.nombre} pasa a ${plata(monto)} desde ${nombreMes(desde)}` });
+    });
+    if (ok) $("a-monto").value = "";
+  };
 
   function aviso(t, ok) {
     const m = $("msg");
@@ -198,22 +287,12 @@
 
   $("prev").onclick = () => { mes = F.addMonths(mes, -1); render(); };
   $("next").onclick = () => { mes = F.addMonths(mes, 1); render(); };
-  $("btn-conectar").onclick = () => { $("token-box").classList.toggle("hidden"); $("token").focus(); };
-  $("btn-token").onclick = () => {
-    const t = $("token").value.trim();
-    if (!t) return aviso("Pegá el token primero.");
-    localStorage.setItem(TOKEN_KEY, t);
-    $("token").value = "";
-    $("token-box").classList.add("hidden");
-    leerRemoto();
-  };
   $("btn-actualizar").onclick = () => leerRemoto();
   $("btn-desconectar").onclick = () => {
-    if (!confirm("¿Borrar el token y tus datos de finanzas de este dispositivo?")) return;
-    localStorage.removeItem(TOKEN_KEY);
+    if (!confirm("¿Borrar la copia de tus datos de finanzas de este dispositivo?")) return;
     localStorage.removeItem(KEY);
     datos = null;
-    aviso("Listo, este dispositivo quedó desconectado.", true);
+    aviso("Listo, borré la copia de este dispositivo.", true);
     render();
   };
   $("btn-import").onclick = () => $("import-box").classList.toggle("hidden");
@@ -235,6 +314,8 @@
     catch { aviso("No pude copiar desde este navegador."); }
   };
 
+  window.addEventListener("rutinadb:sesion", () => leerRemoto());
   render();
-  leerRemoto();
+  // La sesión se conoce recién cuando db.js termina de cargar.
+  Promise.resolve(DB() && DB().listo).then(leerRemoto, leerRemoto);
 })();
