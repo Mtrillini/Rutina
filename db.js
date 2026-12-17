@@ -5,7 +5,7 @@
 (function () {
   const URL = "https://htjtunuxfvziulvlpjdj.supabase.co";
   const CLAVE = "sb_publishable_zYsqOvWECCV7Giz2bI6GRQ_807aY_-6";
-  const LIB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.min.js";
+  const LIB = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js";
 
   let cliente = null;
   let usuaria = null;
