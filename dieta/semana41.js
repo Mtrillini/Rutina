@@ -6,15 +6,15 @@
 
 const SEMANA_41 = [
   {
-    id: "lun", corto: "Lun", nombre: "Lunes 21", especial: "Día especial frutas, verduras y arroz", objetivo: "Logré la especial",
+    id: "lun", corto: "Lun", nombre: "Lunes 21", especial: "Día especial frutas, verduras, arroz y pollo o pescado", objetivo: "Logré la especial",
     comidas: [
       ["Infusión + 2 rodajas de ananá asado con canela + 5 almendras"],
       ["5 tomates cherry + líquido"],
-      ["Caldo + ensalada con arroz (150 g de arroz cocido) + gelatina light"],
+      ["Caldo + ensalada con arroz (150 g cocido) y 120 g de pollo a la plancha o 1 lata de atún + gelatina light"],
       ["1 mandarina + infusión"],
       ["Infusión + 10 frutillas con canela + 5 almendras"],
       ["Chips de zanahoria"],
-      ["Caldo + wok de arroz con verduras + gelatina light"],
+      ["Caldo + wok de arroz con verduras y 120 g de pollo o merluza + gelatina light"],
     ],
   },
   {
@@ -26,7 +26,7 @@ const SEMANA_41 = [
       ["30 g de queso por salud + 5 frutillas"],
       ["Café con leche + 1 rebanada de pan de salvado + queso untable + 1 feta de jamón"],
       ["1 paquete chico de gomitas comunes (sin polioles)"],
-      ["Caldo + pizza capresse de tomate (1 huevo + 1 clara) + ensalada + 10 frutillas"],
+      ["Caldo + pizza capresse de tomate (1 huevo + 1 clara) con 100 g de pollo desmenuzado arriba + ensalada + 10 frutillas"],
     ],
   },
   {
@@ -46,11 +46,11 @@ const SEMANA_41 = [
     comidas: [
       ["Café con leche + ½ tortilla de salvado salada (cherry y aceitunas)"],
       ["10 almendras + líquido"],
-      ["Caldo + ensalada + omelette de espinaca y zapallito (2 huevos) con queso untable + 1 naranja"],
+      ["Caldo + ensalada + omelette de espinaca y zapallito (2 huevos) relleno con 100 g de pollo y queso untable + 1 naranja"],
       ["1 feta de jamón y 1 de queso"],
       ["Café con leche + ½ tortilla de salvado"],
       ["5 tomates cherry"],
-      ["Cena de Nochebuena: entrada, plato principal, postre, mesa dulce y brindis. Elegí lo que más te gusta (mirá la guía)"],
+      ["Cena de Nochebuena: el plato principal siempre con carne, pollo o pescado (120 g). Entrada, postre, mesa dulce y brindis: elegí lo que más te gusta (mirá la guía)"],
     ],
   },
   {
@@ -58,7 +58,7 @@ const SEMANA_41 = [
     comidas: [
       ["Licuado de 10 frutillas con 100 cc de leche deslactosada + 30 g de queso"],
       ["Huevo relleno sin ajo + líquido"],
-      ["Almuerzo de Navidad: elegí lo que más te gusta y dejá lo otro para otro día (mirá la guía)"],
+      ["Almuerzo de Navidad: el plato principal siempre con carne, pollo o pescado (120 g). Lo demás, elegí lo que más te gusta y dejá el resto para otro día (mirá la guía)"],
       ["10 almendras + infusión"],
       ["Infusión + ensalada de frutas (kiwi, frutillas y ananá)"],
       ["Chips de zanahoria"],
@@ -70,7 +70,7 @@ const SEMANA_41 = [
     comidas: [
       ["Café con leche + 1 rebanada de pan de salvado en 8 + queso untable + mermelada light (o canela)"],
       ["1 naranja + líquido"],
-      ["Caldo + 2 milanesas de zucchini con queso + ensalada con 1 lata de atún + 1 kiwi"],
+      ["Caldo + 2 milanesas de zucchini con queso + 120 g de pollo a la plancha (o 1 lata de atún en la ensalada) + ensalada + 1 kiwi"],
       ["Crema moka + infusión"],
       ["Mini tarta de frutillas y chocolate sin harina"],
       ["1 feta de jamón y 1 de queso"],
@@ -86,7 +86,7 @@ const SEMANA_41 = [
       ["10 almendras + líquido"],
       ["Licuado de frutillas o ananá + pan de salvado con queso untable, tomate, albahaca y aceitunas"],
       ["1 golosina light sin polioles"],
-      ["Caldo + 3 muffins de verdura al microondas + ensalada + cortado"],
+      ["Caldo + 3 muffins de verdura al microondas + 100 g de pollo o merluza + ensalada + cortado"],
     ],
   },
 ];
@@ -94,7 +94,7 @@ const SEMANA_41 = [
 const GUIA_FIESTAS = {
   titulo: "Guía para la mesa de las fiestas",
   ingredientes: [
-    "Plato principal: pollo, cerdo, peceto, vitel toné o lengua, carnes al horno o a la parrilla",
+    "Plato principal, siempre con proteína (120 g): pollo, cerdo, peceto, vitel toné, lengua, pescado, carnes al horno o a la parrilla",
     "Entradas aptas: tomates rellenos de atún, huevos rellenos, matambre, arrollados de jamón y queso, ensaladas sin cebolla",
     "Ensalada rusa: mejor sin arvejas (papa, zanahoria y huevo están bien)",
     "Postre y mesa dulce: frutillas, ananá, uvas (1 taza), gelatina, almendras y nueces (unas 10), maní con chocolate",
@@ -118,13 +118,18 @@ const RECETAS_41 = {
       "O espinaca o acelga en lugar de la lechuga",
       "Limón y sal (sin aceite)",
     ],
-    pasos: ["Herví el arroz y dejalo enfriar.", "Mezclalo con las verduras y aliñá con limón y sal."],
-    nota: "Día especial: solo frutas, verduras y arroz, sin queso ni huevo. Saqué el pepino porque no siempre lo tenés; si hay, sumalo.",
+    pasos: [
+      "Herví el arroz y dejalo enfriar.",
+      "Cociná 120 g de pollo a la plancha con limón y sal, y cortalo en tiras (o usá 1 lata de atún al natural).",
+      "Mezclá todo con las verduras y aliñá con limón y sal.",
+    ],
+    nota: "Le sumé pollo o atún, así que el día especial queda de frutas, verduras, arroz y pollo o pescado. Sin queso ni huevo.",
   },
   "lun-6": {
     titulo: "Wok de arroz",
     ingredientes: [
       "150 g de arroz cocido",
+      "120 g de pechuga en tiras o filet de merluza en cubos",
       "Morrones de colores y zanahoria en tiras finas",
       "Berenjena en tiras (si no tenés: zucchini)",
       "Brotes de soja y champiñones de lata enjuagados",
@@ -132,12 +137,13 @@ const RECETAS_41 = {
       "Opcional: repollo blanco rallado (½ taza)",
     ],
     pasos: [
+      "Dorá primero el pollo (o la merluza, con cuidado para que no se rompa) y reservalo.",
       "Saltá con rocío vegetal los morrones y la zanahoria.",
       "Sumá la berenjena o el zucchini. A mitad de cocción, la salsa de soja (poca, tiene mucha sal).",
       "Al final, los brotes, los champiñones y las semillas.",
-      "Agregá el arroz cuando las verduras estén crujientes.",
+      "Agregá el arroz y el pollo o el pescado cuando las verduras estén crujientes.",
     ],
-    nota: "Sin queso: este día es solo verduras, frutas y arroz. La salsa de soja es apta low FODMAP.",
+    nota: "Sin queso ni huevo. La salsa de soja es apta low FODMAP.",
   },
   "mar-0": {
     titulo: "Pan de salvado de avena",
@@ -170,12 +176,13 @@ const RECETAS_41 = {
       "1 huevo + 1 clara, perejil, sal y pimienta",
       "1 feta de queso o 30 g de mozzarella light",
       "Orégano y 2 aceitunas picadas",
+      "100 g de pollo cocido desmenuzado (sobra del mediodía o hecho a la plancha)",
       "Ensalada de rúcula, lechuga y espinaca",
     ],
     pasos: [
       "Cociná las rodajas de tomate en una sartén redonda, formando un círculo.",
       "Batí el huevo con la clara y los condimentos, y volcalo sobre los tomates cuando estén bien cocidos.",
-      "Poné el queso y el orégano, tapá, y cuando se derrita sacala del fuego. Terminá con las aceitunas.",
+      "Poné el pollo desmenuzado, el queso y el orégano, tapá, y cuando se derrita sacala del fuego. Terminá con las aceitunas.",
     ],
     nota: "No lleva harina: la base es de tomate y huevo.",
   },
@@ -216,10 +223,11 @@ const RECETAS_41 = {
   },
   "jue-2": {
     titulo: "Omelette de espinaca y zapallito",
-    ingredientes: ["2 huevos", "Espinaca y zapallito rallado y escurrido", "1 cda de queso untable", "Sal, pimienta y nuez moscada"],
+    ingredientes: ["2 huevos", "Espinaca y zapallito rallado y escurrido", "100 g de pollo cocido desmenuzado", "1 cda de queso untable", "Sal, pimienta y nuez moscada"],
     pasos: [
       "Saltá las verduras 3 minutos con rocío vegetal.",
-      "Volcá los huevos batidos encima, cociná a fuego bajo y, antes de doblar, poné el queso untable.",
+      "Volcá los huevos batidos encima y cociná a fuego bajo.",
+      "Antes de doblar, poné el pollo y el queso untable.",
     ],
   },
   "jue-6": GUIA_FIESTAS,
@@ -240,7 +248,7 @@ const RECETAS_41 = {
       "1 huevo con sal, pimienta y perejil (sin ajo)",
       "Salvado de avena mezclado con queso rallado, en vez de polenta o pan rallado",
       "1 feta de queso magro por rodaja",
-      "Ensalada con 1 lata de atún al natural",
+      "120 g de pechuga a la plancha, o 1 lata de atún al natural para la ensalada",
     ],
     pasos: [
       "Cociná las rodajas 2 minutos en el microondas, tapadas, con 2 cdas de agua, y escurrilas.",
@@ -248,7 +256,7 @@ const RECETAS_41 = {
       "Horno a 200 °C sobre placa con rocío, hasta que estén doradas.",
       "Poné el queso encima y volvé al horno hasta que se derrita.",
     ],
-    nota: "Le sumé el atún a la ensalada porque las milanesas de verdura solas tienen poca proteína.",
+    nota: "Le sumé pollo o atún porque las milanesas de verdura solas tienen poca proteína.",
   },
   "sab-4": {
     titulo: "Mini tarta de frutillas y chocolate",
@@ -305,13 +313,15 @@ const RECETAS_41 = {
       "1 cda de queso untable",
       "1 huevo + 2 claras",
       "Condimentos. Si queda chirlo, 1 cda de salvado de avena",
+      "100 g de pechuga o filet de merluza a la plancha",
     ],
     pasos: [
       "Escurrí muy bien la verdura y mezclala con el queso untable, el huevo, las claras y los condimentos.",
       "Repartí en 3 recipientes aptos para microondas.",
       "Microondas 1 minuto y medio cada uno, de a uno.",
+      "Cociná el pollo o la merluza a la plancha con limón y servilo con los muffins y la ensalada.",
     ],
-    nota: "Opción fácil: ensalada con huevo a la plancha.",
+    nota: "Opción fácil: ensalada con pollo o huevo a la plancha.",
   },
 };
 
