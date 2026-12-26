@@ -302,12 +302,120 @@ const RECETAS_42 = {
   },
 };
 
+// Lista del súper: sumé las cantidades del menú y de las recetas (con las meriendas de entreno
+// y 2 tandas de caldo) y redondeé para arriba. Cada producto: [id, nombre, cantidad, nota].
+// El id guarda el tilde: no cambiarlo una vez publicado.
+const SUPER_42 = [
+  {
+    titulo: "Verdulería · verduras",
+    items: [
+      ["lechuga", "Lechuga", "2 plantas"],
+      ["rucula", "Rúcula", "1 atado"],
+      ["espinaca", "Espinaca", "1 atado chico"],
+      ["tomate", "Tomate", "8 (1 kg)"],
+      ["cherry", "Tomates cherry", "2 bandejas (unos 30)"],
+      ["zanahoria", "Zanahoria", "10 (1 kg)", "4 son para el caldo"],
+      ["pepino", "Pepino", "2"],
+      ["zucchini", "Zucchini", "2"],
+      ["morron", "Morrón rojo", "2"],
+      ["zapallo", "Zapallo", "1 trozo (700 g)", "Para el caldo y la ensalada del jueves"],
+      ["brocoli", "Brócoli", "1 chico"],
+      ["chauchas", "Chauchas", "100 g"],
+      ["verdeo", "Verdeo", "13 (unos 2 atados)", "Se usa solo la parte verde"],
+      ["puerro", "Puerro", "4", "Se usa solo la parte verde"],
+      ["perejil", "Perejil", "1 atado"],
+      ["albahaca", "Albahaca", "1 atado"],
+      ["jengibre", "Jengibre", "1 trozo chico"],
+      ["ajo", "Ajo", "1 cabeza", "Solo para el aceite de ajo: se cuela y se tira"],
+    ],
+  },
+  {
+    titulo: "Verdulería · frutas",
+    items: [
+      ["frutillas", "Frutillas", "600 g", "300 g son para la torta del lunes"],
+      ["naranja", "Naranja", "4"],
+      ["limon", "Limón", "5"],
+      ["kiwi", "Kiwi", "3"],
+      ["mandarina", "Mandarina", "2"],
+      ["anana", "Ananá", "2 rodajas"],
+      ["uvas", "Uvas", "1 racimo chico", "Hasta 6 por vez"],
+    ],
+  },
+  {
+    titulo: "Carnicería y pescadería",
+    items: [
+      ["pollo", "Pechuga de pollo", "800 g", "Freezá la del viernes (100 g) y la del domingo (220 g)"],
+      ["lomo", "Lomo", "400 g", "Martes, miércoles y sábado. Freezá la porción del sábado"],
+    ],
+  },
+  {
+    titulo: "Lácteos, fiambres y huevos",
+    items: [
+      ["huevos", "Huevos", "3 docenas y media", "Son 39, contando un huevo por cada clara"],
+      ["leche", "Leche descremada deslactosada", "3 litros"],
+      ["leche-polvo", "Leche en polvo deslactosada", "100 g"],
+      ["untable", "Queso untable light", "400 g"],
+      ["por-salud", "Queso por salud light", "250 g"],
+      ["queso-fetas", "Queso en fetas", "3 fetas"],
+      ["queso-hebras", "Queso en hebras", "20 g"],
+      ["mozzarella", "Mozzarella light", "50 g", "Para los pinchos capresse"],
+      ["jamon", "Jamón cocido", "10 fetas (200 g)", "Que no tenga cebolla ni ajo"],
+      ["postre", "Postre de chocolate light deslactosado", "2 potes"],
+    ],
+  },
+  {
+    titulo: "Almacén",
+    items: [
+      ["atun", "Atún al natural", "1 lata"],
+      ["caballa", "Caballa al natural", "1 lata"],
+      ["garbanzos", "Garbanzos", "1 lata"],
+      ["salvado", "Salvado de avena", "350 g", "Si te quedó pan de salvado en el freezer, alcanza con 2 cdas"],
+      ["harina", "Harina de avena o de arroz", "100 g", "Para la torta de frutillas"],
+      ["arroz", "Arroz común", "1 paquete chico"],
+      ["almendras", "Almendras", "40 (50 g)"],
+      ["nuez", "Nueces", "1"],
+      ["chia", "Semillas de chía", "4 cdas (50 g)"],
+      ["semillas", "Semillas para la ensalada", "2 cditas"],
+      ["mermelada", "Mermelada light", "1 frasco", "Sin polioles: sorbitol, maltitol ni xilitol"],
+      ["gelatina", "Gelatina light", "1 sobre", "Sin polioles"],
+      ["mousse", "Mousse light en polvo", "1 sobre", "Sin polioles. Se prepara con leche deslactosada"],
+      ["helado", "Helado de agua", "2", "Miércoles y jueves"],
+      ["pancakes", "Pancakes salados de avena y quinoa", "25 g", "Solo si entrenás el jueves"],
+      ["aceitunas", "Aceitunas", "2"],
+    ],
+  },
+  {
+    titulo: "Fijate si ya tenés en casa",
+    items: [
+      ["infusiones", "Café, té o mate"],
+      ["edulcorante", "Edulcorante (sucralosa o stevia)"],
+      ["cacao", "Cacao amargo"],
+      ["maicena", "Maicena"],
+      ["polvo-hornear", "Polvo de hornear"],
+      ["aceite", "Aceite de oliva"],
+      ["rocio", "Rocío vegetal"],
+      ["mostaza", "Mostaza"],
+      ["mayonesa", "Mayonesa light", "", "Sin ajo ni cebolla"],
+      ["condimentos", "Sal, pimienta, canela, cúrcuma, pimentón, comino, orégano, nuez moscada y laurel"],
+      ["papel", "Papel manteca"],
+    ],
+  },
+  {
+    titulo: "Para las fiestas, si cocinás vos",
+    items: [
+      ["fiestas-principal", "Carne, pollo o pescado", "120 g por persona y comida", "Cena del 31 y almuerzo del 1"],
+      ["fiestas-brindis", "Espumante o vino", "1 botella", "Mejor que la sidra, que es de manzana"],
+    ],
+  },
+];
+
 SEMANAS.unshift({
   id: "semana-4-2",
   nombre: "Semana 4.2 (Año Nuevo)",
   dias: SEMANA_42,
   personas: [0], // solo ella
   recetas: RECETAS_42,
+  compras: SUPER_42,
   entreno: {
     toma: 4,
     merienda: [

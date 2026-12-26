@@ -16,6 +16,7 @@
     plato: svg('<circle cx="12" cy="13" r="6.5"/><circle cx="12" cy="13" r="3"/><path d="M3 4v5a1.5 1.5 0 0 0 1.5 1.5M3 4v16M21 4c-1.5 1-2 3-2 6h2v10"/>'),
     luna: svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>'),
     libro: svg('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/>'),
+    carrito: svg('<path d="M2.5 4h2.2l2.4 11h10.6l2.3-8H5.6"/><circle cx="8.5" cy="19.5" r="1.4"/><circle cx="16.5" cy="19.5" r="1.4"/>'),
     rayo: svg('<path d="M13 2.5 5 13.5h6l-1 8 8-11h-6Z"/>'),
   };
   const ICONO_TOMA = ["taza", "fruta", "plato", "fruta", "taza", "fruta", "luna"];
@@ -53,8 +54,10 @@
 
   // ---------- estado guardado ----------
   // store = { persona, semana, semanas: { [semanaId]: { [persona]: { [diaId]: { m: [{s, n}], obj } } } } }
+  // Lista del súper: semanas[semanaId].super = { [productoId]: { ok, t, n?, x? } }
+  //   ok = tildado, t = cuándo se tocó, n = nombre (solo lo agregado a mano), x = quitado.
   let store = load();
-  let tab = null; // id del día o "resumen"
+  let tab = null; // id del día, "super" o "resumen"
 
   function load() {
     try {
@@ -86,9 +89,14 @@
     try {
       const remoto = await RutinaDB.leer("dieta");
       if (remoto && remoto.semanas) {
+        const faltaSubir = sumarSuper(remoto, store);
         store = remoto;
         localStorage.setItem(KEY, JSON.stringify(store));
         render();
+        if (faltaSubir) {
+          sincronizada = true;
+          subirLuego();
+        }
       } else if (!remoto) {
         await RutinaDB.guardar("dieta", store);
       } else {
@@ -98,6 +106,20 @@
       }
       sincronizada = true;
     } catch (e) { /* sin conexión: sigue con lo del dispositivo */ }
+  }
+  // En el súper suele no haber señal: lo tildado sin conexión no se pierde al volver a abrir.
+  // Suma a lo de la base solo los productos tocados más tarde en este dispositivo; el resto no se toca.
+  function sumarSuper(remoto, local) {
+    let cambio = false;
+    Object.entries(local.semanas).forEach(([id, w]) => {
+      Object.entries(w.super || {}).forEach(([k, it]) => {
+        const base = ((remoto.semanas[id] || {}).super || {})[k];
+        if (base && base.t >= it.t) return;
+        ((remoto.semanas[id] ||= {}).super ||= {})[k] = it;
+        cambio = true;
+      });
+    });
+    return cambio;
   }
   window.addEventListener("rutinadb:sesion", (e) => {
     if (e.detail.conectada) sincronizar();
@@ -170,6 +192,7 @@
   function renderTabs() {
     const hoy = hoyId();
     $("#tabs").innerHTML =
+      `<button class="tab super ${tab === "super" ? "active" : ""}" data-t="super">${ICONOS.carrito}Súper</button>` +
       semana().dias
         .map((d) => `<button class="tab ${tab === d.id ? "active" : ""} ${d.id === hoy ? "today" : ""}" data-t="${d.id}">${d.corto}</button>`)
         .join("") +
@@ -223,6 +246,65 @@ ${entrena(p, d.id) ? `
         </section>`;
     });
     return html;
+  }
+
+  // ---------- lista del súper ----------
+  const superReg = () => (store.semanas[semana().id] || {}).super || {};
+  function superGuardar(id, cambios) {
+    const lista = ((store.semanas[semana().id] ||= {}).super ||= {});
+    lista[id] = { ...lista[id], ...cambios, t: Date.now() };
+  }
+  const superPropios = () => Object.entries(superReg()).filter(([, it]) => it.n && !it.x);
+  const superIds = () => [
+    ...(semana().compras || []).flatMap((g) => g.items.map(([id]) => id)),
+    ...superPropios().map(([id]) => id),
+  ];
+
+  function productoHTML(id, nombre, cant, nota, propio) {
+    const ok = !!(superReg()[id] || {}).ok;
+    return `
+      <li class="prod ${ok ? "ok" : ""}">
+        <label>
+          <input type="checkbox" class="chk prod-chk" data-id="${esc(id)}" ${ok ? "checked" : ""}>
+          <span class="prod-txt"><span class="prod-n">${esc(nombre)}</span>${nota ? `<small>${esc(nota)}</small>` : ""}</span>
+          ${cant ? `<span class="prod-c">${esc(cant)}</span>` : ""}
+        </label>
+        ${propio ? `<button class="prod-x" data-id="${esc(id)}" aria-label="Quitar ${esc(nombre)}">×</button>` : ""}
+      </li>`;
+  }
+
+  function renderSuper() {
+    const grupos = semana().compras || [];
+    const propios = superPropios();
+    return `
+      <div class="day-head"><h2>Lista del súper</h2><span class="badge" id="super-cnt"></span></div>
+      <p class="super-ayuda">${grupos.length
+        ? "Tildá lo que ya tenés en casa y lo que vas poniendo en el carrito."
+        : "Esta semana no tiene lista cargada, pero podés anotar tus productos."}</p>
+      <div class="bar super-bar"><i id="super-bar"></i></div>
+      ${grupos.map((g) => `
+        <section class="card super-grupo">
+          <h3>${esc(g.titulo)}</h3>
+          <ul>${g.items.map(([id, n, c, nota]) => productoHTML(id, n, c, nota)).join("")}</ul>
+        </section>`).join("")}
+      <section class="card super-grupo">
+        <h3>Lo que agregás vos</h3>
+        <ul>${propios.map(([id, it]) => productoHTML(id, it.n, "", "", true)).join("")}</ul>
+        <form class="super-form" id="super-form">
+          <input type="text" id="super-nuevo" maxlength="80" placeholder="Agregar un producto" aria-label="Agregar un producto" autocomplete="off">
+          <button type="submit">Agregar</button>
+        </form>
+      </section>
+      <button class="super-limpiar" id="super-limpiar">Destildar todo</button>`;
+  }
+  function pintarSuperCuenta() {
+    const ids = superIds();
+    const reg = superReg();
+    const ok = ids.filter((id) => (reg[id] || {}).ok).length;
+    $("#super-cnt").textContent = ids.length && ok === ids.length ? "¡Lista completa!" : `${ok} de ${ids.length}`;
+    $("#super-cnt").hidden = !ids.length;
+    $("#super-bar").style.width = (ids.length ? pct(ok, ids.length) : 0) + "%";
+    $("#super-limpiar").hidden = !ok;
   }
 
   // ---------- pesaje ----------
@@ -357,6 +439,13 @@ ${entrena(p, d.id) ? `
   function render() {
     renderHeader();
     renderTabs();
+    if (tab === "super") {
+      const escribiendo = $("#super-nuevo") ? $("#super-nuevo").value : "";
+      $("#view").innerHTML = renderSuper();
+      $("#super-nuevo").value = escribiendo;
+      pintarSuperCuenta();
+      return;
+    }
     const d = semana().dias.find((x) => x.id === tab);
     $("#view").innerHTML = d ? renderDia(d) : renderResumen();
   }
@@ -392,6 +481,18 @@ ${entrena(p, d.id) ? `
       return;
     }
 
+    const quitar = e.target.closest(".prod-x");
+    if (quitar) { superGuardar(quitar.dataset.id, { x: true }); save(); render(); return; }
+
+    if (e.target.id === "super-limpiar") {
+      if (!confirm("¿Destildar toda la lista del súper?")) return;
+      const reg = superReg();
+      superIds().filter((id) => (reg[id] || {}).ok).forEach((id) => superGuardar(id, { ok: false }));
+      save();
+      render();
+      return;
+    }
+
     if (e.target.id === "copy") {
       const txt = textoResumen();
       (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject())
@@ -400,7 +501,26 @@ ${entrena(p, d.id) ? `
     }
   });
 
+  document.addEventListener("submit", (e) => {
+    if (e.target.id !== "super-form") return;
+    e.preventDefault();
+    const campo = $("#super-nuevo");
+    const n = campo.value.trim();
+    if (!n) return;
+    superGuardar("mio-" + Date.now(), { n, ok: false });
+    campo.value = "";
+    save();
+    render();
+    $("#super-nuevo").focus();
+  });
+
   document.addEventListener("change", (e) => {
+    if (e.target.classList.contains("prod-chk")) {
+      superGuardar(e.target.dataset.id, { ok: e.target.checked });
+      save();
+      e.target.closest(".prod").classList.toggle("ok", e.target.checked);
+      pintarSuperCuenta();
+    }
     if (e.target.id === "obj") {
       diaReg(persona(), tab).obj = e.target.checked;
       save();
@@ -457,7 +577,9 @@ ${entrena(p, d.id) ? `
   });
   $("#reset").addEventListener("click", () => {
     if (!confirm(`¿Borrar todo lo anotado en ${semana().nombre} (de los dos)?`)) return;
-    delete store.semanas[semana().id];
+    // La lista del súper no es registro de comidas: queda como está.
+    const lista = superReg();
+    store.semanas[semana().id] = Object.keys(lista).length ? { super: lista } : {};
     save();
     render();
     toast("Semana en blanco");
