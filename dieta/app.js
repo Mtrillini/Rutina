@@ -281,6 +281,7 @@ ${entrena(p, d.id) ? `
       <p class="super-ayuda">${grupos.length
         ? "Tildá lo que ya tenés en casa y lo que vas poniendo en el carrito."
         : "Esta semana no tiene lista cargada, pero podés anotar tus productos."}</p>
+      ${semana().comprasNota ? `<p class="super-ayuda">${esc(semana().comprasNota)}</p>` : ""}
       <div class="bar super-bar"><i id="super-bar"></i></div>
       ${grupos.map((g) => `
         <section class="card super-grupo">

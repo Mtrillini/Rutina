@@ -147,7 +147,7 @@ const SEMANAS = [
 ];
 
 const REEMPLAZOS = [
-  ["Manzana, durazno, cerezas", "Naranja, mandarina, 2 kiwis, 10 frutillas, 1 taza de ananá, uvas o arándanos"],
+  ["Manzana, durazno, cerezas", "Naranja, mandarina, 2 kiwis, 10 frutillas, uvas o arándanos"],
   ["Banana madura", "Banana firme, apenas amarilla"],
   ["1/4 palta", "1/8 palta (30 g)"],
   ["Ajo y cebolla", "Aceite de ajo colado, parte verde del verdeo y del puerro, ciboulette"],

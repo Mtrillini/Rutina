@@ -1,6 +1,8 @@
 // Semana 4.2 (Yesi Nutri, Año Nuevo 2026/2027) adaptada a low FODMAP. Solo para ella.
 // Sigue los criterios de la 4.1: sin yogur, sin banana y sin harinas; sin ajo ni cebolla,
 // lácteos deslactosados y frutas low FODMAP (nada de manzana, pera ni pasas de uva).
+// Sin lo que no le gusta: rúcula, brócoli, chauchas, ananá, garbanzos, postre de chocolate, mermelada,
+// gelatina, mousse en polvo, mayonesa ni alcohol.
 // Las siete tomas de cada día tienen algo de proteína, también las colaciones.
 // Porciones según Monash: 5 frutillas (65 g) o 6 uvas por vez.
 // "Infusión con leche" = 100 cc de leche descremada deslactosada. "Caldo" = caldo casero.
@@ -10,20 +12,20 @@ const SEMANA_42 = [
     id: "lun", corto: "Lun", nombre: "Lunes 28", especial: "Día especial desintoxicante + proteína", objetivo: "Logré la especial",
     comidas: [
       ["Infusión con 200 cc de leche + 10 almendras + 1 huevo duro"],
-      ["Licuado de naranja, ananá y verdes + 2 claras duras"],
-      ["Caldo + ensalada 3x2 con 120 g de pollo a la plancha o 1 lata de atún + gelatina light"],
+      ["Licuado de naranja, frutillas y verdes + 2 claras duras"],
+      ["Caldo + ensalada 3x2 con 120 g de pollo a la plancha o 1 lata de atún + té de menta o verde"],
       ["1 mandarina + 30 g de queso por salud"],
       ["Infusión con leche + 1 porción de torta de frutillas"],
       ["Chips de zanahoria con dip de 2 cdas de queso untable y verdeo"],
-      ["Caldo + pollo a la cúrcuma (120 g) + ensalada de lechuga y pepino + gelatina light"],
+      ["Caldo + pollo a la cúrcuma (120 g) + ensalada de lechuga y pepino + té de menta o verde"],
     ],
   },
   {
     id: "mar", corto: "Mar", nombre: "Martes 29", especial: "", objetivo: "Competencia",
     comidas: [
-      ["Infusión con leche + 1 rebanada de pan de salvado de avena + queso untable + mermelada light sin polioles + 1 feta de jamón"],
+      ["Infusión con leche + 1 rebanada de pan de salvado de avena + queso untable, canela y edulcorante + 1 feta de jamón"],
       ["10 almendras + 1 huevo duro + líquido"],
-      ["Caldo + hummus sin ajo (¼ taza de garbanzos) en hojas de lechuga con 120 g de lomo o pollo en tiras + chips de zanahoria + 1 naranja"],
+      ["Caldo + rolls de lechuga con 120 g de lomo o pollo en tiras y crema de queso, limón y pimentón + chips de zanahoria + 1 naranja"],
       ["5 frutillas + 30 g de queso por salud + líquido"],
       ["Infusión con leche + tostado en pan nube con 1 feta de jamón y 1 de queso"],
       ["5 tomates cherry + 2 claras duras"],
@@ -36,7 +38,7 @@ const SEMANA_42 = [
       ["Infusión con leche + 1 feta de jamón + 1 feta de queso + 1 huevo revuelto"],
       ["1 vaso de leche deslactosada fría con cacao y canela + 2 claras duras"],
       ["Caldo colado + pollo (120 g) con salsa de queso y jamón + helado de agua"],
-      ["Mousse light con leche deslactosada + copete de queso untable + líquido"],
+      ["Crema de cacao casera + líquido"],
       ["Infusión con leche + tortilla de queso (2 claras)"],
       ["Café con leche + 1 feta de jamón"],
       ["Caldo colado + sándwich de lomo (120 g) en pan nube con salsa de mostaza + cortado"],
@@ -63,7 +65,7 @@ const SEMANA_42 = [
       ["Opcional, si tenés hambre: 2 claras duras + líquido"],
       ["Opcional, si tenés hambre: infusión con leche + 1 feta de jamón y 1 de queso + 1 kiwi"],
       ["Opcional: 5 tomates cherry con 2 cdas de queso untable"],
-      ["Caldo + 2 muffins de verdura al microondas + 100 g de pollo o merluza + ensalada de rúcula y cherry + cortado"],
+      ["Caldo + 2 muffins de verdura al microondas + 100 g de pollo o merluza + ensalada de lechuga y cherry + cortado"],
     ],
   },
   {
@@ -72,7 +74,7 @@ const SEMANA_42 = [
       ["Licuado de 5 frutillas con 100 cc de leche deslactosada + 10 almendras + 1 huevo revuelto"],
       ["Pudding de chía con leche deslactosada"],
       ["Caldo + caballa al verdeo (1 lata al natural) + ensalada + 1 mandarina"],
-      ["Postre de chocolate light deslactosado + copete de queso untable"],
+      ["Crema de cacao casera"],
       ["Arroz con leche deslactosada y proteína extra (1 pote chico)"],
       ["Huevo relleno sin ajo"],
       ["Caldo + 2 tacos light de lomo (120 g) + 1 kiwi"],
@@ -83,8 +85,8 @@ const SEMANA_42 = [
     comidas: [
       ["Infusión con leche + revuelto de 1 huevo y 1 clara"],
       ["1 naranja + 1 feta de jamón + líquido"],
-      ["Caldo + brochettes de pollo (120 g) con crema de albahaca + ensalada de rúcula y queso en hebras + 6 uvas"],
-      ["Postre de chocolate light deslactosado + copete de queso untable"],
+      ["Caldo + brochettes de pollo (120 g) con crema de albahaca + ensalada de lechuga, espinaca y queso en hebras + 6 uvas"],
+      ["Crema de cacao casera"],
       ["Infusión con leche + 1 porción de torta de frutillas"],
       ["5 tomates cherry + 2 claras duras"],
       ["Caldo + fugazetta light de verdeo con 100 g de pollo desmenuzado + ensalada de tomate y zanahoria + cortado"],
@@ -98,15 +100,15 @@ const GUIA_ANO_NUEVO = {
     "Plato principal, siempre con proteína (120 g): pollo, cerdo, peceto, vitel toné, lengua, pescado, carnes al horno o a la parrilla",
     "Entradas aptas: tomates rellenos de atún, huevos rellenos, matambre, arrollados de jamón y queso, ensaladas sin cebolla",
     "Ensalada rusa: mejor sin arvejas (papa, zanahoria y huevo están bien)",
-    "Postre y mesa dulce: 5 frutillas, ananá, gelatina, 10 almendras o nueces, maní con chocolate",
+    "Postre y mesa dulce: 5 frutillas, 1 kiwi, helado de agua, 10 almendras o nueces, maní con chocolate",
     "Las uvas de las 12: hasta 6 es la porción low FODMAP",
-    "Brindis: 1 copa de espumante o vino. Mejor que la sidra, que es de manzana",
+    "Brindis sin alcohol: agua con gas con frutillas y limón, bien fría, en copa",
   ],
   pasos: [
     "Pensá qué te funcionó el 24 y el 25 y repetilo. Lo que no, cambialo.",
     "Empezá por el plato principal: la proteína te llena y ayuda a no picotear.",
     "Evitá lo que más te inflama: pan dulce, budines y pan común, turrón con miel, cebolla y ajo, arvejas, manzana, durazno, cerezas y sandía.",
-    "Comé despacio y alterná cada copa con un vaso de agua.",
+    "Comé despacio y tomá agua durante la comida.",
     "Si te pasás, no compenses ni te saltees comidas al otro día: seguí el plan como está.",
   ],
   nota: "La idea de la nutri es elegir a conciencia y disfrutar sin culpa. Esta guía solo marca qué te puede caer mal por el SIBO.",
@@ -133,7 +135,7 @@ const TORTA_FRUTILLAS = {
 
 const HUEVO_RELLENO = {
   titulo: "Huevo relleno sin ajo",
-  ingredientes: ["1 huevo duro", "1 cdita de queso untable", "1 cdita de mayonesa light (sin ajo ni cebolla)", "Perejil, limón, sal y pimienta"],
+  ingredientes: ["1 huevo duro", "2 cditas de queso untable", "½ cdita de mostaza (opcional)", "Perejil, limón, sal y pimienta"],
   pasos: ["Cortá el huevo al medio y sacá la yema.", "Pisá la yema con el resto de los ingredientes.", "Rellená las claras."],
 };
 
@@ -142,6 +144,13 @@ const PUDDING_CHIA = {
   ingredientes: ["2 cdas de semillas de chía", "100 cc de leche deslactosada", "1 cda de leche en polvo deslactosada (suma proteína)", "Edulcorante y canela"],
   pasos: ["Mezclá todo la noche anterior y dejalo en la heladera."],
   nota: "Reemplaza al yogur.",
+};
+
+const CREMA_CACAO = {
+  titulo: "Crema de cacao casera",
+  ingredientes: ["3 cdas de queso untable light", "1 cda de leche en polvo deslactosada", "1 cdita de cacao amargo", "1 chorrito de leche deslactosada", "Edulcorante y canela"],
+  pasos: ["Batí todo hasta que quede cremoso y sin grumos.", "Dejala 30 minutos en la heladera."],
+  nota: "Es una porción. Reemplaza al postre y a la mousse comprados. El sábado hacé doble y guardá la del domingo.",
 };
 
 const PAN_NUBE = {
@@ -162,18 +171,18 @@ const PAN_NUBE = {
 const RECETAS_42 = {
   "lun-1": {
     titulo: "Licuado de fruta y verdura",
-    ingredientes: ["½ naranja", "2 rodajas de ananá (en vez de ½ manzana)", "¼ de pepino y un puñado de espinaca (en vez del apio)", "Jugo de 1 limón y una pizca de jengibre", "Al lado: 2 claras duras"],
+    ingredientes: ["½ naranja", "3 frutillas (en vez de ½ manzana)", "¼ de pepino y un puñado de espinaca (en vez del apio)", "Jugo de 1 limón y una pizca de jengibre", "Al lado: 2 claras duras"],
     pasos: ["Licuá todo con agua fría y hielo. No lo cueles."],
   },
   "lun-2": {
     titulo: "Ensalada 3x2 con pollo o atún",
     ingredientes: [
       "3 crudas: tomate, lechuga y pepino (o zucchini rallado)",
-      "2 cocidas: zanahoria y brócoli (solo las flores)",
+      "2 cocidas: zanahoria y zapallo",
       "120 g de pollo a la plancha o 1 lata de atún al natural",
       "2 cditas de semillas, limón y sal",
     ],
-    pasos: ["Herví la zanahoria y el brócoli.", "Cociná el pollo a la plancha con limón y sal.", "Mezclá todo y aliñá."],
+    pasos: ["Herví la zanahoria y el zapallo en cubos, y dejalos enfriar.", "Cociná el pollo a la plancha con limón y sal.", "Mezclá todo y aliñá."],
     nota: "El PDF la trae solo de verduras. Le sumé la proteína y saqué el apio y la cebolla.",
   },
   "lun-4": TORTA_FRUTILLAS,
@@ -194,21 +203,20 @@ const RECETAS_42 = {
     nota: "Reemplaza las rieras. Si te quedó de la semana pasada en el freezer, usá ese.",
   },
   "mar-2": {
-    titulo: "Hummus sin ajo en lechuga con lomo o pollo",
+    titulo: "Rolls de lechuga con lomo o pollo",
     ingredientes: [
-      "¼ taza de garbanzos de lata, bien enjuagados (el PDF pide ½ lata: es mucho para el SIBO)",
-      "1 cdita de aceite de ajo (en vez del ajo en polvo), limón, sal y pimentón",
-      "Hojas de lechuga grandes",
       "120 g de lomo o pollo en tiras",
+      "Hojas de lechuga grandes",
+      "Crema: 2 cdas de queso untable, 1 cdita de aceite de ajo, limón, sal y pimentón",
       "Chips: 1 zanahoria en láminas finas",
     ],
     pasos: [
       "Horneá las láminas de zanahoria a 180 °C con sal, 15 a 20 minutos, dándolas vuelta.",
-      "Procesá los garbanzos con el aceite de ajo, el limón, sal y un poco de agua limpia (no la de la lata).",
+      "Mezclá los ingredientes de la crema.",
       "Salteá el lomo o el pollo en sartén bien caliente.",
-      "Untá las hojas con hummus, poné la carne, espolvoreá pimentón y enrollá.",
+      "Untá las hojas con la crema, poné la carne, espolvoreá pimentón y enrollá.",
     ],
-    nota: "Si los garbanzos te caen mal, usá 2 cdas de queso untable con limón y pimentón.",
+    nota: "En el PDF es hummus: cambié los garbanzos por la crema de queso.",
   },
   "mar-4": PAN_NUBE,
   "mar-6": {
@@ -229,6 +237,7 @@ const RECETAS_42 = {
     pasos: ["Cociná el pollo a la plancha.", "Aparte, calentá a fuego bajo la leche con el queso untable hasta que quede cremoso.", "Sumá el jamón y los condimentos, y bañá el pollo."],
     nota: "El PDF no trae la receta: la armé con lo que figura en la grilla. Día HIPER, sin verduras.",
   },
+  "mie-3": CREMA_CACAO,
   "mie-4": {
     titulo: "Tortilla de queso",
     ingredientes: ["2 claras", "50 g de queso por salud light rallado", "1 cda de queso untable", "Orégano, sal y pimienta"],
@@ -242,8 +251,8 @@ const RECETAS_42 = {
   },
   "jue-2": {
     titulo: "Ensalada con atún",
-    ingredientes: ["1 lata de atún al natural", "3 crudas: lechuga, tomate y zanahoria rallada", "2 cocidas: chauchas y zapallo", "Limón, sal y 1 cdita de aceite de oliva"],
-    pasos: ["Herví las chauchas y el zapallo, y dejalos enfriar.", "Mezclá todo con el atún y aliñá."],
+    ingredientes: ["1 lata de atún al natural", "3 crudas: lechuga, tomate y zanahoria rallada", "2 cocidas: zucchini y zapallo", "Limón, sal y 1 cdita de aceite de oliva"],
+    pasos: ["Herví el zucchini y el zapallo, y dejalos enfriar.", "Mezclá todo con el atún y aliñá."],
     nota: "Almuerzo liviano pero con proteína, para no llegar con hambre a la cena.",
   },
   "jue-4": PUDDING_CHIA,
@@ -252,7 +261,7 @@ const RECETAS_42 = {
   "vie-2": GUIA_ANO_NUEVO,
   "vie-6": {
     titulo: "Muffins de verdura al microondas",
-    ingredientes: ["1 huevo + 1 clara", "Zucchini, zanahoria o espinaca (sin cebolla ni champiñones frescos)", "Condimentos a gusto", "100 g de pechuga o merluza a la plancha", "Ensalada de rúcula y cherry"],
+    ingredientes: ["1 huevo + 1 clara", "Zucchini, zanahoria o espinaca (sin cebolla ni champiñones frescos)", "Condimentos a gusto", "100 g de pechuga o merluza a la plancha", "Ensalada de lechuga y cherry"],
     pasos: ["Batí el huevo y la clara con la verdura bien escurrida.", "Repartí en 2 moldes de silicona y cociná 1 minuto en microondas. Si no cuajó, 30 segundos más.", "Serví con el pollo o la merluza y la ensalada."],
   },
   "sab-1": PUDDING_CHIA,
@@ -262,11 +271,12 @@ const RECETAS_42 = {
     pasos: ["Rehogá el morrón, el verdeo y el puerro con el aceite de ajo, 5 minutos.", "Sumá la caballa escurrida, el limón y el pimentón, y calentá 2 minutos.", "Serví con la ensalada."],
     nota: "El PDF no trae la receta de la encebollada: la armé sin cebolla. También sale con atún.",
   },
+  "sab-3": CREMA_CACAO,
   "sab-4": {
     titulo: "Arroz con leche con proteína",
     ingredientes: ["½ frasco de yogur Dahi (como medida) de arroz común", "1 taza de leche descremada deslactosada", "2 cdas de leche en polvo deslactosada (suma proteína)", "Ralladura de limón o naranja, canela y edulcorante"],
     pasos: ["Lavá el arroz y hervilo en agua hasta que esté al dente. Escurrilo.", "Sumá la leche mezclada con la leche en polvo, la ralladura, la canela y el edulcorante.", "Cociná a fuego bajo, revolviendo, hasta que quede cremoso."],
-    nota: "Salen 2 porciones: comé una y guardá la otra. El arroz es bajo en FODMAP.",
+    nota: "Salen 2 porciones, una para cada uno. El arroz es bajo en FODMAP.",
   },
   "sab-5": HUEVO_RELLENO,
   "sab-6": {
@@ -281,11 +291,12 @@ const RECETAS_42 = {
       "120 g de pollo en cubos",
       "Morrones, cherry y zucchini en cuadrados (sin cebolla)",
       "Crema: ½ taza de albahaca, 1 cdita de aceite de ajo (en vez del diente de ajo), 2 cdas de caldo casero, 1 nuez, sal y pimienta",
-      "Ensalada de rúcula con 20 g de queso en hebras",
+      "Ensalada de lechuga y espinaca con 20 g de queso en hebras",
     ],
     pasos: ["Armá 2 brochettes intercalando pollo y verduras, y rocialas con rocío vegetal.", "Grillá hasta que el pollo esté cocido y las verduras blandas.", "Procesá la crema y servila arriba."],
     nota: "Opción fácil: pollo grillado con ensalada.",
   },
+  "dom-3": CREMA_CACAO,
   "dom-4": { ...TORTA_FRUTILLAS, nota: "Es la porción que guardaste el lunes. Unos 8 g de proteína." },
   "dom-6": {
     titulo: "Fugazetta light de verdeo con pollo",
@@ -303,28 +314,26 @@ const RECETAS_42 = {
 };
 
 // Lista del súper: sumé las cantidades del menú y de las recetas (con las meriendas de entreno
-// y 2 tandas de caldo) y redondeé para arriba. Cada producto: [id, nombre, cantidad, nota].
+// y 4 tandas de caldo), para 2 personas que comen lo mismo, y redondeé para arriba.
+// La torta, el pan de salvado y el arroz con leche se hacen una sola vez: rinden para los dos. Cada producto: [id, nombre, cantidad, nota].
 // El id guarda el tilde: no cambiarlo una vez publicado.
 const SUPER_42 = [
   {
     titulo: "Verdulería · verduras",
     items: [
-      ["lechuga", "Lechuga", "2 plantas"],
-      ["rucula", "Rúcula", "1 atado"],
-      ["espinaca", "Espinaca", "1 atado chico"],
-      ["tomate", "Tomate", "8 (1 kg)"],
-      ["cherry", "Tomates cherry", "2 bandejas (unos 30)"],
-      ["zanahoria", "Zanahoria", "10 (1 kg)", "4 son para el caldo"],
-      ["pepino", "Pepino", "2"],
-      ["zucchini", "Zucchini", "2"],
-      ["morron", "Morrón rojo", "2"],
-      ["zapallo", "Zapallo", "1 trozo (700 g)", "Para el caldo y la ensalada del jueves"],
-      ["brocoli", "Brócoli", "1 chico"],
-      ["chauchas", "Chauchas", "100 g"],
-      ["verdeo", "Verdeo", "13 (unos 2 atados)", "Se usa solo la parte verde"],
-      ["puerro", "Puerro", "4", "Se usa solo la parte verde"],
-      ["perejil", "Perejil", "1 atado"],
-      ["albahaca", "Albahaca", "1 atado"],
+      ["lechuga", "Lechuga", "6 plantas"],
+      ["espinaca", "Espinaca", "2 atados chicos"],
+      ["tomate", "Tomate", "16 (2 kg)"],
+      ["cherry", "Tomates cherry", "4 bandejas (unos 60)"],
+      ["zanahoria", "Zanahoria", "20 (2 kg)", "8 son para el caldo"],
+      ["pepino", "Pepino", "4"],
+      ["zucchini", "Zucchini", "6"],
+      ["morron", "Morrón rojo", "4"],
+      ["zapallo", "Zapallo", "1,8 kg", "Para el caldo y las ensaladas del lunes y el jueves"],
+      ["verdeo", "Verdeo", "26 (unos 4 atados)", "Se usa solo la parte verde"],
+      ["puerro", "Puerro", "8", "Se usa solo la parte verde"],
+      ["perejil", "Perejil", "2 atados"],
+      ["albahaca", "Albahaca", "2 atados"],
       ["jengibre", "Jengibre", "1 trozo chico"],
       ["ajo", "Ajo", "1 cabeza", "Solo para el aceite de ajo: se cuela y se tira"],
     ],
@@ -332,56 +341,50 @@ const SUPER_42 = [
   {
     titulo: "Verdulería · frutas",
     items: [
-      ["frutillas", "Frutillas", "600 g", "300 g son para la torta del lunes"],
-      ["naranja", "Naranja", "4"],
-      ["limon", "Limón", "5"],
-      ["kiwi", "Kiwi", "3"],
-      ["mandarina", "Mandarina", "2"],
-      ["anana", "Ananá", "2 rodajas"],
+      ["frutillas", "Frutillas", "1,1 kg", "300 g son para la torta del lunes"],
+      ["naranja", "Naranja", "8"],
+      ["limon", "Limón", "10"],
+      ["kiwi", "Kiwi", "6"],
+      ["mandarina", "Mandarina", "4"],
       ["uvas", "Uvas", "1 racimo chico", "Hasta 6 por vez"],
     ],
   },
   {
     titulo: "Carnicería y pescadería",
     items: [
-      ["pollo", "Pechuga de pollo", "800 g", "Freezá la del viernes (100 g) y la del domingo (220 g)"],
-      ["lomo", "Lomo", "400 g", "Martes, miércoles y sábado. Freezá la porción del sábado"],
+      ["pollo", "Pechuga de pollo", "1,6 kg", "Freezá la del viernes (200 g) y la del domingo (440 g)"],
+      ["lomo", "Lomo", "800 g", "Martes, miércoles y sábado. Freezá la porción del sábado"],
     ],
   },
   {
     titulo: "Lácteos, fiambres y huevos",
     items: [
-      ["huevos", "Huevos", "3 docenas y media", "Son 39, contando un huevo por cada clara"],
-      ["leche", "Leche descremada deslactosada", "3 litros"],
-      ["leche-polvo", "Leche en polvo deslactosada", "100 g"],
-      ["untable", "Queso untable light", "400 g"],
-      ["por-salud", "Queso por salud light", "250 g"],
-      ["queso-fetas", "Queso en fetas", "3 fetas"],
-      ["queso-hebras", "Queso en hebras", "20 g"],
-      ["mozzarella", "Mozzarella light", "50 g", "Para los pinchos capresse"],
-      ["jamon", "Jamón cocido", "10 fetas (200 g)", "Que no tenga cebolla ni ajo"],
-      ["postre", "Postre de chocolate light deslactosado", "2 potes"],
+      ["huevos", "Huevos", "6 docenas", "Son unos 70, contando un huevo por cada clara"],
+      ["leche", "Leche descremada deslactosada", "5 litros"],
+      ["leche-polvo", "Leche en polvo deslactosada", "200 g"],
+      ["untable", "Queso untable light", "1,2 kg"],
+      ["por-salud", "Queso por salud light", "500 g"],
+      ["queso-fetas", "Queso en fetas", "6 fetas"],
+      ["queso-hebras", "Queso en hebras", "40 g"],
+      ["mozzarella", "Mozzarella light", "100 g", "Para los pinchos capresse"],
+      ["jamon", "Jamón cocido", "20 fetas (400 g)", "Que no tenga cebolla ni ajo"],
     ],
   },
   {
     titulo: "Almacén",
     items: [
-      ["atun", "Atún al natural", "1 lata"],
-      ["caballa", "Caballa al natural", "1 lata"],
-      ["garbanzos", "Garbanzos", "1 lata"],
-      ["salvado", "Salvado de avena", "350 g", "Si te quedó pan de salvado en el freezer, alcanza con 2 cdas"],
-      ["harina", "Harina de avena o de arroz", "100 g", "Para la torta de frutillas"],
+      ["atun", "Atún al natural", "2 latas"],
+      ["caballa", "Caballa al natural", "2 latas"],
+      ["salvado", "Salvado de avena", "350 g", "Un pan alcanza para los dos. Si te quedó en el freezer, comprá solo 4 cdas"],
+      ["harina", "Harina de avena o de arroz", "100 g", "Para la torta de frutillas: una alcanza para los dos"],
       ["arroz", "Arroz común", "1 paquete chico"],
-      ["almendras", "Almendras", "40 (50 g)"],
-      ["nuez", "Nueces", "1"],
-      ["chia", "Semillas de chía", "4 cdas (50 g)"],
-      ["semillas", "Semillas para la ensalada", "2 cditas"],
-      ["mermelada", "Mermelada light", "1 frasco", "Sin polioles: sorbitol, maltitol ni xilitol"],
-      ["gelatina", "Gelatina light", "1 sobre", "Sin polioles"],
-      ["mousse", "Mousse light en polvo", "1 sobre", "Sin polioles. Se prepara con leche deslactosada"],
-      ["helado", "Helado de agua", "2", "Miércoles y jueves"],
-      ["pancakes", "Pancakes salados de avena y quinoa", "25 g", "Solo si entrenás el jueves"],
-      ["aceitunas", "Aceitunas", "2"],
+      ["almendras", "Almendras", "80 (100 g)"],
+      ["nuez", "Nueces", "2"],
+      ["chia", "Semillas de chía", "8 cdas (100 g)"],
+      ["semillas", "Semillas para la ensalada", "4 cditas"],
+      ["helado", "Helado de agua", "4", "Miércoles y jueves"],
+      ["pancakes", "Pancakes salados de avena y quinoa", "50 g", "Solo si entrenan el jueves"],
+      ["aceitunas", "Aceitunas", "4"],
     ],
   },
   {
@@ -395,7 +398,6 @@ const SUPER_42 = [
       ["aceite", "Aceite de oliva"],
       ["rocio", "Rocío vegetal"],
       ["mostaza", "Mostaza"],
-      ["mayonesa", "Mayonesa light", "", "Sin ajo ni cebolla"],
       ["condimentos", "Sal, pimienta, canela, cúrcuma, pimentón, comino, orégano, nuez moscada y laurel"],
       ["papel", "Papel manteca"],
     ],
@@ -404,7 +406,7 @@ const SUPER_42 = [
     titulo: "Para las fiestas, si cocinás vos",
     items: [
       ["fiestas-principal", "Carne, pollo o pescado", "120 g por persona y comida", "Cena del 31 y almuerzo del 1"],
-      ["fiestas-brindis", "Espumante o vino", "1 botella", "Mejor que la sidra, que es de manzana"],
+      ["fiestas-agua-gas", "Agua con gas", "2 botellas", "Para el brindis, con frutillas y limón"],
     ],
   },
 ];
@@ -416,6 +418,7 @@ SEMANAS.unshift({
   personas: [0], // solo ella
   recetas: RECETAS_42,
   compras: SUPER_42,
+  comprasNota: "Las cantidades son para 2 personas. Las recetas están escritas para una porción: hacé el doble, salvo la torta, el pan de salvado y el arroz con leche.",
   entreno: {
     toma: 4,
     merienda: [
