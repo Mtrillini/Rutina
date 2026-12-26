@@ -276,7 +276,7 @@ const RECETAS_42 = {
     titulo: "Arroz con leche con proteína",
     ingredientes: ["½ frasco de yogur Dahi (como medida) de arroz común", "1 taza de leche descremada deslactosada", "2 cdas de leche en polvo deslactosada (suma proteína)", "Ralladura de limón o naranja, canela y edulcorante"],
     pasos: ["Lavá el arroz y hervilo en agua hasta que esté al dente. Escurrilo.", "Sumá la leche mezclada con la leche en polvo, la ralladura, la canela y el edulcorante.", "Cociná a fuego bajo, revolviendo, hasta que quede cremoso."],
-    nota: "Salen 2 porciones: comé una y guardá la otra. El arroz es bajo en FODMAP.",
+    nota: "Salen 2 porciones, una para cada uno. El arroz es bajo en FODMAP.",
   },
   "sab-5": HUEVO_RELLENO,
   "sab-6": {
@@ -314,25 +314,26 @@ const RECETAS_42 = {
 };
 
 // Lista del súper: sumé las cantidades del menú y de las recetas (con las meriendas de entreno
-// y 2 tandas de caldo) y redondeé para arriba. Cada producto: [id, nombre, cantidad, nota].
+// y 4 tandas de caldo), para 2 personas que comen lo mismo, y redondeé para arriba.
+// La torta, el pan de salvado y el arroz con leche se hacen una sola vez: rinden para los dos. Cada producto: [id, nombre, cantidad, nota].
 // El id guarda el tilde: no cambiarlo una vez publicado.
 const SUPER_42 = [
   {
     titulo: "Verdulería · verduras",
     items: [
-      ["lechuga", "Lechuga", "3 plantas", "Antes decía 2"],
-      ["espinaca", "Espinaca", "1 atado chico"],
-      ["tomate", "Tomate", "8 (1 kg)"],
-      ["cherry", "Tomates cherry", "2 bandejas (unos 30)"],
-      ["zanahoria", "Zanahoria", "10 (1 kg)", "4 son para el caldo"],
-      ["pepino", "Pepino", "2"],
-      ["zucchini", "Zucchini", "3", "Antes decía 2"],
-      ["morron", "Morrón rojo", "2"],
-      ["zapallo", "Zapallo", "1 trozo (900 g)", "Antes decía 700 g. Para el caldo y las ensaladas del lunes y el jueves"],
-      ["verdeo", "Verdeo", "13 (unos 2 atados)", "Se usa solo la parte verde"],
-      ["puerro", "Puerro", "4", "Se usa solo la parte verde"],
-      ["perejil", "Perejil", "1 atado"],
-      ["albahaca", "Albahaca", "1 atado"],
+      ["lechuga", "Lechuga", "6 plantas"],
+      ["espinaca", "Espinaca", "2 atados chicos"],
+      ["tomate", "Tomate", "16 (2 kg)"],
+      ["cherry", "Tomates cherry", "4 bandejas (unos 60)"],
+      ["zanahoria", "Zanahoria", "20 (2 kg)", "8 son para el caldo"],
+      ["pepino", "Pepino", "4"],
+      ["zucchini", "Zucchini", "6"],
+      ["morron", "Morrón rojo", "4"],
+      ["zapallo", "Zapallo", "1,8 kg", "Para el caldo y las ensaladas del lunes y el jueves"],
+      ["verdeo", "Verdeo", "26 (unos 4 atados)", "Se usa solo la parte verde"],
+      ["puerro", "Puerro", "8", "Se usa solo la parte verde"],
+      ["perejil", "Perejil", "2 atados"],
+      ["albahaca", "Albahaca", "2 atados"],
       ["jengibre", "Jengibre", "1 trozo chico"],
       ["ajo", "Ajo", "1 cabeza", "Solo para el aceite de ajo: se cuela y se tira"],
     ],
@@ -340,50 +341,50 @@ const SUPER_42 = [
   {
     titulo: "Verdulería · frutas",
     items: [
-      ["frutillas", "Frutillas", "700 g", "Antes decía 600 g. 300 g son para la torta del lunes"],
-      ["naranja", "Naranja", "4"],
-      ["limon", "Limón", "5"],
-      ["kiwi", "Kiwi", "3"],
-      ["mandarina", "Mandarina", "2"],
+      ["frutillas", "Frutillas", "1,1 kg", "300 g son para la torta del lunes"],
+      ["naranja", "Naranja", "8"],
+      ["limon", "Limón", "10"],
+      ["kiwi", "Kiwi", "6"],
+      ["mandarina", "Mandarina", "4"],
       ["uvas", "Uvas", "1 racimo chico", "Hasta 6 por vez"],
     ],
   },
   {
     titulo: "Carnicería y pescadería",
     items: [
-      ["pollo", "Pechuga de pollo", "800 g", "Freezá la del viernes (100 g) y la del domingo (220 g)"],
-      ["lomo", "Lomo", "400 g", "Martes, miércoles y sábado. Freezá la porción del sábado"],
+      ["pollo", "Pechuga de pollo", "1,6 kg", "Freezá la del viernes (200 g) y la del domingo (440 g)"],
+      ["lomo", "Lomo", "800 g", "Martes, miércoles y sábado. Freezá la porción del sábado"],
     ],
   },
   {
     titulo: "Lácteos, fiambres y huevos",
     items: [
-      ["huevos", "Huevos", "3 docenas y media", "Son 39, contando un huevo por cada clara"],
-      ["leche", "Leche descremada deslactosada", "3 litros"],
-      ["leche-polvo", "Leche en polvo deslactosada", "150 g", "Antes decía 100 g"],
-      ["untable", "Queso untable light", "600 g", "Antes decía 400 g"],
-      ["por-salud", "Queso por salud light", "250 g"],
-      ["queso-fetas", "Queso en fetas", "3 fetas"],
-      ["queso-hebras", "Queso en hebras", "20 g"],
-      ["mozzarella", "Mozzarella light", "50 g", "Para los pinchos capresse"],
-      ["jamon", "Jamón cocido", "10 fetas (200 g)", "Que no tenga cebolla ni ajo"],
+      ["huevos", "Huevos", "6 docenas", "Son unos 70, contando un huevo por cada clara"],
+      ["leche", "Leche descremada deslactosada", "5 litros"],
+      ["leche-polvo", "Leche en polvo deslactosada", "200 g"],
+      ["untable", "Queso untable light", "1,2 kg"],
+      ["por-salud", "Queso por salud light", "500 g"],
+      ["queso-fetas", "Queso en fetas", "6 fetas"],
+      ["queso-hebras", "Queso en hebras", "40 g"],
+      ["mozzarella", "Mozzarella light", "100 g", "Para los pinchos capresse"],
+      ["jamon", "Jamón cocido", "20 fetas (400 g)", "Que no tenga cebolla ni ajo"],
     ],
   },
   {
     titulo: "Almacén",
     items: [
-      ["atun", "Atún al natural", "1 lata"],
-      ["caballa", "Caballa al natural", "1 lata"],
-      ["salvado", "Salvado de avena", "350 g", "Si te quedó pan de salvado en el freezer, alcanza con 2 cdas"],
-      ["harina", "Harina de avena o de arroz", "100 g", "Para la torta de frutillas"],
+      ["atun", "Atún al natural", "2 latas"],
+      ["caballa", "Caballa al natural", "2 latas"],
+      ["salvado", "Salvado de avena", "350 g", "Un pan alcanza para los dos. Si te quedó en el freezer, comprá solo 4 cdas"],
+      ["harina", "Harina de avena o de arroz", "100 g", "Para la torta de frutillas: una alcanza para los dos"],
       ["arroz", "Arroz común", "1 paquete chico"],
-      ["almendras", "Almendras", "40 (50 g)"],
-      ["nuez", "Nueces", "1"],
-      ["chia", "Semillas de chía", "4 cdas (50 g)"],
-      ["semillas", "Semillas para la ensalada", "2 cditas"],
-      ["helado", "Helado de agua", "2", "Miércoles y jueves"],
-      ["pancakes", "Pancakes salados de avena y quinoa", "25 g", "Solo si entrenás el jueves"],
-      ["aceitunas", "Aceitunas", "2"],
+      ["almendras", "Almendras", "80 (100 g)"],
+      ["nuez", "Nueces", "2"],
+      ["chia", "Semillas de chía", "8 cdas (100 g)"],
+      ["semillas", "Semillas para la ensalada", "4 cditas"],
+      ["helado", "Helado de agua", "4", "Miércoles y jueves"],
+      ["pancakes", "Pancakes salados de avena y quinoa", "50 g", "Solo si entrenan el jueves"],
+      ["aceitunas", "Aceitunas", "4"],
     ],
   },
   {
@@ -405,7 +406,7 @@ const SUPER_42 = [
     titulo: "Para las fiestas, si cocinás vos",
     items: [
       ["fiestas-principal", "Carne, pollo o pescado", "120 g por persona y comida", "Cena del 31 y almuerzo del 1"],
-      ["fiestas-agua-gas", "Agua con gas", "1 botella", "Para el brindis, con frutillas y limón"],
+      ["fiestas-agua-gas", "Agua con gas", "2 botellas", "Para el brindis, con frutillas y limón"],
     ],
   },
 ];
@@ -417,6 +418,7 @@ SEMANAS.unshift({
   personas: [0], // solo ella
   recetas: RECETAS_42,
   compras: SUPER_42,
+  comprasNota: "Las cantidades son para 2 personas. Las recetas están escritas para una porción: hacé el doble, salvo la torta, el pan de salvado y el arroz con leche.",
   entreno: {
     toma: 4,
     merienda: [
