@@ -116,10 +116,6 @@
       <div class="big num ${r.queda < 0 ? "neg" : ""}">${plata(r.queda)}</div>
       <div class="week num">${r.queda > 0 ? "Unos " + plata(r.queda / semanas) + " por semana" + (actual ? " hasta fin de mes" : "") : r.queda < 0 ? "Este mes no cierra" : ""}</div>
       ${r.usdSinConvertir ? `<p class="note">Además de esto, la tarjeta trae ${usd(r.usdSinConvertir)} que no están restados.</p>` : ""}
-      <div class="split">
-        <div><span>Libre del mes</span><b class="num">${plata(r.libre)}</b></div>
-        <div><span>Ya gastaste</span><b class="num">${plata(r.gastado)}</b></div>
-      </div>
     </section>`;
 
     // Resumen del mes: lo cobrado, lo gastado y lo que queda, si el mes tiene resumen cargado.
