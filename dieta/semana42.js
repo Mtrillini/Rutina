@@ -15,7 +15,7 @@ const SEMANA_42 = [
       ["Licuado de naranja, frutillas y verdes + 2 claras duras"],
       ["Caldo + ensalada 3x2 con 120 g de pollo a la plancha o 1 lata de atún + té de menta o verde"],
       ["1 mandarina + 30 g de queso por salud"],
-      ["Infusión con leche + 1 porción de torta de frutillas"],
+      ["Infusión con leche + pancakes salados de avena y quinoa (2 cdas, 25 g) con queso untable y 1 feta de jamón + 5 frutillas o 1 mandarina"],
       ["Chips de zanahoria con dip de 2 cdas de queso untable y verdeo"],
       ["Caldo + pollo a la cúrcuma (120 g) + ensalada de lechuga y pepino + té de menta o verde"],
     ],
@@ -87,7 +87,7 @@ const SEMANA_42 = [
       ["1 naranja + 1 feta de jamón + líquido"],
       ["Caldo + brochettes de pollo (120 g) con crema de albahaca + ensalada de lechuga, espinaca y queso en hebras + 6 uvas"],
       ["Crema de cacao casera"],
-      ["Infusión con leche + 1 porción de torta de frutillas"],
+      ["Infusión con leche + pancakes salados de avena y quinoa (2 cdas, 25 g) con queso untable y 1 feta de jamón + 1 mandarina"],
       ["5 tomates cherry + 2 claras duras"],
       ["Caldo + fugazetta light de verdeo con 100 g de pollo desmenuzado + ensalada de tomate y zanahoria + cortado"],
     ],
@@ -114,23 +114,15 @@ const GUIA_ANO_NUEVO = {
   nota: "La idea de la nutri es elegir a conciencia y disfrutar sin culpa. Esta guía solo marca qué te puede caer mal por el SIBO.",
 };
 
-const TORTA_FRUTILLAS = {
-  titulo: "Torta de frutillas (en vez de manzana)",
-  ingredientes: [
-    "300 g de frutillas en rodajas (en vez de 4 manzanas)",
-    "3 huevos + 2 claras",
-    "150 cc de leche deslactosada",
-    "100 g de harina de avena o de arroz",
-    "60 g de leche en polvo deslactosada",
-    "Edulcorante (sucralosa o stevia) y canela",
-  ],
+const PANCAKES_SALADOS = {
+  titulo: "Pancakes salados de avena y quinoa",
+  ingredientes: ["2 cdas de premezcla (25 g)", "Líquido: la cantidad que diga el paquete (si lleva leche, deslactosada)", "Queso untable light", "1 feta de jamón"],
   pasos: [
-    "Mezclá todo menos las frutillas, hasta que no queden grumos.",
-    "Sumá las frutillas y volcá en un molde con rocío vegetal.",
-    "Horno a 180 °C unos 45 minutos, o freidora de aire a 170 °C unos 40 minutos.",
-    "Cortá en 8 porciones. Guardá la del domingo en el freezer.",
+    "Mezclá la premezcla con el líquido hasta que no queden grumos.",
+    "Cociná en sartén antiadherente con apenas rocío vegetal, a fuego bajo, de los dos lados.",
+    "Untá con el queso y poné el jamón.",
   ],
-  nota: "Las 2 claras y la leche en polvo suman proteína: unos 8 g por porción. La nutri la cuenta como sin harinas porque lleva avena.",
+  nota: "Fijate en los ingredientes que no tenga ajo, cebolla ni inulina. Lleva queso en polvo: si la lactosa te cae mal, empezá con media porción.",
 };
 
 const HUEVO_RELLENO = {
@@ -185,7 +177,7 @@ const RECETAS_42 = {
     pasos: ["Herví la zanahoria y el zapallo en cubos, y dejalos enfriar.", "Cociná el pollo a la plancha con limón y sal.", "Mezclá todo y aliñá."],
     nota: "El PDF la trae solo de verduras. Le sumé la proteína y saqué el apio y la cebolla.",
   },
-  "lun-4": TORTA_FRUTILLAS,
+  "lun-4": PANCAKES_SALADOS,
   "lun-6": {
     titulo: "Pollo a la cúrcuma",
     ingredientes: ["120 g de pechuga", "100 cc de leche deslactosada", "1 cdita de maicena", "1 cdita de cúrcuma, sal y pimienta", "Ensalada de lechuga y pepino (sin apio)"],
@@ -297,7 +289,7 @@ const RECETAS_42 = {
     nota: "Opción fácil: pollo grillado con ensalada.",
   },
   "dom-3": CREMA_CACAO,
-  "dom-4": { ...TORTA_FRUTILLAS, nota: "Es la porción que guardaste el lunes. Unos 8 g de proteína." },
+  "dom-4": PANCAKES_SALADOS,
   "dom-6": {
     titulo: "Fugazetta light de verdeo con pollo",
     ingredientes: [
@@ -315,7 +307,7 @@ const RECETAS_42 = {
 
 // Lista del súper: sumé las cantidades del menú y de las recetas (con las meriendas de entreno
 // y 4 tandas de caldo), para 2 personas que comen lo mismo, y redondeé para arriba.
-// La torta, el pan de salvado y el arroz con leche se hacen una sola vez: rinden para los dos. Cada producto: [id, nombre, cantidad, nota].
+// El pan de salvado y el arroz con leche se hacen una sola vez: rinden para los dos. Cada producto: [id, nombre, cantidad, nota].
 // El id guarda el tilde: no cambiarlo una vez publicado.
 const SUPER_42 = [
   {
@@ -341,11 +333,11 @@ const SUPER_42 = [
   {
     titulo: "Verdulería · frutas",
     items: [
-      ["frutillas", "Frutillas", "1,1 kg", "300 g son para la torta del lunes"],
+      ["frutillas", "Frutillas", "900 g"],
       ["naranja", "Naranja", "8"],
       ["limon", "Limón", "10"],
       ["kiwi", "Kiwi", "6"],
-      ["mandarina", "Mandarina", "4"],
+      ["mandarina", "Mandarina", "6"],
       ["uvas", "Uvas", "1 racimo chico", "Hasta 6 por vez"],
     ],
   },
@@ -359,15 +351,15 @@ const SUPER_42 = [
   {
     titulo: "Lácteos, fiambres y huevos",
     items: [
-      ["huevos", "Huevos", "6 docenas", "Son unos 70, contando un huevo por cada clara"],
+      ["huevos", "Huevos", "5 docenas y media", "Son unos 63, contando un huevo por cada clara"],
       ["leche", "Leche descremada deslactosada", "5 litros"],
-      ["leche-polvo", "Leche en polvo deslactosada", "200 g"],
-      ["untable", "Queso untable light", "1,2 kg"],
+      ["leche-polvo", "Leche en polvo deslactosada", "150 g"],
+      ["untable", "Queso untable light", "1,3 kg"],
       ["por-salud", "Queso por salud light", "500 g"],
       ["queso-fetas", "Queso en fetas", "6 fetas"],
       ["queso-hebras", "Queso en hebras", "40 g"],
       ["mozzarella", "Mozzarella light", "100 g", "Para los pinchos capresse"],
-      ["jamon", "Jamón cocido", "20 fetas (400 g)", "Que no tenga cebolla ni ajo"],
+      ["jamon", "Jamón cocido", "24 fetas (480 g)", "Que no tenga cebolla ni ajo"],
     ],
   },
   {
@@ -376,14 +368,13 @@ const SUPER_42 = [
       ["atun", "Atún al natural", "2 latas"],
       ["caballa", "Caballa al natural", "2 latas"],
       ["salvado", "Salvado de avena", "350 g", "Un pan alcanza para los dos. Si te quedó en el freezer, comprá solo 4 cdas"],
-      ["harina", "Harina de avena o de arroz", "100 g", "Para la torta de frutillas: una alcanza para los dos"],
       ["arroz", "Arroz común", "1 paquete chico"],
       ["almendras", "Almendras", "80 (100 g)"],
       ["nuez", "Nueces", "2"],
       ["chia", "Semillas de chía", "8 cdas (100 g)"],
       ["semillas", "Semillas para la ensalada", "4 cditas"],
       ["helado", "Helado de agua", "4", "Miércoles y jueves"],
-      ["pancakes", "Pancakes salados de avena y quinoa", "50 g", "Solo si entrenan el jueves"],
+      ["pancakes", "Pancakes salados de avena y quinoa", "150 g", "Lunes, domingo y, si entrenan, jueves"],
       ["aceitunas", "Aceitunas", "4"],
     ],
   },
@@ -418,12 +409,12 @@ SEMANAS.unshift({
   personas: [0], // solo ella
   recetas: RECETAS_42,
   compras: SUPER_42,
-  comprasNota: "Las cantidades son para 2 personas. Las recetas están escritas para una porción: hacé el doble, salvo la torta, el pan de salvado y el arroz con leche.",
+  comprasNota: "Las cantidades son para 2 personas. Las recetas están escritas para una porción: hacé el doble, salvo el pan de salvado y el arroz con leche.",
   entreno: {
     toma: 4,
     merienda: [
       {
-        lun: "Infusión con leche + 1 porción de torta de frutillas + 1 huevo duro",
+        lun: "Infusión con leche + pancakes salados de avena y quinoa (2 cdas, 25 g) con queso untable y 1 feta de jamón + 5 frutillas o 1 mandarina",
         // Miércoles es día HIPER: sin harinas ni pancakes.
         mie: "Infusión con leche + tortilla de queso (2 claras) + 2 fetas de jamón",
         jue: "Pancakes salados de avena y quinoa (2 cdas, 25 g) con queso untable y 1 feta de jamón + 5 frutillas",
