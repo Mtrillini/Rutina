@@ -208,14 +208,16 @@
 <script>
 const RUTINA = {
   L:{
-    titulo:"Lunes",
+    titulo:"Lunes · Semana 3",
     nombre:"Glúteos y piernas",
     ejercicios:[
-      {n:"Hip thrust en máquina", note:"Como te enseñé el otro día", s:3, r:"8-10", c:"4", u:"ladrillos"},
-      {n:"Sentadilla",            note:"10 kg por lado",             s:4, r:"5",    c:"10", u:"kg x lado"},
-      {n:"Glúteo en máquina",     note:"",                           s:3, r:"15",   c:"20", u:"kg"},
-      {n:"Glúteo en máquina parada", note:"",                        s:3, r:"15",   c:"2", u:"ladrillos"},
-      {n:"Camilla de isquios",    note:"",                           s:2, r:"10",   c:"4", u:"ladrillos"},
+      {n:"Hip thrust en máquina", note:"",                           s:5, r:"6",    c:"7", u:"ladrillos"},
+      {n:"Sentadilla",            note:"Anotá cuántas hiciste en total", s:4, r:"6-8", c:"10", u:"kg x lado", total:true},
+      {n:"Glúteo en máquina",     note:"",                           s:3, r:"15",   c:"25", u:"kg"},
+      {n:"Glúteo en máquina parada", note:"",                        s:2, r:"20",   c:"2", u:"ladrillos"},
+      {n:"Camilla de isquios",    note:"",                           s:3, r:"12",   c:"4", u:"ladrillos"},
+      {n:"Dorsalera al pecho",    note:"",                           s:3, r:"10",   c:"5", u:"ladrillos"},
+      {n:"Press de hombro sentada", note:"",                         s:3, r:"6",    c:"1", u:"ladrillo"},
       {n:"Cinta",                 note:"Al final",                   s:1, r:"15 min", c:"15", u:"min"},
     ]
   },
@@ -313,6 +315,13 @@ function renderTabs(){
 }
 
 /* ---------- día ---------- */
+// Las repeticiones totales son de cada sesión: pasan a "vez anterior" y el campo queda vacío.
+function cerrarTotal(ex,ei){
+  const id=`${activeDay}-${ei}-total`;
+  if(!ex.total||!store.weights[id])return;
+  store.prev[id]=store.weights[id];
+  delete store.weights[id];
+}
 function renderDay(){
   const d=RUTINA[activeDay];
   const main=document.getElementById("dayContent");
@@ -334,6 +343,16 @@ function renderDay(){
         <span class="unit">${ex.u||"kg"}</span>
         <span class="prev">${prev?`<b>${prev}</b>`:""}</span>
         <input type="checkbox" class="chk" data-c="${id}" ${done}>
+      </div>`;
+    }
+    if(ex.total){
+      const id=`${activeDay}-${ei}-total`;
+      const prev=store.prev[id];
+      html+=`<div class="set">
+        <span class="sn">Σ</span>
+        <input type="text" inputmode="numeric" placeholder="—" aria-label="Repeticiones totales" value="${store.weights[id]||""}" data-w="${id}">
+        <span class="unit">reps totales</span>
+        <span class="prev">${prev?`<b>${prev}</b>`:""}</span>
       </div>`;
     }
     html+=`</div></div>`;
@@ -360,6 +379,7 @@ function bind(){
   document.getElementById("newSes").onclick=()=>{
     const d=RUTINA[activeDay];
     d.ejercicios.forEach((ex,ei)=>{
+      cerrarTotal(ex,ei);
       for(let si=0;si<ex.s;si++){
         const id=`${activeDay}-${ei}-${si}`;
         if(store.weights[id]) store.prev[id]=store.weights[id]; // guardo referencia
@@ -374,6 +394,7 @@ function bind(){
     store.history.push(today);
     // snapshot de pesos del día como "vez anterior"
     RUTINA[activeDay].ejercicios.forEach((ex,ei)=>{
+      cerrarTotal(ex,ei);
       for(let si=0;si<ex.s;si++){
         const id=`${activeDay}-${ei}-${si}`;
         if(store.weights[id]) store.prev[id]=store.weights[id];
