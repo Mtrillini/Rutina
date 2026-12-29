@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#F8F5F0">
 <title>Ritmo · Rutina</title>
-<link rel="icon" type="image/svg+xml" href="../logo.svg?v=7">
+<link rel="icon" type="image/svg+xml" href="../logo.svg?v=8">
 <link rel="apple-touch-icon" href="../icono-180.png">
-<link rel="stylesheet" href="../ritmo.css?v=7">
-<script src="../ritmo.js?v=7" data-base="../" data-seccion="rutina"></script>
+<link rel="stylesheet" href="../ritmo.css?v=8">
+<script src="../ritmo.js?v=8" data-base="../" data-seccion="rutina"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Manrope:wght@600..800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 </head>
 <body>
 <div class="wrap">
@@ -68,13 +68,13 @@
 
 <div class="mini" id="mini"><span>Descanso</span><b class="num" id="miniCount"></b><button type="button" id="miniVer">Ver</button></div>
 
-<script src="../db.js?v=7"></script>
-<script src="plan.js"></script>
+<script src="../db.js?v=8"></script>
+<script src="plan.js?v=8"></script>
 <script>
 const KEY="gymtrack_v1";
 const empty={weights:{},prev:{},done:{},history:[]};
 let store=load();
-let activeDay="L";
+let activeDay=diaQueToca(store), eligioDia=false;
 
 function load(){
   try{const s=JSON.parse(localStorage.getItem(KEY));return s&&s.weights?s:structuredClone(empty);}
@@ -99,6 +99,7 @@ async function sincronizar(){
     if(remoto&&remoto.weights){
       store={...structuredClone(empty),...remoto};
       localStorage.setItem(KEY,JSON.stringify(store));
+      if(!eligioDia){activeDay=diaQueToca(store);renderTabs();}
       renderStreak();renderDay();
     }else if(!remoto){await RutinaDB.guardar("rutina",store);}
     else return; // hay una fila pero no tiene la forma esperada: no la piso con lo del dispositivo
@@ -107,32 +108,28 @@ async function sincronizar(){
 }
 window.addEventListener("rutinadb:sesion",e=>{if(e.detail.conectada)sincronizar();else sincronizada=false;});
 
-/* ---------- semana ISO (lunes) ---------- */
-function weekId(d){
-  const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));
-  const day=(t.getUTCDay()+6)%7; t.setUTCDate(t.getUTCDate()-day);
-  return t.toISOString().slice(0,10);
-}
+/* ---------- constancia (fechas en plan.js) ---------- */
+const POR_SEMANA=Object.keys(RUTINA).length; // una sesión por cada día de rutina
 function renderStreak(){
   renderHistorial();
   document.getElementById("totalNum").textContent=store.history.length;
-  const thisWeek=weekId(new Date());
-  const inWeek=store.history.filter(x=>weekId(new Date(x))===thisWeek).length;
+  const thisWeek=semanaDe(new Date());
+  const inWeek=store.history.filter(x=>semanaDe(fechaLocal(x))===thisWeek).length;
 
-  // racha de semanas con >=3 sesiones
+  // racha de semanas completas
   const counts={};
-  store.history.forEach(x=>{const w=weekId(new Date(x));counts[w]=(counts[w]||0)+1;});
+  store.history.forEach(x=>{const w=semanaDe(fechaLocal(x));counts[w]=(counts[w]||0)+1;});
   let racha=0; let cursor=new Date();
   while(true){
-    const w=weekId(cursor);
-    if((counts[w]||0)>=3){racha++;cursor.setDate(cursor.getDate()-7);}
+    const w=semanaDe(cursor);
+    if((counts[w]||0)>=POR_SEMANA){racha++;cursor.setDate(cursor.getDate()-7);}
     else if(w===thisWeek){cursor.setDate(cursor.getDate()-7);} // semana en curso no rompe
     else break;
   }
   document.getElementById("rachaNum").textContent=racha;
 
   const dots=document.getElementById("weekDots");dots.innerHTML="";
-  for(let i=0;i<3;i++){
+  for(let i=0;i<POR_SEMANA;i++){
     const el=document.createElement("div");
     el.className="dot"+(i<inWeek?" on":"");
     dots.appendChild(el);
@@ -144,8 +141,7 @@ function renderHistorial(){
   const fechas=[...store.history].reverse();
   document.getElementById("historial").hidden=!fechas.length;
   document.getElementById("histLista").innerHTML=fechas.map(f=>{
-    const [y,m,d]=String(f).slice(0,10).split("-").map(Number);
-    return `<li>${new Date(y,m-1,d).toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</li>`;
+    return `<li>${fechaLocal(f).toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</li>`;
   }).join("");
 }
 
@@ -157,7 +153,7 @@ function renderTabs(){
     b.className="tab"+(k===activeDay?" active":"");
     b.setAttribute("aria-pressed",k===activeDay);
     b.innerHTML=`<span class="t-title">${RUTINA[k].titulo}</span>${RUTINA[k].nombre}`;
-    b.onclick=()=>{activeDay=k;renderTabs();renderDay();};
+    b.onclick=()=>{activeDay=k;eligioDia=true;renderTabs();renderDay();};
     t.appendChild(b);
   });
 }
@@ -250,7 +246,7 @@ function bind(){
   };
   const fb=document.getElementById("finishBtn");
   fb.onclick=()=>{
-    const today=new Date().toISOString().slice(0,10);
+    const today=fechaISO(new Date());
     store.history.push(today);
     // snapshot de pesos del día como "vez anterior"
     RUTINA[activeDay].ejercicios.forEach((ex,ei)=>{
