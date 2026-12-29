@@ -359,7 +359,7 @@ const SUPER_42 = [
       ["queso-fetas", "Queso en fetas", "6 fetas"],
       ["queso-hebras", "Queso en hebras", "40 g"],
       ["mozzarella", "Mozzarella light", "100 g", "Para los pinchos capresse"],
-      ["jamon", "Jamón cocido", "24 fetas (480 g)", "Que no tenga cebolla ni ajo"],
+      ["jamon", "Jamón cocido", "22 fetas (440 g)", "Que no tenga cebolla ni ajo"],
     ],
   },
   {
@@ -374,7 +374,7 @@ const SUPER_42 = [
       ["chia", "Semillas de chía", "8 cdas (100 g)"],
       ["semillas", "Semillas para la ensalada", "4 cditas"],
       ["helado", "Helado de agua", "4", "Miércoles y jueves"],
-      ["pancakes", "Pancakes salados de avena y quinoa", "150 g", "Lunes, domingo y, si entrenan, jueves"],
+      ["pancakes", "Pancakes salados de avena y quinoa", "100 g", "Lunes y domingo"],
       ["aceitunas", "Aceitunas", "4"],
     ],
   },
@@ -417,7 +417,6 @@ SEMANAS.unshift({
         lun: "Infusión con leche + pancakes salados de avena y quinoa (2 cdas, 25 g) con queso untable y 1 feta de jamón + 5 frutillas o 1 mandarina",
         // Miércoles es día HIPER: sin harinas ni pancakes.
         mie: "Infusión con leche + tortilla de queso (2 claras) + 2 fetas de jamón",
-        jue: "Pancakes salados de avena y quinoa (2 cdas, 25 g) con queso untable y 1 feta de jamón + 5 frutillas",
       },
     ],
   },
