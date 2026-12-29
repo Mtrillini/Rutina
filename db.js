@@ -66,10 +66,10 @@
     #rdb{position:relative;font-size:.875rem}
     #rdb button{min-height:44px;padding:0 10px;font-weight:500;color:var(--muted);white-space:nowrap}
     #rdb .entrar{color:var(--accent-ink);font-weight:600}
-    #rdb .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:1px}
+    #rdb .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pos);margin-right:7px;vertical-align:1px}
     #rdb form{position:absolute;right:0;top:48px;z-index:50;width:min(288px,calc(100vw - 32px));display:grid;gap:10px;padding:16px;
-      background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 12px 32px rgba(0,0,0,.16)}
-    #rdb input{width:100%;min-height:44px;padding:8px 12px;font-size:1rem;background:var(--bg);border:1px solid var(--line-strong);border-radius:var(--radius-sm)}
+      background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-lg)}
+    #rdb input{width:100%;min-height:48px;padding:8px 12px;font-size:1rem;background:var(--bg);border:1px solid var(--line-strong);border-radius:var(--radius-sm)}
     #rdb form button{background:var(--accent);color:var(--on-accent);font-weight:600;border-radius:var(--radius-sm)}
     #rdb form .cerrar{background:none;color:var(--muted);font-weight:500}
     #rdb small{color:var(--neg);font-size:.875rem}

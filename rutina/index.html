@@ -3,99 +3,74 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#F5F6F6">
+<meta name="theme-color" content="#F8F5F0">
 <title>Ritmo · Rutina</title>
-<link rel="icon" type="image/svg+xml" href="../logo.svg?v=3">
+<link rel="icon" type="image/svg+xml" href="../logo.svg?v=4">
 <link rel="apple-touch-icon" href="../icono-180.png">
-<link rel="stylesheet" href="../ritmo.css?v=3">
-<script src="../ritmo.js?v=3" data-base="../" data-seccion="rutina"></script>
+<link rel="stylesheet" href="../ritmo.css?v=4">
+<script src="../ritmo.js?v=4" data-base="../" data-seccion="rutina"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Manrope:wght@600..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <div class="wrap">
-  <header>
-    <div class="r-head">
-      <h1>Rutina</h1>
-      <p class="sub">Tildá cada serie cuando la termines. Si cambiás la carga, anotala: se guarda y la próxima vez te muestra la anterior.</p>
-    </div>
-
-    <div class="streak">
-      <div class="block">
-        <span class="num" id="totalNum">0</span>
-        <span class="lbl">Sesiones totales</span>
-      </div>
-      <div class="block">
-        <span class="num" id="rachaNum">0</span>
-        <span class="lbl">Semanas seguidas</span>
-      </div>
-      <div class="week">
-        <span class="cap">Esta semana</span>
-        <div class="dots" id="weekDots"></div>
-      </div>
-    </div>
+  <header class="r-head">
+    <h1>Rutina</h1>
   </header>
 
-  <nav class="tabs" id="tabs"></nav>
+  <nav class="tabs" id="tabs" aria-label="Día de entrenamiento"></nav>
+
+  <div class="avance">
+    <p><strong id="avNombre"></strong><span class="num" id="avCuenta"></span></p>
+    <div class="bar"><i id="avBarra"></i></div>
+  </div>
+
+  <!-- Descanso: tarjeta grande; si queda fuera de la pantalla mientras corre, aparece la barra de abajo -->
+  <section class="descanso" id="descanso" aria-label="Descanso">
+    <p>Descanso</p>
+    <div class="count" id="tCount" role="timer">1:00</div>
+    <div class="ctrl">
+      <button type="button" id="tReset" aria-label="Reiniciar descanso"></button>
+      <button type="button" id="tPlay" aria-label="Empezar descanso"></button>
+      <button type="button" id="tClose" aria-label="Terminar descanso"></button>
+    </div>
+    <div class="presets" role="group" aria-label="Duración del descanso">
+      <button type="button" data-sec="45">45 s</button>
+      <button type="button" data-sec="60">60 s</button>
+      <button type="button" data-sec="90">90 s</button>
+    </div>
+  </section>
+
   <main id="dayContent"></main>
 
+  <section class="constancia">
+    <h2>Tu constancia</h2>
+    <div class="streak">
+      <div><span class="num" id="totalNum">0</span><span class="lbl">Sesiones totales</span></div>
+      <div><span class="num" id="rachaNum">0</span><span class="lbl">Semanas seguidas</span></div>
+      <div><span class="dots" id="weekDots"></span><span class="lbl">Esta semana</span></div>
+    </div>
+    <details class="card plegable" id="historial"><summary>Historial de sesiones</summary><ul id="histLista"></ul></details>
+  </section>
+
   <div class="foot">
-    <div class="backup">
-      <button id="exportBtn">Exportar respaldo</button>
-      <button id="importBtn">Importar respaldo</button>
+    <div class="btns">
+      <button class="btn" id="exportBtn">Exportar respaldo</button>
+      <button class="btn" id="importBtn">Importar respaldo</button>
       <input type="file" id="importFile" accept="application/json" hidden>
     </div>
-    <div>Se guarda en este navegador y, si entraste, en la base. <button class="danger" id="resetAll">Borrar todos los datos</button></div>
+    <p>Si cambiás la carga, anotala: se guarda y la próxima vez te muestra la anterior. Queda en este navegador y, si entraste, en la base.</p>
+    <button class="link danger" id="resetAll">Borrar todos los datos</button>
   </div>
 </div>
 
-<!-- Timer de descanso -->
-<div class="timer" id="timer">
-  <div class="count" id="tCount">1:00</div>
-  <div class="tcol">
-    <span class="tlbl">Descanso</span>
-    <div class="presets">
-      <button data-sec="45">45s</button>
-      <button data-sec="60">60s</button>
-      <button data-sec="90">90s</button>
-    </div>
-  </div>
-  <button class="tclose" id="tClose">Cerrar</button>
-</div>
+<div class="mini" id="mini"><span>Descanso</span><b class="num" id="miniCount"></b><button type="button" id="miniVer">Ver</button></div>
 
-<script src="../db.js?v=3"></script>
+<script src="../db.js?v=4"></script>
+<script src="plan.js"></script>
 <script>
-const RUTINA = {
-  L:{
-    titulo:"Lunes · Semana 3",
-    nombre:"Glúteos y piernas",
-    ejercicios:[
-      {n:"Hip thrust en máquina", note:"",                           s:5, r:"6",    c:"7", u:"ladrillos"},
-      {n:"Sentadilla",            note:"Anotá cuántas hiciste en total", s:4, r:"6-8", c:"10", u:"kg x lado", total:true},
-      {n:"Glúteo en máquina",     note:"",                           s:3, r:"15",   c:"25", u:"kg"},
-      {n:"Glúteo en máquina parada", note:"",                        s:2, r:"20",   c:"2", u:"ladrillos"},
-      {n:"Camilla de isquios",    note:"",                           s:3, r:"12",   c:"4", u:"ladrillos"},
-      {n:"Dorsalera al pecho",    note:"",                           s:3, r:"10",   c:"5", u:"ladrillos"},
-      {n:"Press de hombro sentada", note:"",                         s:3, r:"6",    c:"1", u:"ladrillo"},
-      {n:"Cinta",                 note:"Al final",                   s:1, r:"15 min", c:"15", u:"min"},
-    ]
-  },
-  D2:{
-    titulo:"Día 2",
-    nombre:"Isquios y hombros",
-    ejercicios:[
-      {n:"Camilla de isquios",    note:"",                           s:4, r:"10",   c:"3", u:"ladrillos"},
-      {n:"Isquios parada",        note:"",                           s:4, r:"12",   c:"2", u:"ladrillos"},
-      {n:"Estocadas en Smith",    note:"6 con cada pierna",          s:4, r:"6",    c:"2.5", u:"kg"},
-      {n:"Abductores en máquina", note:"",                           s:3, r:"15",   c:"",  u:"kg"},
-      {n:"Press de hombro en máquina", note:"",                      s:4, r:"6",    c:"1", u:"ladrillo"},
-      {n:"Vuelo lateral",         note:"",                           s:3, r:"12",   c:"2.5", u:"kg"},
-    ]
-  }
-};
-
 const KEY="gymtrack_v1";
 const empty={weights:{},prev:{},done:{},history:[]};
 let store=load();
@@ -139,6 +114,7 @@ function weekId(d){
   return t.toISOString().slice(0,10);
 }
 function renderStreak(){
+  renderHistorial();
   document.getElementById("totalNum").textContent=store.history.length;
   const thisWeek=weekId(new Date());
   const inWeek=store.history.filter(x=>weekId(new Date(x))===thisWeek).length;
@@ -163,12 +139,23 @@ function renderStreak(){
   }
 }
 
+/* ---------- historial: solo las fechas, que es lo que se guarda ---------- */
+function renderHistorial(){
+  const fechas=[...store.history].reverse();
+  document.getElementById("historial").hidden=!fechas.length;
+  document.getElementById("histLista").innerHTML=fechas.map(f=>{
+    const [y,m,d]=String(f).slice(0,10).split("-").map(Number);
+    return `<li>${new Date(y,m-1,d).toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}</li>`;
+  }).join("");
+}
+
 /* ---------- tabs ---------- */
 function renderTabs(){
   const t=document.getElementById("tabs");t.innerHTML="";
   Object.keys(RUTINA).forEach(k=>{
     const b=document.createElement("button");
     b.className="tab"+(k===activeDay?" active":"");
+    b.setAttribute("aria-pressed",k===activeDay);
     b.innerHTML=`<span class="t-title">${RUTINA[k].titulo}</span>${RUTINA[k].nombre}`;
     b.onclick=()=>{activeDay=k;renderTabs();renderDay();};
     t.appendChild(b);
@@ -186,43 +173,54 @@ function cerrarTotal(ex,ei){
 function renderDay(){
   const d=RUTINA[activeDay];
   const main=document.getElementById("dayContent");
-  let html=`<div class="day-head"><h2>${d.nombre}</h2>
-    <button class="newsession" id="newSes">Nueva sesión</button></div>`;
-
+  let html="";
   d.ejercicios.forEach((ex,ei)=>{
-    html+=`<div class="ex"><div class="ex-top"><div>
-      <div class="ex-name">${ex.n}</div>${ex.note?`<div class="ex-note">${ex.note}</div>`:""}
-      </div><div class="ex-target">${ex.s} × ${ex.r}${ex.c?` · ${ex.c} ${ex.u}`:""}</div></div><div class="sets">`;
+    const unidad=ex.u||"kg";
+    html+=`<details class="card ex" open><summary><span><h3>${ex.n}</h3>
+      <small>${ex.s} × ${ex.r}${ex.c?` · ${ex.c} ${ex.u}`:""}</small></span></summary>
+      ${ex.note?`<p class="ex-note">${ex.note}</p>`:""}
+      <div class="fila cab" aria-hidden="true"><span>Serie</span><span>Reps</span><span>${unidad}</span><span>Anterior</span><span>Hecha</span></div>`;
     for(let si=0;si<ex.s;si++){
       const id=`${activeDay}-${ei}-${si}`;
       const w=store.weights[id]||"";
       const prev=store.prev[id];
       const done=store.done[id]?"checked":"";
-      html+=`<div class="set${store.done[id]?" done":""}" data-set="${id}">
-        <span class="sn">${si+1}</span>
-        <input type="text" inputmode="decimal" aria-label="Carga de la serie ${si+1}" placeholder="${ex.c||"—"}" value="${w}" data-w="${id}">
-        <span class="unit">${ex.u||"kg"}</span>
-        <span class="prev">${prev?`<b>${prev}</b>`:""}</span>
-        <input type="checkbox" class="chk" data-c="${id}" aria-label="Serie ${si+1} hecha" ${done}>
+      html+=`<div class="fila set${store.done[id]?" done":""}" data-set="${id}">
+        <span>${si+1}</span>
+        <span>${ex.r.replace(" min","′")}</span>
+        <input type="text" inputmode="decimal" aria-label="${ex.n}, serie ${si+1}, ${unidad}" placeholder="${ex.c||"—"}" value="${w}" data-w="${id}">
+        <span class="prev">${prev||"–"}</span>
+        <input type="checkbox" class="chk" data-c="${id}" aria-label="${ex.n}, serie ${si+1} hecha" ${done}>
       </div>`;
     }
     if(ex.total){
       const id=`${activeDay}-${ei}-total`;
       const prev=store.prev[id];
-      html+=`<div class="set total">
-        <span class="sn">Total</span>
+      html+=`<div class="fila total">
+        <span>Reps totales</span>
         <input type="text" inputmode="numeric" placeholder="—" aria-label="Repeticiones totales" value="${store.weights[id]||""}" data-w="${id}">
-        <span class="unit">repeticiones</span>
-        <span class="prev">${prev?`<b>${prev}</b>`:""}</span>
+        <span class="prev">${prev||"–"}</span>
       </div>`;
     }
-    html+=`</div></div>`;
+    html+=`</details>`;
   });
 
-  html+=`<button class="finish" id="finishBtn">Finalizar sesión de hoy</button>`;
+  html+=`<button class="btn primary wide" id="finishBtn">Finalizar sesión de hoy</button>
+    <button class="btn wide" id="newSes">Nueva sesión</button>`;
 
   main.innerHTML=html;
   bind();
+  renderAvance();
+}
+
+// Avance de la sesión: series tildadas del día elegido.
+function renderAvance(){
+  const d=RUTINA[activeDay];
+  let total=0,hechas=0;
+  d.ejercicios.forEach((ex,ei)=>{for(let si=0;si<ex.s;si++){total++;if(store.done[`${activeDay}-${ei}-${si}`])hechas++;}});
+  document.getElementById("avNombre").textContent=d.nombre;
+  document.getElementById("avCuenta").textContent=`${hechas} de ${total} series`;
+  document.getElementById("avBarra").style.width=(hechas/total*100)+"%";
 }
 
 function bind(){
@@ -234,6 +232,7 @@ function bind(){
       const id=e.target.dataset.c;
       store.done[id]=e.target.checked;save();
       e.target.closest(".set").classList.toggle("done",e.target.checked);
+      renderAvance();
       if(e.target.checked) startTimer(tDefault); // descanso automático
     };
   });
@@ -276,9 +275,9 @@ document.getElementById("resetAll").onclick=()=>{
 };
 
 /* ---------- TIMER DE DESCANSO ---------- */
-const timerEl=document.getElementById("timer");
-const tCount=document.getElementById("tCount");
-let tInt=null, tRemaining=0, tDefault=60;
+const $t=id=>document.getElementById(id);
+const tarjeta=$t("descanso"), mini=$t("mini");
+let tInt=null, tRemaining=60, tDefault=60, tFin=0, tVisible=true;
 
 function fmt(s){const m=Math.floor(s/60),ss=s%60;return `${m}:${String(ss).padStart(2,"0")}`;}
 function beep(){
@@ -296,23 +295,42 @@ function beep(){
     if(navigator.vibrate) navigator.vibrate([120,60,120]);
   }catch(e){}
 }
-function startTimer(sec){
-  clearInterval(tInt);
-  tRemaining=sec;timerEl.classList.remove("done");timerEl.classList.add("show");
-  tCount.textContent=fmt(tRemaining);
-  tInt=setInterval(()=>{
-    tRemaining--;
-    if(tRemaining<=0){
-      clearInterval(tInt);tCount.textContent="0:00";
-      timerEl.classList.add("done");beep();
-      setTimeout(()=>timerEl.classList.remove("show","done"),3000);
-    }else{tCount.textContent=fmt(tRemaining);}
-  },1000);
+function pintarTimer(){
+  const corre=!!tInt;
+  $t("tCount").textContent=$t("miniCount").textContent=fmt(tRemaining);
+  $t("tPlay").innerHTML=Ritmo.icono(corre?"pausa":"seguir");
+  $t("tPlay").setAttribute("aria-label",corre?"Pausar descanso":"Empezar descanso");
+  document.querySelectorAll("#descanso [data-sec]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.sec===tDefault));
+  mini.classList.toggle("show",(corre||tarjeta.classList.contains("done"))&&!tVisible);
 }
-document.querySelectorAll("#timer .presets button").forEach(b=>{
+function pararTimer(){clearInterval(tInt);tInt=null;}
+function startTimer(sec){
+  pararTimer();
+  tarjeta.classList.remove("done");
+  tRemaining=sec;tFin=Date.now()+sec*1000;
+  // Cuenta contra el reloj: si el celular frena la página, al volver muestra lo que falta de verdad.
+  tInt=setInterval(()=>{
+    tRemaining=Math.max(0,Math.ceil((tFin-Date.now())/1000));
+    if(!tRemaining){
+      pararTimer();tarjeta.classList.add("done");beep();
+      setTimeout(()=>{if(!tInt&&!tRemaining)terminarTimer();},3000);
+    }
+    pintarTimer();
+  },250);
+  pintarTimer();
+}
+function terminarTimer(){pararTimer();tarjeta.classList.remove("done");tRemaining=tDefault;pintarTimer();}
+$t("tReset").innerHTML=Ritmo.icono("reiniciar");
+$t("tClose").innerHTML=Ritmo.icono("saltar");
+$t("tReset").onclick=()=>startTimer(tDefault);
+$t("tPlay").onclick=()=>{if(tInt){pararTimer();pintarTimer();}else startTimer(tRemaining||tDefault);};
+$t("tClose").onclick=terminarTimer;
+document.querySelectorAll("#descanso [data-sec]").forEach(b=>{
   b.onclick=()=>{tDefault=+b.dataset.sec;startTimer(tDefault);};
 });
-document.getElementById("tClose").onclick=()=>{clearInterval(tInt);timerEl.classList.remove("show","done");};
+$t("miniVer").onclick=()=>tarjeta.scrollIntoView({block:"center",behavior:"smooth"});
+new IntersectionObserver(([e])=>{tVisible=e.isIntersecting;pintarTimer();}).observe(tarjeta);
+pintarTimer();
 
 /* ---------- EXPORTAR / IMPORTAR ---------- */
 document.getElementById("exportBtn").onclick=()=>{
