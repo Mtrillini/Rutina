@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#F8F5F0">
+<title>Ritmo · Dieta</title>
+<link rel="stylesheet" href="../ritmo.css?v=7">
+<script src="../ritmo.js?v=7" data-base="../" data-seccion="dieta"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Manrope:wght@600..800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../logo.svg?v=7">
+<link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="stylesheet" href="styles.css?v=7">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="r-head cab">
+      <button type="button" class="r-round tab volver" data-t="hoy" id="volver" aria-label="Volver a las comidas" hidden></button>
+      <h1 id="titulo">Dieta</h1>
+    </div>
+
+    <div class="people" role="tablist" aria-label="Persona">
+      <button class="person" data-p="0" role="tab">Ella</button>
+      <button class="person" data-p="1" role="tab">Él</button>
+    </div>
+
+    <label class="weekpick"><span>Semana</span>
+      <select id="semana"></select>
+    </label>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Día"></nav>
+
+  <main id="view"></main>
+
+  <details class="card plegable tip">
+    <summary>Básicos: caldo, aceite de ajo y barbacoa</summary>
+    <div class="basicos" id="basicos"></div>
+  </details>
+
+  <details class="card plegable tip">
+    <summary>Reemplazos low FODMAP</summary>
+    <ul class="swaps" id="swaps"></ul>
+  </details>
+
+  <footer class="foot">
+    <div class="btns">
+      <button class="btn" id="export">Descargar respaldo</button>
+      <button class="btn" id="import">Cargar respaldo</button>
+      <input type="file" id="importFile" accept="application/json" hidden>
+    </div>
+    <button class="link danger" id="reset">Borrar el registro de esta semana</button>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script src="recetas.js"></script>
+<script src="semana4.js"></script>
+<script src="semana41.js"></script>
+<script src="semana42.js"></script>
+<script src="../db.js?v=7"></script>
+<script src="app.js?v=7"></script>
+</body>
+</html>
