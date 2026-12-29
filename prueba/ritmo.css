@@ -1,0 +1,122 @@
+/* Ritmo: sistema de diseño común a todas las pantallas.
+   Acá viven los colores, las letras, los espacios y los componentes compartidos.
+   Cada módulo cambia solo su color: ritmo.js pone m-inicio, m-rutina, m-dieta o m-finanzas en <html>,
+   y cualquier elemento puede tomar el color de otro módulo con esa misma clase. */
+:root{
+  --bg:#F8F5F0; --surface:#FFFFFF; --surface-2:#F3EFE8; --line:#DAD7D1; --line-strong:#ACA79E;
+  --ink:#25262A; --ink-soft:#4A4A4C; --muted:#6C6964;
+  --pos:#3A6929; --pos-wash:#E7EBDD;
+  --warn:#7F500A; --warn-wash:#F8ECD3;
+  --neg:#A82E26; --neg-wash:#F9E3DD;
+  --radius:12px; --radius-sm:10px;
+  --shadow:0 2px 12px rgba(37,38,42,.05);
+  --shadow-lg:0 8px 32px rgba(37,38,42,.18);
+  --font:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --title:Manrope,Inter,-apple-system,sans-serif;
+  --check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  --chevron:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
+  color-scheme:light;
+}
+html.dark{
+  --bg:#191B1E; --surface:#24272C; --surface-2:#2B2F35; --line:#3B3E45; --line-strong:#747982;
+  --ink:#F5F3EE; --ink-soft:#DAD9D6; --muted:#B8BBC2;
+  --pos:#B6D48E; --pos-wash:#2B3826;
+  --warn:#F3CE83; --warn-wash:#3A3222;
+  --neg:#FF9C94; --neg-wash:#46292A;
+  --shadow:0 2px 12px rgba(0,0,0,.15); --shadow-lg:0 8px 32px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+/* Color de cada módulo.
+   accent: principal · on-accent: texto encima · accent-wash: superficie suave · accent-ink: texto sobre esa superficie
+   panel: tarjeta llena (descanso, saldo), siempre con texto blanco · accent-2: segunda serie de los gráficos */
+.m-inicio{--accent:#25262A;--on-accent:#FFFFFF;--accent-wash:#ECEAE5;--accent-ink:#25262A;--panel:#25262A}
+.m-rutina{--accent:#C34932;--on-accent:#FFFFFF;--accent-wash:#F5E4DC;--accent-ink:#743021;--panel:#B5412B}
+.m-dieta{--accent:#49672C;--on-accent:#FFFFFF;--accent-wash:#E7EBDD;--accent-ink:#283B20;--panel:#49672C}
+.m-finanzas{--accent:#3C4C90;--on-accent:#FFFFFF;--accent-wash:#E7EAF4;--accent-ink:#252A42;--panel:#3C4C90;--accent-2:#8089C2}
+html.dark.m-inicio,html.dark .m-inicio{--accent:#F5F3EE;--on-accent:#191B1E;--accent-wash:#34383D;--accent-ink:#F5F3EE;--panel:#34383D}
+html.dark.m-rutina,html.dark .m-rutina{--accent:#FF947D;--on-accent:#191B1E;--accent-wash:#482923;--accent-ink:#FFB3A2;--panel:#73362A}
+html.dark.m-dieta,html.dark .m-dieta{--accent:#B6D48E;--on-accent:#191B1E;--accent-wash:#2B3826;--accent-ink:#D1E7B6;--panel:#3D5429}
+html.dark.m-finanzas,html.dark .m-finanzas{--accent:#A9B8FF;--on-accent:#191B1E;--accent-wash:#283253;--accent-ink:#CBD3FF;--panel:#303D78;--accent-2:#6474C4}
+
+/* ---------- base ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--font);min-height:100vh;
+  padding:8px 16px calc(104px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+::placeholder{color:var(--muted);opacity:1}
+[hidden],.hidden{display:none!important}
+.wrap{max-width:720px;margin:0 auto}
+.num{font-variant-numeric:tabular-nums}
+.ico{display:block;width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+h1,h2,h3{font-family:var(--title);font-weight:700;letter-spacing:-.02em;line-height:1.25}
+h1{font-size:2rem;font-weight:800;letter-spacing:-.035em;line-height:1.15}
+h2{font-size:1.25rem}
+h3{font-size:1.0625rem}
+.r-head{margin:8px 0 16px}
+.r-head h1{color:var(--accent)}
+.sub{color:var(--muted);font-size:.9375rem;margin-top:8px;max-width:60ch}
+
+/* ---------- componentes ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:16px}
+.bar{height:8px;border-radius:4px;background:var(--accent-wash);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:4px;transition:width .25s ease-out}
+
+.btn{min-height:48px;padding:8px 16px;border-radius:var(--radius-sm);border:1px solid var(--line-strong);background:var(--surface);font-size:.9375rem;font-weight:500}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+.btn.wide{display:block;width:100%;min-height:56px;font-size:1rem}
+.btn.danger{color:var(--neg)}
+.btn:active{opacity:.85}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn.line{border-color:var(--accent);color:var(--accent);background:none;font-weight:600;border-width:1.5px;display:flex;align-items:center;justify-content:center;gap:8px}
+.link{min-height:44px;padding:8px;color:var(--muted);font-size:.875rem;text-decoration:underline;text-underline-offset:3px}
+.link.danger{color:var(--neg)}
+
+/* elegir una opción entre varias */
+.seg{display:flex;gap:4px;padding:4px;background:var(--surface-2);border-radius:var(--radius-sm)}
+.seg button{border:0;flex:1 1 0;min-width:0;min-height:44px;padding:4px;border-radius:6px;color:var(--ink-soft);font-size:.875rem;font-weight:500;display:flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,color .15s}
+
+/* casilla: el toque ocupa 44px aunque el cuadro se vea más chico */
+.chk{appearance:none;-webkit-appearance:none;position:relative;flex:0 0 44px;width:44px;height:44px;cursor:pointer;background:none;border-radius:var(--radius-sm)}
+.chk::before{content:"";position:absolute;inset:9px;border:1.5px solid var(--line-strong);border-radius:7px;background:var(--surface);transition:background .15s,border-color .15s}
+.chk:checked::before{background:var(--accent);border-color:var(--accent)}
+.chk:checked::after{content:"";position:absolute;inset:14px;background:var(--on-accent);-webkit-mask:var(--check) center/contain no-repeat;mask:var(--check) center/contain no-repeat}
+
+/* desplegables */
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:48px;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary::after,.flecha{content:"";margin-left:auto;flex:0 0 18px;height:18px;background:var(--muted);transition:transform .15s;
+  -webkit-mask:var(--chevron) center/contain no-repeat;mask:var(--chevron) center/contain no-repeat}
+details[open] > summary::after{transform:rotate(90deg)}
+.card.plegable{padding:4px 16px}
+.card.plegable[open]{padding-bottom:16px}
+
+/* ---------- barra de arriba ---------- */
+.r-top{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:720px;margin:0 auto;height:56px}
+.r-brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font:800 1.25rem/1 var(--title);letter-spacing:-.035em;min-height:44px}
+.r-logo{display:block;width:122px;height:26px}
+.r-acciones{display:flex;align-items:center;gap:4px;margin-right:-12px}
+.r-round{width:44px;height:44px;border-radius:var(--radius-sm);color:inherit;display:grid;place-items:center}
+.r-acciones .r-round{color:var(--muted)}
+
+/* ---------- navegación ---------- */
+.r-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;
+  background:var(--surface);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+.r-nav a{width:25%;max-width:128px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  text-decoration:none;color:var(--muted);font-size:.75rem;line-height:1;font-weight:500;border-radius:var(--radius-sm)}
+.r-nav span{display:block}
+.r-nav .ico{width:24px;height:24px}
+.r-nav a[aria-current="page"]{color:var(--accent);font-weight:700}
+.r-nav a[aria-current="page"] .ico{stroke-width:2.25}
+
+/* en la compu la navegación va arriba, en la misma línea que el nombre */
+@media (min-width:820px){
+  body{padding-bottom:56px}
+  .r-nav{position:absolute;top:8px;bottom:auto;left:50%;right:auto;transform:translateX(-50%);background:none;border:0;padding:6px 0;gap:4px}
+  .r-nav a{width:auto;min-height:44px;padding:0 12px;font-size:.9375rem}
+  .r-nav span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
