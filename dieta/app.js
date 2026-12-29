@@ -8,13 +8,16 @@
     salteada: { label: "No la hice", tag: "No la hice" },
   };
 
-  // Íconos de línea (24x24), solo donde ayudan a encontrar algo: receta, súper y entreno.
-  const svg = (d) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
-  const ICONOS = {
-    receta: svg('<path d="M5 4.5h9M5 9h14M5 13.5h14M5 18h9"/>'),
-    carrito: svg('<path d="M2.5 4h2.2l2.4 11h10.6l2.3-8H5.6"/><circle cx="8.5" cy="19.5" r="1.4"/><circle cx="16.5" cy="19.5" r="1.4"/>'),
-    pesa: svg('<path d="M7 6v12M17 6v12M3.5 9v6M20.5 9v6M7 12h10"/>'),
-  };
+  const ICONOS = { receta: Ritmo.icono("receta"), carrito: Ritmo.icono("carrito"), pesa: Ritmo.icono("rutina"), resumen: Ritmo.icono("resumen") };
+
+  // Fotos orientativas por tipo de comida: la primera que coincide. Sin coincidencia, va sin foto.
+  // Para sumar una, guardarla en img/ y agregar su línea acá.
+  const FOTOS = [
+    ["salmon", /salm[oó]n|pescado|merluza/i],
+    ["pollo", /pollo/i],
+    ["yogur", /yogur.*(frutilla|granola)/i],
+  ];
+  const fotoDe = (texto) => (FOTOS.find(([, r]) => r.test(texto)) || [])[0];
 
   // Cada semana puede traer su propia merienda de entreno; si no, se usa ENTRENO (Semana 3).
   function entrenoMerienda(p, diaId) {
@@ -146,6 +149,8 @@
     return map[new Date().getDay()];
   }
 
+  const diaInicial = () => (semana().dias.some((d) => d.id === hoyId()) ? hoyId() : semana().dias[0].id);
+
   function stats(p) {
     const c = { hecha: 0, cambiada: 0, salteada: 0, pendiente: 0, obj: 0, completos: [] };
     semana().dias.forEach((d) => {
@@ -176,40 +181,39 @@
       b.setAttribute("aria-selected", on);
     });
 
-    const c = stats(persona());
-    $("#pct").textContent = c.pct + "%";
-    $("#cnt").textContent = `${c.total - c.pendiente}/${c.total}`;
-    $("#dots").innerHTML = semana().dias
-      .map((d, i) => `<span class="dot ${c.completos[i] ? "on" : ""}" title="${d.nombre}">${d.corto[0]}</span>`)
-      .join("");
+    const enDias = tab !== "super" && tab !== "resumen";
+    $("#titulo").textContent = tab === "super" ? "Lista del súper" : tab === "resumen" ? "Resumen" : "Dieta";
+    $("#volver").hidden = enDias;
+    $("#tabs").hidden = !enDias;
   }
 
   function renderTabs() {
     const hoy = hoyId();
-    $("#tabs").innerHTML =
-      `<button class="tab super ${tab === "super" ? "active" : ""}" data-t="super">${ICONOS.carrito}Súper</button>` +
-      semana().dias
-        .map((d) => `<button class="tab ${tab === d.id ? "active" : ""} ${d.id === hoy ? "today" : ""}" data-t="${d.id}">${d.corto}</button>`)
-        .join("") +
-      `<button class="tab summary ${tab === "resumen" ? "active" : ""}" data-t="resumen">Resumen</button>`;
+    const c = stats(persona());
+    $("#tabs").innerHTML = semana().dias.map((d, i) =>
+      `<button class="tab ${tab === d.id ? "active" : ""} ${d.id === hoy ? "today" : ""} ${c.completos[i] ? "full" : ""}" data-t="${d.id}"
+        aria-pressed="${tab === d.id}" aria-label="${esc(d.nombre)}${c.completos[i] ? ", completo" : ""}">${d.corto}</button>`).join("");
   }
 
   function renderDia(d) {
     const p = persona();
     const r = diaReg(p, d.id);
+    const c = stats(p);
+    const anotadas = r.m.filter((m) => m.s).length;
     let html = `
       <div class="day-head">
-        <h2>${d.nombre}</h2>
-        ${d.especial ? `<span class="badge">${esc(d.especial)}</span>` : ""}
+        <h2>${d.nombre}</h2><span class="num">${anotadas} de ${TOMAS.length} comidas</span>
       </div>
+      <div class="bar"><i style="width:${pct(anotadas, TOMAS.length)}%"></i></div>
+      ${d.especial ? `<p class="especial">${esc(d.especial)}</p>` : ""}
       <label class="goal">
         <input type="checkbox" class="chk" id="obj" ${r.obj ? "checked" : ""}>
-        <span><span class="k">Objetivo del día</span><br>${esc(d.objetivo)}</span>
+        <span><span class="k">Objetivo del día</span>${esc(d.objetivo)}</span>
       </label>
 ${entrena(p, d.id) ? `
       <div class="goal extra">
         ${ICONOS.pesa}
-        <span><span class="k">Hoy ${p ? "entrena él" : "entrenás"}</span><br>La merienda es la versión de entreno. Si no ${p ? "fue" : "fuiste"}, elegí la normal.</span>
+        <span><span class="k">Hoy ${p ? "entrena él" : "entrenás"}</span>La merienda es la versión de entreno. Si no ${p ? "fue" : "fuiste"}, elegí la normal.</span>
       </div>` : ""}`;
 
     d.comidas.forEach((par, i) => {
@@ -217,29 +221,39 @@ ${entrena(p, d.id) ? `
       const placeholder =
         m.s === "cambiada" ? "¿Qué comiste en su lugar?" :
         m.s === "salteada" ? "¿Por qué? (opcional)" : "Nota (opcional)";
+      const texto = textoComida(p, d, i, m);
+      const foto = fotoDe(texto);
       html += `
-        <section class="meal ${m.s}" data-i="${i}">
+        <section class="card meal ${m.s}" data-i="${i}">
           <div class="meal-top">
-            <span class="meal-name">${TOMAS[i]}</span>
-            <span class="state">${m.s ? ESTADOS[m.s].tag : ""}</span>
+            ${foto ? `<img src="../img/${foto}.webp" alt="" width="80" height="80" loading="lazy">` : ""}
+            <div>
+              <h3>${TOMAS[i]}${m.s ? `<span class="state">${ESTADOS[m.s].tag}</span>` : ""}</h3>
+              <p class="meal-plan">${esc(texto)}</p>
+            </div>
           </div>
           ${entrena(p, d.id) && i === tomaEntreno() ? `
-          <div class="variant">
-            <button class="var ${m.v !== "normal" ? "on" : ""}" data-v="entreno">${ICONOS.pesa}Fui a entrenar</button>
-            <button class="var ${m.v === "normal" ? "on" : ""}" data-v="normal">No fui</button>
+          <div class="seg variant">
+            <button class="var ${m.v !== "normal" ? "on" : ""}" data-v="entreno" aria-pressed="${m.v !== "normal"}">${ICONOS.pesa}Fui a entrenar</button>
+            <button class="var ${m.v === "normal" ? "on" : ""}" data-v="normal" aria-pressed="${m.v === "normal"}">No fui</button>
           </div>` : ""}
-          <p class="meal-plan">${esc(textoComida(p, d, i, m))}</p>
-          <div class="actions">
+          <div class="seg actions">
             ${Object.keys(ESTADOS)
-              .map((s) => `<button class="act ${m.s === s ? "on" : ""}" data-s="${s}">${ESTADOS[s].label}</button>`)
+              .map((s) => `<button class="act ${m.s === s ? "on" : ""}" data-s="${s}" aria-pressed="${m.s === s}">${ESTADOS[s].label}</button>`)
               .join("")}
           </div>
-          ${recetaHTML(d.id, i)}
           ${m.s && m.s !== "hecha" || m.n
-            ? `<textarea class="note" rows="2" placeholder="${placeholder}">${esc(m.n)}</textarea>`
+            ? `<textarea class="note" rows="2" aria-label="Nota de ${TOMAS[i]}" placeholder="${placeholder}">${esc(m.n)}</textarea>`
             : ""}
+          ${recetaHTML(d.id, i)}
         </section>`;
     });
+    html += `
+      <div class="ir">
+        <button class="btn line wide tab super" data-t="super">${ICONOS.carrito}Lista del súper</button>
+        <button class="btn line wide tab summary" data-t="resumen">${ICONOS.resumen}Resumen de la semana</button>
+      </div>
+      <p class="cumplido">Plan cumplido esta semana: <b class="num">${c.pct}%</b>, con ${c.total - c.pendiente} de ${c.total} comidas anotadas.</p>`;
     return html;
   }
 
@@ -272,15 +286,15 @@ ${entrena(p, d.id) ? `
     const grupos = semana().compras || [];
     const propios = superPropios();
     return `
-      <div class="day-head"><h2>Lista del súper</h2><span class="badge" id="super-cnt"></span></div>
+      <p class="super-cnt num" id="super-cnt" aria-live="polite"></p>
+      <div class="bar super-bar"><i id="super-bar"></i></div>
       <p class="super-ayuda">${grupos.length
         ? "Tildá lo que ya tenés en casa y lo que vas poniendo en el carrito."
         : "Esta semana no tiene lista cargada, pero podés anotar tus productos."}</p>
       ${semana().comprasNota ? `<p class="super-ayuda">${esc(semana().comprasNota)}</p>` : ""}
-      <div class="bar super-bar"><i id="super-bar"></i></div>
       ${grupos.map((g) => `
         <section class="card super-grupo">
-          <h3>${esc(g.titulo)}</h3>
+          <h3>${esc(g.titulo)}<span class="num" data-grupo></span></h3>
           <ul>${g.items.map(([id, n, c, nota]) => productoHTML(id, n, c, nota)).join("")}</ul>
         </section>`).join("")}
       <section class="card super-grupo">
@@ -291,13 +305,17 @@ ${entrena(p, d.id) ? `
           <button type="submit">Agregar</button>
         </form>
       </section>
-      <button class="super-limpiar" id="super-limpiar">Destildar todo</button>`;
+      <button class="link" id="super-limpiar">Destildar todo</button>`;
   }
   function pintarSuperCuenta() {
     const ids = superIds();
     const reg = superReg();
     const ok = ids.filter((id) => (reg[id] || {}).ok).length;
-    $("#super-cnt").textContent = ids.length && ok === ids.length ? "Lista completa" : `${ok} de ${ids.length}`;
+    $("#super-cnt").textContent = ids.length && ok === ids.length ? `Lista completa: ${ok} productos` : `${ok} de ${ids.length} productos, ${ids.length - ok === 1 ? "falta 1" : "faltan " + (ids.length - ok)}`;
+    document.querySelectorAll("[data-grupo]").forEach((el) => {
+      const cajas = [...el.closest(".super-grupo").querySelectorAll(".prod-chk")];
+      el.textContent = `${cajas.filter((x) => x.checked).length}/${cajas.length}`;
+    });
     $("#super-cnt").hidden = !ids.length;
     $("#super-bar").style.width = (ids.length ? pct(ok, ids.length) : 0) + "%";
     $("#super-limpiar").hidden = !ok;
@@ -334,7 +352,7 @@ ${entrena(p, d.id) ? `
     const w = semana();
     const quien = personasSemana();
     const total = w.dias.length * TOMAS.length;
-    let html = `<div class="day-head"><h2>Resumen · ${esc(w.nombre)}</h2></div>`;
+    let html = ``;
 
     quien.forEach((p) => {
       const nombre = PERSONAS[p];
@@ -396,7 +414,7 @@ ${entrena(p, d.id) ? `
       });
     }
 
-    html += `<button class="copy" id="copy">Copiar resumen para mandar</button>`;
+    html += `<button class="btn primary wide" id="copy">Copiar resumen para mandar</button>`;
     return html;
   }
 
@@ -452,7 +470,13 @@ ${entrena(p, d.id) ? `
     if (person) { store.persona = Number(person.dataset.p); save(); render(); return; }
 
     const t = e.target.closest(".tab");
-    if (t) { tab = t.dataset.t; render(); window.scrollTo({ top: $("#tabs").offsetTop - 4, behavior: "smooth" }); return; }
+    if (t) {
+      const antes = tab;
+      tab = t.dataset.t === "hoy" ? diaInicial() : t.dataset.t;
+      render();
+      if (["super", "resumen"].includes(tab) || ["super", "resumen"].includes(antes)) window.scrollTo(0, 0);
+      return;
+    }
 
     const v = e.target.closest(".var");
     if (v) {
@@ -593,7 +617,8 @@ ${entrena(p, d.id) ? `
 
   // inicio: siempre abre la semana más nueva, en el día de hoy
   store.semana = SEMANAS[0].id;
-  tab = semana().dias.some((d) => d.id === hoyId()) ? hoyId() : semana().dias[0].id;
+  $("#volver").innerHTML = Ritmo.icono("volver");
+  tab = location.hash === "#super" ? "super" : diaInicial(); // Inicio enlaza directo a la lista
   render();
   // Si ya había sesión abierta, db.js no avisa ningún cambio: hay que leer la base al abrir.
   sincronizar();

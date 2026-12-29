@@ -10,8 +10,8 @@
   const $ = (id) => document.getElementById(id);
 
   const pesos = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
-  const plata = (n) => pesos.format(Math.round(n || 0));
-  const usd = (n) => "USD " + new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 }).format(n);
+  const plata = (n) => (Ritmo.oculto() ? "$ ••••••" : pesos.format(Math.round(n || 0)));
+  const usd = (n) => "USD " + (Ritmo.oculto() ? "••••" : new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 }).format(n));
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const nombreMes = (mes, corto) => {
     const [y, m] = mes.split("-").map(Number);
@@ -75,11 +75,19 @@
     return null;
   }
 
+  // Ícono de un gasto fijo según su nombre; si no reconoce ninguno, un recibo.
+  const ICONOS = [
+    ["casa", /alquiler|expensa|casa|depto/i], ["internet", /internet|wifi|fibra/i], ["luz", /luz|edenor|edesur|electric/i], ["gas", /\bgas\b|metrogas/i],
+    ["agua", /agua|aysa/i], ["celular", /celu|tel[eé]fono|personal|movistar|claro/i], ["rutina", /gim|gym|entren/i], ["auto", /auto|nafta|seguro|patente/i],
+    ["estudio", /curso|facu|universidad|colegio|ingl[eé]s/i], ["salud", /salud|prepaga|m[eé]dic|psic|nutri/i], ["tele", /netflix|spotify|disney|hbo|max|prime|youtube|tele/i],
+  ];
+  const iconoDe = (nombre) => (ICONOS.find(([, r]) => r.test(nombre)) || ["recibo"])[0];
+
   function filas(items) {
     return `<ul class="rows">${items.join("")}</ul>`;
   }
   function fila(nombre, monto, opts = {}) {
-    return `<li class="${opts.cls || ""}"><span class="name">${nombre}${opts.det ? `<small>${opts.det}</small>` : ""}</span><span class="amt num ${opts.amtCls || ""}">${monto}</span></li>`;
+    return `<li class="${opts.cls || ""}">${opts.icono ? Ritmo.icono(opts.icono) : ""}<span class="name">${nombre}${opts.det ? `<small>${opts.det}</small>` : ""}</span><span class="amt num ${opts.amtCls || ""}">${monto}</span></li>`;
   }
 
   function render() {
@@ -111,12 +119,36 @@
     let html = "";
 
     // Lo que queda: lo libre del mes menos lo que ya se cargó como gastado.
-    html += `<section class="card hero">
-      <div class="lbl">${r.cargados.length || actual ? "Te queda para gastar" : "Libre para gastar"}</div>
-      <div class="big num ${r.queda < 0 ? "neg" : ""}">${plata(r.queda)}</div>
-      <div class="week num">${r.queda > 0 ? "Unos " + plata(r.queda / semanas) + " por semana" + (actual ? " hasta fin de mes" : "") : r.queda < 0 ? "Este mes no cierra" : ""}</div>
-      ${r.usdSinConvertir ? `<p class="note">Además de esto, la tarjeta trae ${usd(r.usdSinConvertir)} que no están restados.</p>` : ""}
+    const egresos = r.comprometido + r.gastado;
+    const usado = r.ingreso ? Math.min(100, (egresos / r.ingreso) * 100) : 0;
+    html += `<section class="hero">
+      <div class="lbl"><span>${r.cargados.length || actual ? "Te queda para gastar" : "Libre para gastar"}</span>${Ritmo.botonImportes()}</div>
+      <div class="big num">${plata(r.queda)}</div>
+      <div class="bar"><i style="width:${usado}%"></i></div>
+      <div class="pie num"><span>Egresos: ${plata(egresos)}</span><span>Ingresos: ${plata(r.ingreso)}</span></div>
+      <p class="week num">${r.queda > 0 ? "Unos " + plata(r.queda / semanas) + " por semana" + (actual ? " hasta fin de mes" : "") : r.queda < 0 ? "Este mes no cierra" : ""}</p>
+      ${r.usdSinConvertir ? `<p class="week">Además de esto, la tarjeta trae ${usd(r.usdSinConvertir)} que no están restados.</p>` : ""}
     </section>`;
+
+    // Ingresos contra egresos, y en qué se reparten los egresos.
+    const mayor = Math.max(r.ingreso, egresos, 1);
+    const columna = (nombre, monto, cls) =>
+      `<div class="col"><b class="num">${plata(monto)}</b><i class="${cls}" style="height:${(monto / mayor) * 120}px"></i><span>${nombre}</span></div>`;
+    html += `<section class="card"><h2>Ingresos y egresos</h2>
+      <div class="columnas">${columna("Ingresos", r.ingreso, "")}${columna("Egresos", egresos, "dos")}</div></section>`;
+
+    const partes = [
+      ["Gastos fijos", r.tFijos], [(datos.tarjeta && datos.tarjeta.nombre) || "Tarjeta", r.tTarjeta], ["Deudas", r.tDeudas],
+      ["Gastos planeados", r.tGastos], ["Gastos sueltos", r.gastado], ["Ahorro", r.tAhorro],
+    ].filter(([, n]) => n > 0).sort((a, b) => b[1] - a[1]);
+    if (partes.length) html += `<section class="card"><h2>En qué se va</h2><ul class="partes">${partes.map(([n, m]) =>
+      `<li><div><span>${esc(n)}</span><span class="num"><b>${plata(m)}</b><small>${Math.round((m / egresos) * 100)}%</small></span></div>
+        <div class="bar"><i style="width:${(m / partes[0][1]) * 100}%"></i></div></li>`).join("")}</ul></section>`;
+
+    const etiqueta = (f) => f.anterior !== null ? `<span class="tag up">subió</span>` : f.nuevo ? `<span class="tag new">nuevo</span>` : "";
+    const detFijo = (f) => [f.dia ? "día " + f.dia : "", f.anterior !== null ? "antes " + plata(f.anterior) : ""].filter(Boolean).join(" · ");
+    if (r.fijos.length) html += `<section class="card"><h2>Gastos fijos <small class="num">${plata(r.tFijos)}</small></h2>
+      ${filas(r.fijos.map((f) => fila(esc(f.nombre) + etiqueta(f), plata(f.monto), { det: detFijo(f), icono: iconoDe(f.nombre) })))}</section>`;
 
     // Resumen del mes: lo cobrado, lo gastado y lo que queda, si el mes tiene resumen cargado.
     html += tarjetaResumen((datos.resumen || {})[mes]);
@@ -127,9 +159,7 @@
     for (const e of r.extras) d.push(fila(esc(e.nombre), "+" + plata(e.monto), { amtCls: "in" }));
     if (r.fijos.length) d.push(fila("Gastos fijos", "−" + plata(r.tFijos), { det: r.fijos.length + " pagos" }));
     for (const f of r.fijos) {
-      const tag = f.anterior !== null ? `<span class="tag up">subió</span>` : f.nuevo ? `<span class="tag new">nuevo</span>` : "";
-      const det = [f.dia ? "día " + f.dia : "", f.anterior !== null ? "antes " + plata(f.anterior) : ""].filter(Boolean).join(" · ");
-      d.push(fila(esc(f.nombre) + tag, plata(f.monto), { cls: "sub", det }));
+      d.push(fila(esc(f.nombre) + etiqueta(f), plata(f.monto), { cls: "sub", det: detFijo(f) }));
     }
     for (const x of r.deudas) d.push(fila(esc(x.nombre), "−" + plata(x.monto), { det: `Cuota ${x.nro} de ${x.de}` }));
     if (r.tarjeta) {
@@ -145,9 +175,9 @@
       d.push(fila(esc(g.nombre), "−" + plata(g.monto), { det }));
     }
     d.push(fila("Libre del mes", plata(r.libre), { cls: "total" }));
-    html += `<section class="card"><h2>Desglose</h2>${filas(d)}
+    const desglose = `<details class="card plegable"><summary>Desglose completo del mes</summary>${filas(d)}
       ${r.delColchon.length ? `<p class="note">Sale del colchón: ${r.delColchon.map((p) => esc(p.nombre) + " " + plata(p.monto)).join(", ")}.</p>` : ""}
-    </section>`;
+    </details>`;
 
     // Gastos cargados en el mes
     if (r.cargados.length) {
@@ -159,13 +189,17 @@
 
     // Próximos meses
     const meses = F.rangoMeses(datos, inicio, MESES_ADELANTE);
-    html += `<section class="card"><h2>Próximos meses</h2><table>
-      <tr><th>Mes</th><th>Fijos</th><th>Tarjeta</th><th>Libre</th></tr>
-      ${meses.map((m) => {
-        const x = F.resumenMes(datos, m);
-        return `<tr class="${m === mes ? "cur" : ""}"><td>${nombreMes(m, true)}</td><td>${plata(x.tFijos)}</td><td>${plata(x.tTarjeta)}</td><td class="${x.libre < 0 ? "neg" : ""}">${plata(x.libre)}</td></tr>`;
-      }).join("")}
-    </table><p class="note">Los fijos ya incluyen los aumentos cargados. En los meses sin resumen de tarjeta cargado, solo cuento las cuotas que ya vencen, así que lo libre va a ser menos.</p></section>`;
+    const xs = meses.map((m) => ({ m, ...F.resumenMes(datos, m) }));
+    const tope = Math.max(...xs.map((x) => Math.abs(x.libre)), 1);
+    const proximos = `<section class="card"><h2>Próximos meses</h2>
+      <p class="note">Libre de cada mes</p>
+      <div class="barras">${xs.map((x) => `<div class="${x.m === mes ? "cur" : ""}"><span>${nombreMes(x.m, true)}</span>
+        <div class="bar"><i class="${x.libre < 0 ? "neg" : ""}" style="width:${(Math.abs(x.libre) / tope) * 100}%"></i></div><b class="num ${x.libre < 0 ? "neg" : ""}">${plata(x.libre)}</b></div>`).join("")}</div>
+      <details class="more"><summary>Ver fijos y tarjeta por mes</summary><table>
+      <tr><th>Mes</th><th>Fijos</th><th>Tarjeta</th></tr>
+      ${xs.map((x) => `<tr class="${x.m === mes ? "cur" : ""}"><td>${nombreMes(x.m, true)}</td><td>${plata(x.tFijos)}</td><td>${plata(x.tTarjeta)}</td></tr>`).join("")}
+      </table></details>
+      <p class="note">Los fijos ya incluyen los aumentos cargados. En los meses sin resumen de tarjeta cargado, solo cuento las cuotas que ya vencen, así que lo libre va a ser menos.</p></section>`;
 
     // Tarjeta
     if (datos.tarjeta) {
@@ -197,10 +231,12 @@
       </section>`;
     }
 
+    html += proximos + desglose;
+
     // Últimos cambios
     const hist = [...(datos.historial || [])].sort((a, b) => b.fecha.localeCompare(a.fecha)).slice(0, 8);
     if (hist.length) {
-      html += `<section class="card"><details><summary>Últimos cambios</summary>${filas(hist.map((h) => fila(esc(h.texto), "", { det: fecha(h.fecha) })))}</details></section>`;
+      html += `<details class="card plegable"><summary>Últimos cambios</summary>${filas(hist.map((h) => fila(esc(h.texto), "", { det: fecha(h.fecha) })))}</details>`;
     }
 
     app.innerHTML = html;
@@ -342,6 +378,7 @@
     catch { aviso("No pude copiar desde este navegador."); }
   };
 
+  window.addEventListener("ritmo:importes", render);
   window.addEventListener("rutinadb:sesion", () => leerRemoto());
   render();
   // La sesión se conoce recién cuando db.js termina de cargar.

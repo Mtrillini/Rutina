@@ -3,50 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#F5F6F6">
+<meta name="theme-color" content="#F8F5F0">
+<meta name="description" content="Tu día, a tu ritmo.">
 <title>Ritmo</title>
-<link rel="stylesheet" href="ritmo.css?v=3">
-<script src="ritmo.js?v=3" data-base="" data-seccion="inicio"></script>
-<link rel="icon" type="image/svg+xml" href="logo.svg?v=3">
-<link rel="apple-touch-icon" href="icono-180.png">
+<link rel="stylesheet" href="ritmo.css?v=4">
+<script src="ritmo.js?v=4" data-base="" data-seccion="inicio"></script>
+<link rel="icon" type="image/svg+xml" href="logo.svg?v=4">
+<link rel="apple-touch-icon" href="icono-180.png?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
-<style>
-  /* Inicio: saludo y una fila por sección. */
-  .choices{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-  .choice{display:flex;align-items:center;gap:16px;min-height:88px;padding:16px;text-decoration:none;color:var(--ink);transition:background .15s}
-  .choice + .choice{border-top:1px solid var(--line)}
-  .choice:hover,.choice:active{background:var(--surface-2)}
-  .choice:focus-visible{outline-offset:-3px;border-radius:var(--radius)}
-  .choice svg{flex:0 0 26px;width:26px;height:26px;fill:none;stroke:var(--accent-ink);stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-  .txt{flex:1;min-width:0}
-  .choice h2{font-size:1.125rem;font-weight:600;line-height:1.3;letter-spacing:-.01em}
-  .choice p{color:var(--muted);font-size:.9375rem;line-height:1.4;margin-top:2px}
-  .flecha{flex:0 0 18px;height:18px;background:var(--muted);-webkit-mask:var(--chevron) center/contain no-repeat;mask:var(--chevron) center/contain no-repeat}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&family=Manrope:wght@600..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="inicio.css?v=4">
 </head>
 <body>
 <main class="wrap">
-  <div class="r-head"><h1>Hola, Martina</h1></div>
-
-  <nav class="choices" aria-label="Elegí una sección">
-    <a class="choice" href="rutina/index.html">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6v12M17 6v12M3.5 9v6M20.5 9v6M7 12h10"/></svg>
-      <span class="txt"><h2>Rutina</h2><p>Entrenamiento y pesos</p></span>
-      <span class="flecha" aria-hidden="true"></span>
-    </a>
-    <a class="choice" href="dieta/index.html">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18M19 14V3c-2.5 1-4 4-4 8v3h4Zm0 0v7"/></svg>
-      <span class="txt"><h2>Dieta</h2><p>Plan de la semana y registro de comidas</p></span>
-      <span class="flecha" aria-hidden="true"></span>
-    </a>
-    <a class="choice" href="finanzas/index.html">
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6v11.5A2.5 2.5 0 0 0 6.5 20H20V8.5H6A2 2 0 0 1 6 4h12v4.5M16 14.25h.01"/></svg>
-      <span class="txt"><h2>Finanzas</h2><p>Sueldo, fijos, tarjeta y ahorro</p></span>
-      <span class="flecha" aria-hidden="true"></span>
-    </a>
-  </nav>
+  <div class="r-head">
+    <p class="fecha" id="fecha"></p>
+    <h1 id="saludo">Hola, Martu</h1>
+    <p class="sub">Tu día, a tu ritmo.</p>
+  </div>
+  <div id="modulos"></div>
+  <section class="hoy" id="pendientes"></section>
 </main>
+<script src="rutina/plan.js"></script>
+<script src="dieta/data.js"></script>
+<script src="dieta/recetas.js"></script>
+<script src="dieta/semana4.js"></script>
+<script src="dieta/semana41.js"></script>
+<script src="dieta/semana42.js"></script>
+<script src="finanzas/calc.js"></script>
+<script src="db.js?v=4"></script>
+<script src="inicio.js?v=4"></script>
 </body>
 </html>
