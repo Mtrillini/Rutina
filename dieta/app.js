@@ -13,11 +13,14 @@
   // Fotos orientativas por tipo de comida: la primera que coincide. Sin coincidencia, va sin foto.
   // Para sumar una, guardarla en img/ y agregar su línea acá.
   const FOTOS = [
-    ["salmon", /salm[oó]n|pescado|merluza/i],
+    ["frutillas", /licuado de (\d+ )?frutillas(?!,)/i],
+    ["lomo", /\blomo\b/i],
     ["pollo", /pollo/i],
-    ["yogur", /yogur.*(frutilla|granola)/i],
+    ["pescado", /at[uú]n|caballa/i],
+    ["desayuno", /(infusi[oó]n|caf[eé]).*revuelto/i],
   ];
-  const fotoDe = (texto) => (FOTOS.find(([, r]) => r.test(texto)) || [])[0];
+  // Sin foto: "carne, pollo o pescado" (a elección, en las fiestas), pizzas y pan de pollo, que no se parecen a ninguna.
+  const fotoDe = (texto) => (/carne, pollo o pescado|pizza|fugazzetta|fugazetta|pan de pollo/i.test(texto) ? "" : (FOTOS.find(([, r]) => r.test(texto)) || [])[0]);
 
   // Cada semana puede traer su propia merienda de entreno; si no, se usa ENTRENO (Semana 3).
   function entrenoMerienda(p, diaId) {
@@ -226,7 +229,7 @@ ${entrena(p, d.id) ? `
       html += `
         <section class="card meal ${m.s}" data-i="${i}">
           <div class="meal-top">
-            ${foto ? `<img src="../img/${foto}.webp" alt="" width="80" height="80" loading="lazy">` : ""}
+            ${foto ? `<img src="../img/${foto}.webp?v=2" alt="" width="88" height="88" loading="lazy">` : ""}
             <div>
               <h3>${TOMAS[i]}${m.s ? `<span class="state">${ESTADOS[m.s].tag}</span>` : ""}</h3>
               <p class="meal-plan">${esc(texto)}</p>
