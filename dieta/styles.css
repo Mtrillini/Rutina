@@ -16,7 +16,7 @@
 .tabs .active{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
 .tabs .full::after{content:"";position:absolute;left:50%;bottom:5px;width:12px;height:3px;margin-left:-6px;border-radius:2px;background:currentColor}
 
-.day-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 12px;margin:16px 0 8px}
+.day-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0 12px;margin:20px 0 10px}
 .day-head span{color:var(--muted);font-size:.875rem}
 .especial{margin-top:12px;font-size:.9375rem;color:var(--ink-soft)}
 .goal{display:flex;align-items:center;gap:4px;padding:10px 16px 10px 6px;margin:16px 0;background:var(--accent-wash);color:var(--accent-ink);border-radius:var(--radius);line-height:1.4;font-weight:500;cursor:pointer}
@@ -26,19 +26,19 @@
 .goal.extra .ico{width:24px;height:24px;color:var(--accent)}
 
 /* ---------- comidas ---------- */
-.meal{padding:12px}
-.meal-top{display:flex;gap:12px;align-items:flex-start}
+.meal{padding:16px;display:flex;flex-direction:column}
+.meal-top{display:flex;gap:16px;align-items:flex-start}
 .meal-top > div{flex:1;min-width:0}
-.meal img{flex:none;width:80px;height:80px;object-fit:cover;border-radius:var(--radius-sm)}
+.meal img{flex:none;width:88px;height:88px;object-fit:cover;border-radius:var(--radius-sm)}
 .meal h3{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:24px}
-.meal-plan{margin-top:2px;font-size:.9375rem;line-height:1.45;color:var(--ink-soft)}
+.meal-plan{margin-top:2px;font-size:.9375rem;line-height:1.5;color:var(--ink-soft)}
 .state{font:600 .8125rem/1.4 var(--font);letter-spacing:0;padding:2px 8px;border-radius:6px}
 .hecha .state{color:var(--accent-ink);background:var(--accent-wash)}
 .cambiada .state{color:var(--warn);background:var(--warn-wash)}
 .salteada .state{color:var(--ink-soft);background:var(--surface-2)}
 .cambiada .meal-plan{text-decoration:line-through;color:var(--muted)}
 .salteada .meal-plan{color:var(--muted)}
-.meal .seg{margin-top:12px}
+.meal .seg{margin-top:16px}
 .act.on,.var.on{font-weight:600!important}
 .act.on[data-s="hecha"],.var.on{background:var(--accent);color:var(--on-accent)!important}
 .act.on[data-s="cambiada"]{background:var(--warn);color:var(--surface)!important}
@@ -47,7 +47,7 @@
 .note{display:block;width:100%;margin-top:12px;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-sm);font-size:1rem;line-height:1.4;padding:12px;resize:vertical;min-height:48px}
 .note:focus,.pesaje input:focus,.super-form input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 
-.receta{margin:12px 0 -12px;border-top:1px solid var(--line);font-size:.9375rem}
+.receta{margin:16px 0 -12px;border-top:1px solid var(--line);font-size:.9375rem}
 .receta summary{color:var(--accent);line-height:1.35}
 .receta h4{font-weight:600;margin:8px 0 4px}
 .receta ul,.receta ol{padding-left:20px;color:var(--ink-soft)}
@@ -69,13 +69,12 @@
 
 /* ---------- lista del súper ---------- */
 .super-cnt{margin:16px 0 8px;color:var(--ink-soft)}
-.super-bar{height:12px;border-radius:6px;margin-bottom:16px}
-.super-bar i{border-radius:6px}
+.super-bar{margin-bottom:20px}
 .super-ayuda{margin-bottom:12px;color:var(--muted);font-size:.875rem}
 .super-grupo{padding:0;overflow:hidden}
-.super-grupo h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 16px;background:var(--accent-wash);color:var(--accent-ink)}
+.super-grupo h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px var(--pad);background:var(--accent-wash);color:var(--accent-ink)}
 .super-grupo h3 span{font:500 .875rem var(--font);letter-spacing:0}
-.super-grupo ul{list-style:none;padding:0 16px}
+.super-grupo ul{list-style:none;padding:4px var(--pad)}
 .prod{display:flex;align-items:center}
 .prod + .prod{border-top:1px solid var(--line)}
 .prod label{flex:1;min-width:0;display:flex;align-items:center;gap:4px;min-height:56px;padding:4px 0;cursor:pointer}
@@ -86,7 +85,7 @@
 .prod.ok .prod-n{text-decoration:line-through}
 .prod.ok .prod-n,.prod.ok .prod-c{color:var(--muted)}
 .prod-x{width:44px;height:44px;flex:0 0 44px;margin-right:-14px;font-size:1.25rem;line-height:1;color:var(--muted)}
-.super-form{display:flex;gap:8px;padding:12px 16px 16px}
+.super-form{display:flex;gap:8px;padding:12px var(--pad) var(--pad)}
 .super-form input{flex:1;min-width:0;min-height:48px;background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:8px 12px;font-size:1rem}
 .super-form button{min-height:48px;padding:8px 16px;border-radius:var(--radius-sm);background:var(--accent);color:var(--on-accent);font-weight:600}
 #super-limpiar{display:block;margin:0 auto}
@@ -97,7 +96,7 @@
 .meal h3,.super-grupo h3{margin-bottom:0}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
 .kpi{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 0;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
-.kpi b{font:800 1.25rem var(--title)}
+.kpi b{font:700 1.25rem var(--title)}
 .kpi span{font-size:.875rem;color:var(--muted)}
 .kpi.g b{color:var(--accent)}
 .kpi.s b{color:var(--warn)}
@@ -130,3 +129,16 @@ td .bar{height:5px;margin-top:5px}
 .toast.show{transform:translateX(-50%);visibility:visible}
 @media (max-width:360px){.tabs{gap:4px}.tabs .tab{font-size:.8125rem}.act{font-size:.8125rem!important}.kpis{gap:0 16px}}
 @media (min-width:820px){.toast{bottom:24px}}
+/* compu: comidas y categorías del súper en dos columnas */
+@media (min-width:1000px){
+  .cab + .people,.weekpick{max-width:420px}
+  #view:has(.meal){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;align-items:start}
+  #view:has(.meal) > :not(.meal){grid-column:1/-1}
+  .meal{margin-bottom:20px}
+  .meal img{width:112px;height:112px}
+  .ir{grid-template-columns:1fr 1fr;gap:20px;margin-top:4px}
+  #view:has(.super-grupo){columns:2;column-gap:20px}
+  .super-grupo{break-inside:avoid}
+  #view:has(.super-grupo) > :not(.super-grupo){column-span:all}
+  .tip{max-width:none}
+}
