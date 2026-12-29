@@ -1,6 +1,8 @@
 // Días y ejercicios de la rutina. Lo usan rutina/index.html y el resumen de Inicio.
+// dia: día de la semana en que toca (1 = lunes, 3 = miércoles).
 const RUTINA = {
   L:{
+    dia:1,
     titulo:"Lunes · Semana 3",
     nombre:"Glúteos y piernas",
     ejercicios:[
@@ -15,7 +17,8 @@ const RUTINA = {
     ]
   },
   D2:{
-    titulo:"Día 2",
+    dia:3,
+    titulo:"Miércoles",
     nombre:"Isquios y hombros",
     ejercicios:[
       {n:"Camilla de isquios",    note:"",                           s:4, r:"10",   c:"3", u:"ladrillos"},
@@ -27,3 +30,23 @@ const RUTINA = {
     ]
   }
 };
+
+// ---------- fechas ----------
+// Las sesiones se guardan como "AAAA-MM-DD". Se leen siempre como fecha local: con new Date("AAAA-MM-DD")
+// quedan en UTC y en Argentina caen el día anterior.
+function fechaISO(d){return [d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,"0")).join("-");}
+function fechaLocal(iso){const [a,m,d]=String(iso).slice(0,10).split("-").map(Number);return new Date(a,m-1,d);}
+// Lunes de la semana de esa fecha.
+function semanaDe(d){return fechaISO(new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7));}
+
+// Día de rutina que corresponde mostrar: el de hoy si toca y no está hecho; si no, el que quedó empezado; si no, el próximo.
+function diaQueToca(datos,hoy=new Date()){
+  const ids=Object.keys(RUTINA), hechas=(datos&&datos.done)||{};
+  const listo=((datos&&datos.history)||[]).some(f=>String(f).slice(0,10)===fechaISO(hoy));
+  const deHoy=ids.find(id=>RUTINA[id].dia===hoy.getDay());
+  if(deHoy&&!listo)return deHoy;
+  const empezado=ids.find(id=>Object.keys(hechas).some(k=>hechas[k]&&k.startsWith(id+"-")));
+  if(empezado)return empezado;
+  const faltan=id=>(RUTINA[id].dia-hoy.getDay()+6)%7; // 0 = mañana
+  return ids.reduce((a,b)=>faltan(b)<faltan(a)?b:a);
+}

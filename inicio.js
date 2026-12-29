@@ -15,20 +15,15 @@
   }
 
   // ---------- Rutina ----------
-  // Si hay un día empezado, sigue ese. Si no, el que toca según las sesiones de esta semana.
+  // El día lo elige rutina/plan.js, igual que al abrir Rutina.
   function entrenamiento() {
     const s = datos.rutina || {};
     const hechas = s.done || {};
-    const dias = Object.keys(RUTINA).map((id) => {
-      const ej = RUTINA[id].ejercicios;
-      let total = 0, listas = 0;
-      ej.forEach((x, i) => { for (let k = 0; k < x.s; k++) { total++; if (hechas[`${id}-${i}-${k}`]) listas++; } });
-      return { ...RUTINA[id], ejercicios: ej.length, total, listas };
-    });
-    const lunes = new Date();
-    lunes.setDate(lunes.getDate() - ((lunes.getDay() + 6) % 7));
-    const sesiones = (s.history || []).filter((f) => f >= iso(lunes)).length;
-    return dias.find((d) => d.listas) || dias[sesiones % dias.length];
+    const id = diaQueToca(s);
+    const { nombre, titulo, ejercicios } = RUTINA[id];
+    let total = 0, listas = 0;
+    ejercicios.forEach((x, i) => { for (let k = 0; k < x.s; k++) { total++; if (hechas[`${id}-${i}-${k}`]) listas++; } });
+    return { nombre, dia: titulo.split(" · ")[0], ejercicios: ejercicios.length, total, listas };
   }
 
   // ---------- Dieta ----------
@@ -61,7 +56,7 @@
     const r = f && Array.isArray(f.sueldo) ? Finanzas.resumenMes(f, iso(ahora).slice(0, 7)) : null;
 
     $("modulos").innerHTML =
-      modulo("rutina", "Rutina", `<p>${esc(e.nombre)}</p><p class="det">${e.listas ? `${e.listas} de ${e.total} series` : `${e.ejercicios} ejercicios`}</p>`) +
+      modulo("rutina", "Rutina", `<p>${esc(e.nombre)}</p><p class="det">${e.listas ? `${e.listas} de ${e.total} series` : `${e.dia} · ${e.ejercicios} ejercicios`}</p>`) +
       modulo("dieta", "Dieta", `<p>${c.sig < 0 ? "Comidas del día completas" : "Sigue: " + esc(TOMAS[c.sig]).toLowerCase()}</p><p class="det">${c.anotadas} de ${TOMAS.length} comidas</p>`) +
       modulo("finanzas", "Finanzas", r
         ? `<p>Te queda para gastar</p><p class="saldo num${r.queda < 0 ? " neg" : ""}">${plata(r.queda)}${Ritmo.botonImportes()}</p>`
