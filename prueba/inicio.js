@@ -46,8 +46,8 @@
   }
 
   // ---------- pantalla ----------
-  const modulo = (mod, nombre, cuerpo) => `<section class="modulo m-${mod}">${Ritmo.icono(mod)}
-      <div class="txt"><h2><a href="${mod}/index.html">${nombre}</a></h2>${cuerpo}</div>
+  const modulo = (mod, nombre, cuerpo) => `<section class="modulo m-${mod}">
+      <div class="txt"><h2>${Ritmo.icono(mod)}<a href="${mod}/index.html">${nombre}</a></h2>${cuerpo}</div>
       <img src="img/${mod}.webp" alt=""><span class="flecha"></span></section>`;
 
   function pintar() {
