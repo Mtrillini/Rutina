@@ -7,7 +7,7 @@
   const dos = (n) => String(n).padStart(2, "0");
   const iso = (d) => `${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())}`;
   const pesos = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
-  const plata = (n) => (Ritmo.oculto() ? "$ ••••••" : pesos.format(Math.round(n || 0)));
+  const plata = (n) => (Ritmo.oculto() ? "$ ***" : pesos.format(Math.round(n || 0)));
 
   const datos = {};
   for (const [solapa, clave] of Object.entries(CLAVES)) {
@@ -42,12 +42,7 @@
     const marcas = (((reg[p] || {})[id] || {}).m) || [];
     const anotadas = TOMAS.filter((_, i) => (marcas[i] || {}).s).length;
     const sig = TOMAS.findIndex((_, i) => !(marcas[i] || {}).s);
-    const lista = reg.super || {};
-    const productos = [
-      ...(w.compras || []).flatMap((g) => g.items.map(([x]) => x)),
-      ...Object.keys(lista).filter((k) => lista[k].n && !lista[k].x),
-    ];
-    return { anotadas, sig, productos: productos.length, comprados: productos.filter((k) => (lista[k] || {}).ok).length };
+    return { anotadas, sig };
   }
 
   // ---------- pantalla ----------
@@ -64,8 +59,6 @@
     const c = comidas();
     const f = datos.finanzas;
     const r = f && Array.isArray(f.sueldo) ? Finanzas.resumenMes(f, iso(ahora).slice(0, 7)) : null;
-    // La sesión se guarda con la fecha UTC (rutina/index.html): de noche puede figurar como mañana.
-    const entreno = ((datos.rutina || {}).history || []).some((x) => x === iso(ahora) || x === ahora.toISOString().slice(0, 10));
 
     $("modulos").innerHTML =
       modulo("rutina", "Rutina", `<p>${esc(e.nombre)}</p><p class="det">${e.listas ? `${e.listas} de ${e.total} series` : `${e.ejercicios} ejercicios`}</p>`) +
@@ -73,15 +66,6 @@
       modulo("finanzas", "Finanzas", r
         ? `<p>Te queda para gastar</p><p class="saldo num${r.queda < 0 ? " neg" : ""}">${plata(r.queda)}${Ritmo.botonImportes()}</p>`
         : `<p>Tocá «Entrar» para ver tu saldo</p>`);
-
-    const productos = c.productos;
-    const filas = [
-      ["rutina", "Entrenar", entreno && !e.listas, e.listas ? `${e.listas}/${e.total} series` : "", "rutina/index.html"],
-      ["dieta", "Anotar las comidas", c.anotadas === TOMAS.length, `${c.anotadas}/${TOMAS.length}`, "dieta/index.html"],
-      ...(productos ? [["dieta", "Lista del súper", c.comprados === productos, `${c.comprados}/${productos}`, "dieta/index.html#super"]] : []),
-    ];
-    $("pendientes").innerHTML = `<h2>Hoy en tu ritmo</h2><ul>${filas.map(([mod, texto, ok, cuenta, url]) =>
-      `<li class="m-${mod}${ok ? " ok" : ""}"><a href="${url}"><i role="img" aria-label="${ok ? "Hecho" : "Pendiente"}"></i><span class="q">${texto}</span><span class="c">${cuenta}</span></a></li>`).join("")}</ul>`;
   }
 
   async function leerBase() {

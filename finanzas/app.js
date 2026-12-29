@@ -10,8 +10,8 @@
   const $ = (id) => document.getElementById(id);
 
   const pesos = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
-  const plata = (n) => (Ritmo.oculto() ? "$ ••••••" : pesos.format(Math.round(n || 0)));
-  const usd = (n) => "USD " + (Ritmo.oculto() ? "••••" : new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 }).format(n));
+  const plata = (n) => (Ritmo.oculto() ? "$ ***" : pesos.format(Math.round(n || 0)));
+  const usd = (n) => "USD " + (Ritmo.oculto() ? "***" : new Intl.NumberFormat("es-AR", { maximumFractionDigits: 2 }).format(n));
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const nombreMes = (mes, corto) => {
     const [y, m] = mes.split("-").map(Number);

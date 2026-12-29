@@ -1,12 +1,12 @@
 // Ritmo: arma la barra de arriba (logo, nombre, sesión y modo oscuro) y la navegación inferior.
 // Uso: <script src="../ritmo.js" data-base="../" data-seccion="rutina"></script> dentro de <head>.
-// No toca datos de los módulos: solo guarda en este dispositivo el modo oscuro y si se ocultan los importes.
+// No toca datos de los módulos: solo guarda en este dispositivo el modo oscuro y, mientras la pestaña está abierta, si se muestran los importes.
 (function () {
   const yo = document.currentScript;
   const base = (yo && yo.dataset.base) || "";
   const seccion = (yo && yo.dataset.seccion) || "inicio";
   const CLAVE = "ritmo-tema";
-  const CLAVE_IMPORTES = "ritmo-ocultar-importes";
+  const CLAVE_IMPORTES = "ritmo-mostrar-importes";
   const raiz = document.documentElement;
   const recordar = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   const recordado = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
@@ -60,13 +60,15 @@
 
   // ---------- ocultar importes ----------
   // Quien muestra plata pregunta Ritmo.oculto() y vuelve a pintar con el evento "ritmo:importes".
-  let oculto = recordado(CLAVE_IMPORTES) === "si";
+  // Siempre arranca tapado. Si los mostrás, sigue así hasta cerrar la pestaña.
+  let oculto = true;
+  try { oculto = sessionStorage.getItem(CLAVE_IMPORTES) !== "si"; } catch (e) {}
   const botonImportes = () =>
     `<button type="button" class="r-round" data-importes aria-pressed="${oculto}" aria-label="${oculto ? "Mostrar importes" : "Ocultar importes"}">${icono(oculto ? "ocultar" : "ver")}</button>`;
   document.addEventListener("click", (e) => {
     if (!e.target.closest("[data-importes]")) return;
     oculto = !oculto;
-    recordar(CLAVE_IMPORTES, oculto ? "si" : "no");
+    try { sessionStorage.setItem(CLAVE_IMPORTES, oculto ? "no" : "si"); } catch (e) {}
     window.dispatchEvent(new Event("ritmo:importes"));
     const b = document.querySelector("[data-importes]"); // se volvió a pintar: conserva el foco
     if (b) b.focus({ preventScroll: true });
