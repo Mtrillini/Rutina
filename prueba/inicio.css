@@ -1,0 +1,35 @@
+/* Inicio: neutro, con el color de cada módulo en su tarjeta. Usa ritmo.css. */
+.fecha{color:var(--muted);font-size:.875rem;margin-bottom:4px}
+.fecha::first-letter{text-transform:uppercase}
+.r-head{margin-bottom:24px}
+
+.modulo{position:relative;display:flex;align-items:stretch;min-height:104px;margin-bottom:16px;overflow:hidden;
+  background:var(--accent-wash);border:1px solid color-mix(in srgb,var(--accent) 14%,transparent);border-radius:var(--radius);box-shadow:var(--shadow)}
+.modulo > .ico{width:28px;height:28px;margin:18px 0 0 16px;color:var(--accent)}
+.modulo .txt{flex:1;min-width:0;padding:14px 0 14px 12px;line-height:1.35}
+.modulo h2{font-size:1.1875rem;color:var(--accent)}
+.modulo h2 a{color:inherit;text-decoration:none}
+/* toda la tarjeta lleva al módulo, menos el botón de importes */
+.modulo h2 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:var(--radius)}
+.modulo h2 a:focus-visible{outline:none}
+.modulo h2 a:focus-visible::after{outline:2px solid var(--accent);outline-offset:-3px}
+.modulo p{margin-top:2px;font-size:.9375rem;letter-spacing:-.01em}
+.modulo .det{color:var(--ink-soft);font-size:.875rem;font-variant-numeric:tabular-nums}
+.modulo .saldo{display:flex;align-items:center;font:800 1.375rem/1 var(--title);letter-spacing:-.03em;margin:0;height:32px;white-space:nowrap}
+.modulo .saldo.neg{color:var(--neg)}
+.modulo .r-round{position:relative;z-index:2;margin:-6px 0;color:var(--muted)}
+.modulo img{flex:0 0 106px;width:106px;height:auto;align-self:stretch;object-fit:cover;clip-path:polygon(27% 0,100% 0,100% 100%,0 100%)}
+.m-finanzas.modulo img{clip-path:polygon(36% 0,100% 0,100% 100%,2% 100%)}
+.modulo .flecha{align-self:center;margin:0 12px 0 11px;background:var(--ink)}
+@media (max-width:360px){.modulo img{flex-basis:72px;width:72px}.modulo > .ico{margin-left:12px;width:24px;height:24px}}
+
+.hoy{margin-top:32px}
+.hoy ul{list-style:none;margin-top:4px}
+.hoy li + li{border-top:1px solid var(--line)}
+.hoy a{display:flex;align-items:center;gap:12px;min-height:56px;color:inherit;text-decoration:none}
+.hoy a > i{flex:none;position:relative;width:22px;height:22px;border:1.5px solid var(--line-strong);border-radius:6px}
+.hoy .ok a > i{background:var(--accent);border-color:var(--accent)}
+.hoy .ok a > i::after{content:"";position:absolute;inset:3px;background:var(--on-accent);-webkit-mask:var(--check) center/contain no-repeat;mask:var(--check) center/contain no-repeat}
+.hoy .ok .q{text-decoration:line-through;color:var(--muted)}
+.hoy .q{flex:1}
+.hoy .c{color:var(--muted);font-size:.875rem;font-variant-numeric:tabular-nums}
