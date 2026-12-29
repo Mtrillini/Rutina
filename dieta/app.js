@@ -8,18 +8,13 @@
     salteada: { label: "No la hice", tag: "No la hice" },
   };
 
-  // Íconos de línea (mismo estilo que Alacena: 24x24, trazo 1.9, puntas redondas)
+  // Íconos de línea (24x24), solo donde ayudan a encontrar algo: receta, súper y entreno.
   const svg = (d) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const ICONOS = {
-    taza: svg('<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1 1 1.5 1 2.5M12 3.5c0 1 1 1.5 1 2.5"/>'),
-    fruta: svg('<path d="M12 7c-3-2-8-1-8 5 0 4 3 8 5 8 1.2 0 1.8-.6 3-.6s1.8.6 3 .6c2 0 5-4 5-8 0-6-5-7-8-5Z"/><path d="M12 7c0-2 1-3.5 3-4"/>'),
-    plato: svg('<circle cx="12" cy="13" r="6.5"/><circle cx="12" cy="13" r="3"/><path d="M3 4v5a1.5 1.5 0 0 0 1.5 1.5M3 4v16M21 4c-1.5 1-2 3-2 6h2v10"/>'),
-    luna: svg('<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>'),
-    libro: svg('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7M9 11.5h5"/>'),
+    receta: svg('<path d="M5 4.5h9M5 9h14M5 13.5h14M5 18h9"/>'),
     carrito: svg('<path d="M2.5 4h2.2l2.4 11h10.6l2.3-8H5.6"/><circle cx="8.5" cy="19.5" r="1.4"/><circle cx="16.5" cy="19.5" r="1.4"/>'),
-    rayo: svg('<path d="M13 2.5 5 13.5h6l-1 8 8-11h-6Z"/>'),
+    pesa: svg('<path d="M7 6v12M17 6v12M3.5 9v6M20.5 9v6M7 12h10"/>'),
   };
-  const ICONO_TOMA = ["taza", "fruta", "plato", "fruta", "taza", "fruta", "luna"];
 
   // Cada semana puede traer su propia merienda de entreno; si no, se usa ENTRENO (Semana 3).
   function entrenoMerienda(p, diaId) {
@@ -43,7 +38,7 @@
     if (!r) return "";
     return `
       <details class="receta">
-        <summary>${ICONOS.libro}Receta: ${esc(r.titulo)}</summary>
+        <summary>${ICONOS.receta}Receta: ${esc(r.titulo)}</summary>
         <h4>Ingredientes</h4>
         <ul>${r.ingredientes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
         <h4>Preparación</h4>
@@ -213,7 +208,7 @@
       </label>
 ${entrena(p, d.id) ? `
       <div class="goal extra">
-        ${ICONOS.rayo}
+        ${ICONOS.pesa}
         <span><span class="k">Hoy ${p ? "entrena él" : "entrenás"}</span><br>La merienda es la versión de entreno. Si no ${p ? "fue" : "fuiste"}, elegí la normal.</span>
       </div>` : ""}`;
 
@@ -225,12 +220,12 @@ ${entrena(p, d.id) ? `
       html += `
         <section class="meal ${m.s}" data-i="${i}">
           <div class="meal-top">
-            <span class="meal-name">${ICONOS[ICONO_TOMA[i]]}${TOMAS[i]}</span>
+            <span class="meal-name">${TOMAS[i]}</span>
             <span class="state">${m.s ? ESTADOS[m.s].tag : ""}</span>
           </div>
           ${entrena(p, d.id) && i === tomaEntreno() ? `
           <div class="variant">
-            <button class="var ${m.v !== "normal" ? "on" : ""}" data-v="entreno">${ICONOS.rayo}Fui a entrenar</button>
+            <button class="var ${m.v !== "normal" ? "on" : ""}" data-v="entreno">${ICONOS.pesa}Fui a entrenar</button>
             <button class="var ${m.v === "normal" ? "on" : ""}" data-v="normal">No fui</button>
           </div>` : ""}
           <p class="meal-plan">${esc(textoComida(p, d, i, m))}</p>
@@ -302,7 +297,7 @@ ${entrena(p, d.id) ? `
     const ids = superIds();
     const reg = superReg();
     const ok = ids.filter((id) => (reg[id] || {}).ok).length;
-    $("#super-cnt").textContent = ids.length && ok === ids.length ? "¡Lista completa!" : `${ok} de ${ids.length}`;
+    $("#super-cnt").textContent = ids.length && ok === ids.length ? "Lista completa" : `${ok} de ${ids.length}`;
     $("#super-cnt").hidden = !ids.length;
     $("#super-bar").style.width = (ids.length ? pct(ok, ids.length) : 0) + "%";
     $("#super-limpiar").hidden = !ok;
@@ -373,7 +368,7 @@ ${entrena(p, d.id) ? `
           const h = diaReg(p, d.id).m.filter((m) => m.s === "hecha").length;
           return `<td>${h}/${TOMAS.length}<div class="bar"><i style="width:${pct(h, TOMAS.length)}%"></i></div></td>`;
         }).join("");
-        const obj = quien.map((p) => (diaReg(p, d.id).obj ? "✓" : "–")).join(" · ");
+        const obj = quien.map((p) => (diaReg(p, d.id).obj ? "Sí" : "–")).join(" · ");
         html += `<tr><td>${d.nombre}</td>${celdas}<td>${obj}</td></tr>`;
       });
       html += `</tbody></table></div>`;
@@ -593,7 +588,7 @@ ${entrena(p, d.id) ? `
 
   // reemplazos
   $("#swaps").innerHTML = REEMPLAZOS
-    .map(([a, b]) => `<li>${esc(a)} → <span>${esc(b)}</span></li>`)
+    .map(([a, b]) => `<li>${esc(a)}<span>${esc(b)}</span></li>`)
     .join("");
 
   // inicio: siempre abre la semana más nueva, en el día de hoy

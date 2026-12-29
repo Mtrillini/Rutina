@@ -3,31 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#FFFAF4">
+<meta name="theme-color" content="#F5F6F6">
 <meta name="robots" content="noindex">
 <title>Ritmo · Finanzas</title>
-<link rel="stylesheet" href="../ritmo.css">
-<script src="../ritmo.js" data-base="../" data-seccion="finanzas"></script>
+<link rel="stylesheet" href="../ritmo.css?v=3">
+<script src="../ritmo.js?v=3" data-base="../" data-seccion="finanzas"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="icon" type="image/svg+xml" href="../logo.svg">
-<link rel="apple-touch-icon" href="../logo.svg">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="../logo.svg?v=3">
+<link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="top">
-      <img class="hero-art" src="../img/finanzas-billetera.svg" alt="">
-      <div class="eyebrow">Finanzas</div>
-      <h1>Tu plata <em>del mes</em></h1>
+    <div class="r-head">
+      <h1>Finanzas</h1>
       <p class="sub" id="actualizado"></p>
     </div>
     <div class="monthpick" id="monthpick">
-      <button id="prev" aria-label="Mes anterior">‹</button>
+      <button id="prev" aria-label="Mes anterior"></button>
       <strong id="mes"></strong>
-      <button id="next" aria-label="Mes siguiente">›</button>
+      <button id="next" aria-label="Mes siguiente"></button>
     </div>
   </header>
 
@@ -61,7 +59,7 @@
     <h2>Datos <small id="fuente"></small></h2>
     <p class="note">Tus montos no están en este repo: se guardan en tu base de datos, que solo ves con tu cuenta, y quedan copiados en este dispositivo.</p>
     <div id="sin-sesion">
-      <p class="note">Tocá «Entrar para guardar en la base», abajo a la derecha, y entrá con tu mail y contraseña para ver y cargar tus datos.</p>
+      <p class="note">Tocá «Entrar», arriba a la derecha, y entrá con tu mail y contraseña para ver y cargar tus datos.</p>
     </div>
     <div id="con-sesion" class="hidden">
       <div class="btns">
@@ -83,8 +81,8 @@
     <p class="msg" id="msg"></p>
   </section>
 </div>
-<script src="../db.js"></script>
+<script src="../db.js?v=3"></script>
 <script src="calc.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

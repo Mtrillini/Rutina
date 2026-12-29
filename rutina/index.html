@@ -3,162 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#FFFAF4">
+<meta name="theme-color" content="#F5F6F6">
 <title>Ritmo · Rutina</title>
-<link rel="icon" type="image/svg+xml" href="../logo.svg">
-<link rel="apple-touch-icon" href="../logo.svg">
-<link rel="stylesheet" href="../ritmo.css">
-<script src="../ritmo.js" data-base="../" data-seccion="rutina"></script>
+<link rel="icon" type="image/svg+xml" href="../logo.svg?v=3">
+<link rel="apple-touch-icon" href="../icono-180.png">
+<link rel="stylesheet" href="../ritmo.css?v=3">
+<script src="../ritmo.js?v=3" data-base="../" data-seccion="rutina"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-<style>
-  /* Ritmo · Rutina: color coral de la pesa rusa sobre la base de Ritmo (ver ../ritmo.css). */
-  :root{
-    --bg:var(--r-bg); --bg2:var(--r-paper-2); --surface:var(--r-paper); --surface-hi:var(--r-paper-2); --line:var(--r-line);
-    --text:var(--r-ink); --muted:var(--r-muted); --muted-2:var(--r-muted);
-    --radius:20px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{-webkit-text-size-adjust:100%}
-  body{background:var(--bg);color:var(--text);font:500 16px/1.45 var(--r-text);min-height:100vh;padding:4px 16px 80px}
-  .wrap{max-width:760px;margin:0 auto}
-  h1,h2,.num,.count{font-family:var(--r-title);letter-spacing:-.04em}
-
-  /* ---------- HERO / CONSISTENCIA ---------- */
-  header{margin-bottom:18px}
-  .hero{position:relative;overflow:hidden;background:var(--pop);color:#282326;border-radius:28px;padding:22px 20px;margin-bottom:14px;min-height:170px}
-  .hero-art{position:absolute;right:2%;top:50%;transform:translateY(-50%);width:min(34%,170px);pointer-events:none}
-  .hero > :not(.hero-art){position:relative;max-width:66%}
-  .eyebrow{display:inline-block;font-size:.85rem;font-weight:700;color:var(--strong);margin-bottom:4px}
-  h1{font-weight:800;font-size:clamp(30px,8vw,44px);line-height:1.08}
-  h1 em{font-style:normal;color:var(--strong)}
-  .sub{color:#4A423D;font-size:.95rem;margin-top:8px}
-
-  .streak{
-    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-    padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 26px;
-  }
-  .streak .block{display:flex;flex-direction:column;gap:2px}
-  .streak .num{font-weight:800;font-size:2.2rem;line-height:1;color:var(--strong-ink)}
-  .streak .lbl{font-size:.85rem;color:var(--muted);font-weight:600}
-  .week{margin-left:auto;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
-  .dots{display:flex;gap:8px}
-  .dot{
-    width:30px;height:30px;border-radius:50%;border:2px solid var(--line);background:transparent;
-    display:grid;place-items:center;font-size:.85rem;color:var(--muted);transition:transform .2s,background .2s;
-  }
-  .dot.on{background:var(--strong);border-color:transparent;color:#fff}
-  .dot.on::after{content:"✓";font-weight:800}
-  .week .cap{font-size:.85rem;color:var(--muted);font-weight:600}
-
-  /* ---------- TABS ---------- */
-  .tabs{display:flex;gap:8px;margin:22px 0 6px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
-  .tab{
-    flex:1;min-height:52px;padding:8px;border:1px solid var(--line);background:var(--surface);
-    color:var(--muted);border-radius:16px;cursor:pointer;font:700 .95rem var(--r-text);transition:all .2s;text-align:center;
-  }
-  .tab .t-title{display:block;font-size:.8rem;font-weight:500;color:var(--muted);margin-bottom:1px}
-  .tab.active{background:var(--pop);color:#282326;border-color:transparent}
-  .tab.active .t-title{color:#4A423D}
-  .tab:focus-visible{outline:2px solid var(--r-accent);outline-offset:2px}
-
-  .day-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 2px 12px}
-  .day-head h2{font-weight:800;font-size:1.6rem}
-  .newsession{
-    min-height:44px;background:var(--surface);border:1px solid var(--line);color:var(--text);
-    font:700 .9rem var(--r-text);padding:8px 14px;border-radius:14px;cursor:pointer;
-  }
-  .newsession:hover{border-color:var(--strong-ink)}
-  .newsession:focus-visible{outline:2px solid var(--r-accent);outline-offset:2px}
-
-  /* ---------- EXERCISE CARDS ---------- */
-  .ex{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}
-  .ex-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:12px}
-  .ex-name{font:800 1.1rem/1.2 var(--r-title);letter-spacing:-.03em}
-  .ex-note{color:var(--muted);font-size:.85rem;margin-top:2px}
-  .ex-target{font-size:.85rem;color:#282326;white-space:nowrap;font-weight:700;padding:5px 10px;border-radius:14px;background:var(--pop)}
-  .sets{display:flex;flex-wrap:wrap;gap:8px}
-  .set{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:6px 8px;min-height:52px}
-  .set .sn{font-size:.8rem;color:var(--muted);font-weight:700;width:14px;text-align:center}
-  .set input[type=text]{width:52px;background:transparent;border:none;color:var(--text);font:700 1.05rem var(--r-text);text-align:center;padding:2px 0}
-  .set input[type=text]::placeholder{color:var(--muted);font-weight:500}
-  .set input[type=text]:focus{outline:none}
-  .set:focus-within{border-color:var(--strong-ink)}
-  .set .unit{font-size:.75rem;color:var(--muted)}
-  .set .prev{font-size:.7rem;color:var(--muted);min-width:34px;text-align:left}
-  .set .prev b{color:var(--strong-ink);font-weight:700}
-  .chk{appearance:none;-webkit-appearance:none;width:40px;height:40px;border-radius:50%;
-    border:2px solid var(--line);cursor:pointer;position:relative;flex:none;transition:all .15s;background:var(--surface)}
-  .chk:checked{background:var(--strong);border-color:transparent}
-  .chk:checked::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:1rem;font-weight:800}
-  .chk:focus-visible{outline:2px solid var(--r-accent);outline-offset:2px}
-  .set.done{opacity:.6}
-
-  /* extras: core + cardio */
-  .extra{border-left:4px solid var(--strong);padding:12px 14px;margin-bottom:12px;background:var(--surface);border-radius:0 16px 16px 0}
-  .extra .k{font-size:.85rem;color:var(--strong-ink);font-weight:700;margin-bottom:4px}
-  .extra .v{font-size:.95rem;color:var(--text)}
-  .extra .v span{color:var(--muted)}
-  .extra.gold{border-left-color:var(--r-swap)}
-  .extra.gold .k{color:var(--muted)}
-
-  .finish{
-    width:100%;min-height:52px;margin-top:6px;padding:14px;border:none;border-radius:16px;cursor:pointer;
-    font:700 1.05rem var(--r-text);color:var(--bg);background:var(--text);transition:transform .15s;
-  }
-  .finish:active{transform:scale(.98)}
-  .finish:focus-visible{outline:2px solid var(--r-accent);outline-offset:3px}
-  .finish.saved{background:var(--r-ok-bg);color:var(--r-ok)}
-
-  .tip{margin-top:24px;padding:16px;border:1px solid var(--line);border-radius:18px;color:var(--muted);font-size:.9rem;background:var(--surface)}
-  .tip b{color:var(--text)}
-  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:24px;display:flex;flex-direction:column;gap:10px;align-items:center}
-  .foot .backup{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-  .foot .backup button{
-    min-height:44px;background:var(--surface);border:1px solid var(--line);color:var(--text);
-    padding:8px 14px;border-radius:14px;cursor:pointer;font:700 .85rem var(--r-text);
-  }
-  .foot .backup button:focus-visible{outline:2px solid var(--r-accent);outline-offset:2px}
-  .foot .danger{background:none;border:none;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;min-height:44px}
-
-  /* ---------- TIMER DE DESCANSO (arriba de la navegación) ---------- */
-  .timer{
-    position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(200%);
-    background:var(--surface);border:2px solid var(--strong);border-radius:22px;box-shadow:0 12px 30px rgba(40,35,38,.18);
-    padding:10px 12px;display:flex;align-items:center;gap:12px;z-index:40;
-    transition:transform .28s cubic-bezier(.2,.9,.3,1.2);max-width:calc(100% - 24px);
-  }
-  .timer.show{transform:translateX(-50%) translateY(0)}
-  .timer.done{border-color:var(--r-ok);background:var(--r-ok-bg);animation:pulse .6s ease 2}
-  @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(49,84,33,.2)}}
-  .timer .count{font-weight:800;font-size:2rem;line-height:1;min-width:64px;text-align:center;color:var(--strong-ink);font-variant-numeric:tabular-nums}
-  .timer.done .count{color:var(--r-ok)}
-  .timer .tcol{display:flex;flex-direction:column;gap:6px}
-  .timer .tlbl{font-size:.8rem;font-weight:700;color:var(--muted)}
-  .timer .presets{display:flex;gap:6px}
-  .timer .presets button,.timer .tclose{
-    min-width:44px;min-height:44px;background:var(--bg);border:1px solid var(--line);color:var(--text);
-    font:700 .85rem var(--r-text);padding:6px 8px;border-radius:12px;cursor:pointer;
-  }
-  .timer .presets button:focus-visible,.timer .tclose:focus-visible{outline:2px solid var(--r-accent);outline-offset:2px}
-
-  @media (max-width:420px){
-    .hero > :not(.hero-art){max-width:72%}
-    .hero-art{width:30%}
-    .week{margin-left:0;align-items:flex-start}
-    .set input[type=text]{width:44px}
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
 <div class="wrap">
   <header>
-    <div class="hero">
-      <img class="hero-art" src="../img/rutina-pesa.svg" alt="">
-      <div class="eyebrow">Rutina del lunes</div>
-      <h1>Firme y <em>constante</em></h1>
-      <p class="sub">Glúteos y piernas. Tildá cada serie cuando la termines. Si cambiás la carga, anotala: se guarda y la próxima vez te muestra la anterior.</p>
+    <div class="r-head">
+      <h1>Rutina</h1>
+      <p class="sub">Tildá cada serie cuando la termines. Si cambiás la carga, anotala: se guarda y la próxima vez te muestra la anterior.</p>
     </div>
 
     <div class="streak">
@@ -182,8 +43,8 @@
 
   <div class="foot">
     <div class="backup">
-      <button id="exportBtn">↓ Exportar respaldo</button>
-      <button id="importBtn">↑ Importar respaldo</button>
+      <button id="exportBtn">Exportar respaldo</button>
+      <button id="importBtn">Importar respaldo</button>
       <input type="file" id="importFile" accept="application/json" hidden>
     </div>
     <div>Se guarda en este navegador y, si entraste, en la base. <button class="danger" id="resetAll">Borrar todos los datos</button></div>
@@ -201,10 +62,10 @@
       <button data-sec="90">90s</button>
     </div>
   </div>
-  <button class="tclose" id="tClose">✕</button>
+  <button class="tclose" id="tClose">Cerrar</button>
 </div>
 
-<script src="../db.js"></script>
+<script src="../db.js?v=3"></script>
 <script>
 const RUTINA = {
   L:{
@@ -326,7 +187,7 @@ function renderDay(){
   const d=RUTINA[activeDay];
   const main=document.getElementById("dayContent");
   let html=`<div class="day-head"><h2>${d.nombre}</h2>
-    <button class="newsession" id="newSes">Nueva sesión ↺</button></div>`;
+    <button class="newsession" id="newSes">Nueva sesión</button></div>`;
 
   d.ejercicios.forEach((ex,ei)=>{
     html+=`<div class="ex"><div class="ex-top"><div>
@@ -339,19 +200,19 @@ function renderDay(){
       const done=store.done[id]?"checked":"";
       html+=`<div class="set${store.done[id]?" done":""}" data-set="${id}">
         <span class="sn">${si+1}</span>
-        <input type="text" inputmode="decimal" placeholder="${ex.c||"—"}" value="${w}" data-w="${id}">
+        <input type="text" inputmode="decimal" aria-label="Carga de la serie ${si+1}" placeholder="${ex.c||"—"}" value="${w}" data-w="${id}">
         <span class="unit">${ex.u||"kg"}</span>
         <span class="prev">${prev?`<b>${prev}</b>`:""}</span>
-        <input type="checkbox" class="chk" data-c="${id}" ${done}>
+        <input type="checkbox" class="chk" data-c="${id}" aria-label="Serie ${si+1} hecha" ${done}>
       </div>`;
     }
     if(ex.total){
       const id=`${activeDay}-${ei}-total`;
       const prev=store.prev[id];
-      html+=`<div class="set">
-        <span class="sn">Σ</span>
+      html+=`<div class="set total">
+        <span class="sn">Total</span>
         <input type="text" inputmode="numeric" placeholder="—" aria-label="Repeticiones totales" value="${store.weights[id]||""}" data-w="${id}">
-        <span class="unit">reps totales</span>
+        <span class="unit">repeticiones</span>
         <span class="prev">${prev?`<b>${prev}</b>`:""}</span>
       </div>`;
     }
@@ -402,7 +263,7 @@ function bind(){
       }
     });
     save();
-    fb.textContent="¡Sesión guardada! 💪";fb.classList.add("saved");
+    fb.textContent="Sesión guardada";fb.classList.add("saved");
     renderStreak();
     setTimeout(()=>{fb.textContent="Finalizar sesión de hoy";fb.classList.remove("saved");renderDay();},1400);
   };

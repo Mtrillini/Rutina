@@ -1,0 +1,70 @@
+/* Rutina: usa la paleta y la tipografía de ../ritmo.css. */
+.streak{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);display:grid;grid-template-columns:repeat(3,1fr)}
+.streak > *{padding:14px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:6px}
+.streak > * + *{border-left:1px solid var(--line)}
+.streak .num{font-size:1.625rem;line-height:1.1;font-weight:600;letter-spacing:-.02em}
+.streak .lbl,.week .cap{font-size:.8125rem;line-height:1.3;color:var(--muted)}
+.week{flex-direction:column-reverse!important}
+.dots{display:flex;gap:4px;height:1.8rem;align-items:center}
+.dot{flex:1;max-width:28px;height:8px;border-radius:4px;background:var(--surface-2)}
+.dot.on{background:var(--accent)}
+
+.tabs{display:flex;gap:4px;margin:20px -16px 0;padding:0 16px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.tab{flex:1;min-height:60px;padding:8px 6px;color:var(--muted);font-size:.9375rem;font-weight:600;line-height:1.3;text-align:left;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab .t-title{display:block;font-size:.8125rem;font-weight:400}
+.tab.active{color:var(--ink);border-bottom-color:var(--accent)}
+.tab.active .t-title{color:var(--accent-ink)}
+
+.day-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 12px}
+.day-head h2{font-size:1.25rem;line-height:1.25;font-weight:600;letter-spacing:-.015em}
+.newsession{min-height:44px;white-space:nowrap;background:var(--surface);border:1px solid var(--line-strong);font-size:.9375rem;font-weight:500;padding:8px 14px;border-radius:var(--radius-sm)}
+.newsession:hover{background:var(--surface-2)}
+
+/* ejercicio: una fila por serie */
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px 4px;margin-bottom:12px}
+.ex-top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
+.ex-name{font-size:1.0625rem;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.ex-note{color:var(--muted);font-size:.875rem;margin-top:2px}
+.ex-target{font-size:.875rem;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums;flex:0 1 auto}
+.set{display:flex;align-items:center;gap:10px;min-height:52px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.set .sn{flex:0 0 16px;font-size:.875rem;color:var(--muted)}
+.set.total .sn{flex-basis:auto}
+.set input[type=text]{flex:0 0 68px;width:68px;height:38px;background:var(--surface-2);border:1px solid transparent;border-radius:8px;font-size:1rem;font-weight:600;text-align:center}
+.set input[type=text]::placeholder{color:var(--muted);font-weight:400;opacity:1}
+.set input[type=text]:focus{outline:none;border-color:var(--accent-ink);background:var(--surface)}
+.set .unit{flex:1;min-width:0;font-size:.875rem;color:var(--muted);line-height:1.2}
+.set .prev{font-size:.8125rem;color:var(--muted);white-space:nowrap}
+.set .prev b{font-weight:500}
+.set .prev b::before{content:"Anterior "}
+.set .chk{margin-right:-9px}
+.set.done input[type=text]{background:var(--accent-wash);color:var(--accent-ink)}
+
+.finish{width:100%;min-height:52px;margin-top:4px;padding:12px;border-radius:var(--radius);font-weight:600;color:var(--on-accent);background:var(--accent)}
+.finish:active{opacity:.85}
+.finish.saved{background:var(--accent-wash);color:var(--accent-ink)}
+
+.foot{text-align:center;color:var(--muted);font-size:.875rem;margin-top:28px;display:flex;flex-direction:column;gap:12px;align-items:center}
+.foot .backup{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.foot .backup button{min-height:44px;background:var(--surface);border:1px solid var(--line-strong);color:var(--ink);padding:8px 14px;border-radius:var(--radius-sm);font-weight:500}
+.foot .danger{color:var(--neg);min-height:44px;text-decoration:underline;text-underline-offset:3px}
+
+/* descanso: queda arriba de la navegación */
+.timer{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(220%);visibility:hidden;
+  width:min(420px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:10px 14px;z-index:40;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 12px 32px rgba(0,0,0,.18);transition:transform .25s ease-out,visibility .25s}
+.timer.show{transform:translateX(-50%);visibility:visible}
+.timer.done{background:var(--accent-wash);border-color:var(--accent)}
+.timer .count{font-weight:600;font-size:1.75rem;line-height:1;min-width:62px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.timer.done .count{color:var(--accent-ink)}
+.timer .tcol{flex:1}
+.timer .tlbl{display:none}
+.timer .presets{display:flex;gap:4px}
+.timer .presets button{flex:1;min-width:44px;min-height:44px;background:var(--surface-2);font-size:.875rem;font-weight:500;border-radius:8px}
+.timer .tclose{min-height:44px;padding:0 4px;color:var(--muted);font-size:.875rem;font-weight:500}
+@media (min-width:820px){.timer{bottom:24px}}
+@media (max-width:360px){
+  .set{gap:7px}
+  .set input[type=text]{flex-basis:56px;width:56px}
+  .set .prev b::before{content:"Ant. "}
+  .set .unit,.set .prev{font-size:.75rem}
+}
