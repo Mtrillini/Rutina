@@ -5,7 +5,7 @@ Solapa para ver cuánto queda libre cada mes después de fijos, deudas, tarjeta 
 **Los montos reales no van en este repo** (es público y se publica con GitHub Pages).
 Viven en Supabase, en la tabla `datos`, en la fila con `solapa = 'finanzas'` (el contenido es el
 JSON de abajo). Las reglas de la tabla dejan ver y cambiar solo la fila propia, así que hay que
-entrar con la cuenta (botón "Entrar para guardar en la base", de `../db.js`). Lo último leído también queda en el
+entrar con la cuenta (botón "Entrar", arriba a la derecha, de `../db.js`). Lo último leído también queda en el
 dispositivo, para verlo sin conexión. Claude actualiza esa fila con el conector de Supabase, y
 desde la solapa se pueden cargar gastos y aumentos.
 

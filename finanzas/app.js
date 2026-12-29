@@ -91,7 +91,7 @@
       $("monthpick").classList.add("hidden");
       $("cargar").classList.add("hidden");
       $("actualizado").textContent = "";
-      app.innerHTML = `<section class="card empty"><h2 style="justify-content:center">Todavía no hay datos</h2><p>${conectada() ? "Tocá Actualizar para leerlos de la base." : "Tocá el botón de entrar, abajo a la derecha, para ver tus datos."}</p></section>`;
+      app.innerHTML = `<section class="card empty"><h2>Todavía no hay datos</h2><p>${conectada() ? "Tocá Actualizar para leerlos de la base." : "Tocá «Entrar», arriba a la derecha, para ver tus datos."}</p></section>`;
       return;
     }
     $("monthpick").classList.remove("hidden");
@@ -192,7 +192,7 @@
     for (const a of datos.ahorro || []) {
       const pct = a.meta ? Math.min(100, Math.round((a.saldo / a.meta) * 100)) : null;
       html += `<section class="card"><h2>${esc(a.nombre)} <small>${esc(a.lugar || "")}${ a.tasa ? " · " + a.tasa.toLocaleString("es-AR") + "% anual" : ""}</small></h2>
-        <div class="big num" style="font-size:1.8rem;font-weight:800">${plata(a.saldo)}</div>
+        <div class="saldo num">${plata(a.saldo)}</div>
         ${pct !== null ? `<div class="bar"><i style="width:${pct}%"></i></div><p class="note">${pct}% de la meta de ${plata(a.meta)}</p>` : ""}
       </section>`;
     }

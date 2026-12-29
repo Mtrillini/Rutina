@@ -13,16 +13,21 @@
   try { tema = localStorage.getItem(CLAVE); } catch (e) {}
   if (!tema) tema = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro";
   raiz.classList.toggle("dark", tema === "oscuro");
-  raiz.classList.add("sec-" + seccion);
+  // La barra del navegador del celular acompaña el fondo de la app.
+  function pintarBarra() {
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = raiz.classList.contains("dark") ? "#0E1110" : "#F5F6F6";
+  }
+  pintarBarra();
 
-  const svg = (d) => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+  const svg = (d) => `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
   const ICONOS = {
-    inicio: "M3 10 12 3l9 7v11h-6v-7H9v7H3Z",
-    rutina: "M3 7l4-4 4 4-4 4ZM13 17l4-4 4 4-4 4ZM9 9l6 6M2 5l3-3m14 20 3-3",
-    dieta: "M3 12h18a9 9 0 0 1-18 0ZM7 21h10M12 12Q10 4 3 5q0 6 9 7Zm0 0Q12 3 21 3q0 9-9 9Z",
-    finanzas: "M20 8H5a2 2 0 0 1 0-4h13v4M3 6v12q0 2 2 2h15V8M21 12h-5v4h5Z",
-    luna: "M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z",
-    sol: "M7 12a5 5 0 1 0 10 0 5 5 0 1 0-10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1",
+    inicio: "M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1Z",
+    rutina: "M7 6v12M17 6v12M3.5 9v6M20.5 9v6M7 12h10",
+    dieta: "M4 3v6a3 3 0 0 0 6 0V3M7 3v18M19 14V3c-2.5 1-4 4-4 8v3h4Zm0 0v7",
+    finanzas: "M4 6v11.5A2.5 2.5 0 0 0 6.5 20H20V8.5H6A2 2 0 0 1 6 4h12v4.5M16 14.25h.01",
+    luna: "M20 14.5A8.5 8.5 0 1 1 9.5 4 6.8 6.8 0 0 0 20 14.5Z",
+    sol: "M8 12a4 4 0 1 0 8 0 4 4 0 1 0-8 0M12 3v1.5M12 19.5V21M3 12h1.5M19.5 12H21M5.6 5.6l1.1 1.1M17.3 17.3l1.1 1.1M5.6 18.4l1.1-1.1M17.3 6.7l1.1-1.1",
   };
   const SECCIONES = [
     ["inicio", "Inicio", "index.html"],
@@ -39,14 +44,17 @@
   function armar() {
     const arriba = document.createElement("div");
     arriba.className = "r-top";
-    arriba.innerHTML = `<a class="r-brand" href="${base}index.html" aria-label="Ritmo, ir al inicio"><img src="${base}logo.svg" alt="">ritmo</a>${botonTema()}`;
+    arriba.innerHTML = `<a class="r-brand" href="${base}index.html" aria-label="Ritmo, ir al inicio"><img src="${base}logo.svg?v=3" alt="">Ritmo</a><div class="r-acciones">${botonTema()}</div>`;
     document.body.prepend(arriba);
+    // El botón de sesión lo crea db.js; si llegó antes que esta barra, se acomoda acá.
+    const sesion = document.getElementById("rdb");
+    if (sesion) arriba.querySelector(".r-acciones").prepend(sesion);
 
     const nav = document.createElement("nav");
     nav.className = "r-nav";
     nav.setAttribute("aria-label", "Secciones");
     nav.innerHTML = SECCIONES.map(([id, nombre, url]) =>
-      `<a class="sec-${id}" href="${base}${url}"${id === seccion ? ' aria-current="page"' : ""}><span>${svg(ICONOS[id])}</span>${nombre}</a>`
+      `<a href="${base}${url}"${id === seccion ? ' aria-current="page"' : ""}>${svg(ICONOS[id])}${nombre}</a>`
     ).join("");
     document.body.appendChild(nav);
 
@@ -54,6 +62,7 @@
       if (!e.target.closest("#r-tema")) return;
       const oscuro = !raiz.classList.contains("dark");
       raiz.classList.toggle("dark", oscuro);
+      pintarBarra();
       try { localStorage.setItem(CLAVE, oscuro ? "oscuro" : "claro"); } catch (err) {}
       arriba.querySelector("#r-tema").outerHTML = botonTema();
     });
