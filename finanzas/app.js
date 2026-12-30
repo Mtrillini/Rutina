@@ -161,7 +161,7 @@
     for (const f of r.fijos) {
       d.push(fila(esc(f.nombre) + etiqueta(f), plata(f.monto), { cls: "sub", det: detFijo(f) }));
     }
-    for (const x of r.deudas) d.push(fila(esc(x.nombre), "−" + plata(x.monto), { det: `Cuota ${x.nro} de ${x.de}` }));
+    for (const x of r.deudas) d.push(fila(esc(x.nombre), "−" + plata(x.monto), { det: `Cuota ${x.nro} de ${x.de}${x.pagada ? " · pagada" : ""}` }));
     if (r.tarjeta) {
       const t = r.tarjeta;
       const tag = t.soloCuotas ? `<span class="tag est">solo cuotas</span>` : t.estimado ? `<span class="tag est">estimado</span>` : "";
@@ -216,8 +216,8 @@
     // Deudas
     if ((datos.deudas || []).length) {
       html += `<section class="card"><h2>Deudas</h2>${filas(datos.deudas.map((x) => {
-        const quedan = (x.cuotas || []).filter((c) => c.mes >= inicio);
-        const det = [quedan.length ? `Quedan ${quedan.length} cuotas, hasta ${nombreMes(quedan[quedan.length - 1].mes)}` : "Sin cuotas cargadas", x.nota ? esc(x.nota) : ""].filter(Boolean).join(". ");
+        const quedan = (x.cuotas || []).filter((c) => c.mes >= inicio && !c.pagada);
+        const det = [quedan.length === 1 ? `Queda 1 cuota, en ${nombreMes(quedan[0].mes)}` : quedan.length ? `Quedan ${quedan.length} cuotas, hasta ${nombreMes(quedan[quedan.length - 1].mes)}` : (x.cuotas || []).some((c) => c.pagada) ? "Sin cuotas pendientes" : "Sin cuotas cargadas", x.nota ? esc(x.nota) : ""].filter(Boolean).join(". ");
         return fila(esc(x.nombre), plata(quedan.reduce((a, c) => a + c.monto, 0)), { det });
       }))}</section>`;
     }
