@@ -53,6 +53,7 @@ Los meses van como `"AAAA-MM"` y las fechas como `"AAAA-MM-DD"`. Los montos de e
 
 - **sueldo** y **fijos[].montos**: historial; vale el último `desde` que ya empezó. Un aumento es una línea nueva, así quedan los meses anteriores como estaban.
 - **fijos[].hasta**: opcional, último mes en que se paga.
+- **deudas[].total** y **cuotas[].nro**: opcionales, para cuando ya se pagaron cuotas que no están cargadas (ej. `"total": 4` y `"nro": 3` muestra "Cuota 3 de 4"). Sin ellos se numera según la lista.
 - **sueldo** de un mes es el que se cobra a fin del mes anterior y se gasta en ese mes.
 - **tarjeta.pagos**: el resumen que se paga ese mes. Si un mes no tiene pago cargado, se cuentan solo las `cuotas` que vencen.
 - **dolar**: opcional. Si está, los USD de la tarjeta se pasan a pesos y se restan; si no, se muestran aparte.

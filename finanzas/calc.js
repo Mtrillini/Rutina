@@ -48,7 +48,7 @@
         const cuotas = [...(d.cuotas || [])].sort((a, b) => a.mes.localeCompare(b.mes));
         const i = cuotas.findIndex((c) => c.mes === mes);
         if (i < 0) return null;
-        return { nombre: d.nombre, monto: cuotas[i].monto, nro: i + 1, de: cuotas.length, nota: d.nota || "" };
+        return { nombre: d.nombre, monto: cuotas[i].monto, nro: cuotas[i].nro || i + 1, de: d.total || cuotas.length, nota: d.nota || "" };
       })
       .filter(Boolean);
   }
