@@ -1,4 +1,4 @@
-// Base de datos de Rutina (Supabase). Lo usan las tres solapas.
+// Base de datos de Rutina (Supabase). Lo usan todas las solapas.
 // Cada solapa guarda un solo bloque JSON en la tabla `datos` (una fila por solapa).
 // Las reglas de la tabla (supabase/esquema.sql) hacen que cada usuaria vea solo sus filas,
 // por eso la clave publicable puede estar en este repo público.

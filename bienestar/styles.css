@@ -1,0 +1,80 @@
+/* Bienestar: azul petróleo. Usa ritmo.css; acá va solo lo propio del módulo. */
+.vistas{margin-bottom:16px}
+.vistas button{flex:1 1 auto}
+.seg [aria-pressed="true"]{background:var(--surface);color:var(--accent-ink);font-weight:600;box-shadow:var(--shadow)}
+
+.dia{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;text-align:center}
+.dia strong{display:block;font:700 1.0625rem/1.3 var(--title)}
+.dia span{color:var(--muted);font-size:.875rem}
+.dia .r-round{border:1px solid var(--line-strong);background:var(--surface)}
+.dia .r-round:disabled{opacity:.35;cursor:default}
+.dia .ant .ico,.dia .sig .ico{width:18px;height:18px}
+.dia .sig .ico{transform:rotate(180deg)}
+
+.card h2{margin-bottom:8px}
+.card h2 + .sub{margin:-4px 0 12px}
+.linea{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.linea + .bar{margin-top:4px}
+.linea .num{color:var(--muted);font-size:.875rem}
+.entreno{display:flex;align-items:center;gap:4px;margin:8px 0 0 -9px;cursor:pointer}
+.fase{background:var(--accent-wash);color:var(--accent-ink);border-color:transparent;box-shadow:none}
+.fase p{font-size:.9375rem;margin-top:4px}
+
+.horas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.horas button{min-height:44px;min-width:72px;padding:0 12px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);font-weight:500;font-variant-numeric:tabular-nums}
+.horas [aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+
+.tarea{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 8px;padding:12px 0;border-top:1px solid var(--line);margin-left:-9px}
+.tarea:first-of-type{border-top:0}
+.tarea h3{font-size:1rem}
+.tarea .cuando{font-size:.8125rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.tarea p{font-size:.9375rem;color:var(--ink-soft);margin-top:2px}
+.tarea .pie{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:8px}
+.tarea.lista h3{color:var(--muted)}
+
+select,.campo input,.campo textarea{min-height:44px;padding:8px 10px;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:var(--radius-sm);font-size:1rem;max-width:100%}
+.tarea select{font-size:.875rem;width:136px}
+.campo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.campo:first-of-type{border-top:0}
+.campo > span{flex:1;min-width:0;font-size:.9375rem}
+.campo small{display:block;color:var(--muted);font-size:.8125rem}
+.campo select,.campo input{flex:0 1 auto;max-width:54%}
+.campo.ancho{display:block}
+.campo.ancho > span{display:block;margin-bottom:6px}
+.campo.ancho input,.campo.ancho textarea{display:block;width:100%;max-width:none;resize:vertical}
+.item{border:1px solid var(--line);border-radius:var(--radius-sm);padding:4px 12px 8px;margin-bottom:12px}
+.item .linea h3{font-size:1rem}
+.semana{display:flex;flex-wrap:wrap;gap:4px}
+.semana button{min-width:44px;min-height:44px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);font-size:.875rem}
+.semana [aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+
+.alarma{border-color:var(--neg);background:var(--neg-wash)}
+.alarma h2,.alarma h3{color:var(--neg)}
+.alarma ul{margin:8px 0 0 18px;font-size:.9375rem}
+
+.guia ol{margin:4px 0 0 20px;display:grid;gap:8px;font-size:.9375rem}
+.guia .dura{color:var(--muted);font-size:.875rem;font-weight:400;display:block}
+.guia .cuidado{margin-top:12px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--warn-wash);color:var(--warn);font-size:.9375rem}
+.guia .btn{margin-top:12px}
+
+.tabla{overflow-x:auto;margin:8px 0}
+.tabla table{width:100%;border-collapse:collapse;font-size:.875rem;font-variant-numeric:tabular-nums}
+.tabla th,.tabla td{padding:10px 8px;text-align:right;border-top:1px solid var(--line);white-space:nowrap}
+.tabla thead th{border-top:0;color:var(--muted);font-weight:500}
+.tabla th:first-child{text-align:left;padding-left:0;font-weight:500;white-space:normal;min-width:112px}
+.tabla thead th{white-space:normal}
+.tabla td small{display:block;color:var(--muted)}
+.nota{color:var(--muted);font-size:.875rem;margin-top:8px}
+.parrafo{white-space:pre-line;font-size:.9375rem}
+.consulta{padding:12px 0;border-top:1px solid var(--line)}
+.consulta:first-of-type{border-top:0}
+.consulta h3{font-size:1rem}
+.consulta p{font-size:.9375rem;color:var(--ink-soft)}
+.consulta .pie{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.consulta input{min-height:44px;padding:8px 10px;background:var(--surface-2);border:1px solid var(--line-strong);border-radius:var(--radius-sm)}
+
+@media (min-width:1000px){.wrap{max-width:760px!important}}
+@media print{
+  .r-top,.r-nav,.vistas,.btn,.no-imprime{display:none!important}
+  body{padding:0;background:#fff}.card{box-shadow:none;break-inside:avoid}
+}

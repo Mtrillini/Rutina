@@ -1,7 +1,7 @@
-// Inicio: resume lo que ya hay en Rutina, Dieta y Finanzas. Solo lee: nunca guarda ni cambia datos.
+// Inicio: resume lo que ya hay en Rutina, Dieta, Finanzas y Bienestar. Solo lee: nunca guarda ni cambia datos.
 // Usa lo copiado en este dispositivo y, si hay sesión, lo último de la base (db.js).
 (function () {
-  const CLAVES = { rutina: "gymtrack_v1", dieta: "dieta-registro-v1", finanzas: "finanzas-datos-v1" };
+  const CLAVES = { rutina: "gymtrack_v1", dieta: "dieta-registro-v1", finanzas: "finanzas-datos-v1", bienestar: "bienestar-v1" };
   const $ = (id) => document.getElementById(id);
   const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const dos = (n) => String(n).padStart(2, "0");
@@ -40,6 +40,17 @@
     return { anotadas, sig };
   }
 
+  // ---------- Bienestar ----------
+  function bienestar() {
+    const b = datos.bienestar, hoy = iso(new Date());
+    if (!b || !b.plan || !b.config) return `<p>Tocá «Entrar» para ver tu plan</p>`;
+    const n = Bienestar.numeroDia(b, hoy), largo = Bienestar.largo(b);
+    if (n < 1) return `<p>Empieza el ${Bienestar.fecha(b.config.inicio).toLocaleDateString("es-AR", { day: "numeric", month: "long" })}</p>`;
+    if (n > largo) return `<p>Plan terminado</p><p class="det">Mirá tu informe</p>`;
+    const a = Bienestar.avance(b, hoy);
+    return `<p>Día ${n} de ${largo}</p><p class="det">${a.hechas} de ${a.total} tareas</p>`;
+  }
+
   // ---------- pantalla ----------
   const modulo = (mod, nombre, cuerpo) => `<section class="modulo m-${mod}">
       <div class="txt"><h2>${Ritmo.icono(mod)}<a href="${mod}/index.html">${nombre}</a></h2>${cuerpo}</div>
@@ -60,12 +71,16 @@
       modulo("dieta", "Dieta", `<p>${c.sig < 0 ? "Comidas del día completas" : "Sigue: " + esc(TOMAS[c.sig]).toLowerCase()}</p><p class="det">${c.anotadas} de ${TOMAS.length} comidas</p>`) +
       modulo("finanzas", "Finanzas", r
         ? `<p>Te queda para gastar</p><p class="saldo num${r.queda < 0 ? " neg" : ""}">${plata(r.queda)}${Ritmo.botonImportes()}</p>`
-        : `<p>Tocá «Entrar» para ver tu saldo</p>`);
+        : `<p>Tocá «Entrar» para ver tu saldo</p>`) +
+      modulo("bienestar", "Bienestar", bienestar());
   }
 
   async function leerBase() {
     await RutinaDB.listo;
-    if (!RutinaDB.conectada()) return;
+    if (!RutinaDB.conectada()) {
+      if (window.supabase && datos.bienestar) { datos.bienestar = null; try { localStorage.removeItem(CLAVES.bienestar); } catch (e) {} pintar(); } // sin sesión no queda a la vista
+      return;
+    }
     await Promise.all(Object.keys(CLAVES).map(async (solapa) => {
       try { datos[solapa] = (await RutinaDB.leer(solapa)) || datos[solapa]; } catch (e) { /* sin conexión: queda lo del dispositivo */ }
     }));
