@@ -2,7 +2,7 @@
 // Este repo es público: acá solo va la mecánica. El plan, las tareas, los campos del registro y todo lo personal
 // están en Supabase (tabla datos, solapa "bienestar"), y cada usuaria ve solo su fila:
 //   plan          lo carga Claude: { duracion, tareas[], campos[], fases[], periodos[], metricas[], guias[], consultas[], alarmas[] }
-//   config        horarios y días (se editan en Hoy)
+//   config        horarios y días (se editan en Hoy); porTipo.oficina pisa los horarios esos días
 //   dias          { "AAAA-MM-DD": { tipo, entreno, t:{tarea:estado}, pausas:["10:00"], r:{campo:valor}, alarma } }
 //   consultas     { id: { estado, fecha } }
 //   evaluaciones  [{ dia, texto }], las escribe Claude
@@ -121,13 +121,16 @@
   }
   const SEMANA = [[1, "Lu"], [2, "Ma"], [3, "Mi"], [4, "Ju"], [5, "Vi"], [6, "Sá"], [0, "Do"]];
   function verHorarios() {
-    const c = d.config;
-    const hora = (k, t) => `<label class="campo"><span>${t}</span><input type="time" required data-k="config.${k}" value="${c[k]}"></label>`;
+    const c = d.config, ofi = { ...c, ...((c.porTipo || {}).oficina || {}) };
+    const bloque = (de, pre) => [["despertar", "Me despierto"], ["trabajo_desde", "Empiezo a trabajar"], ["almuerzo", "Almuerzo"], ["trabajo_hasta", "Termino de trabajar"], ["dormir", "Empiezo la rutina de la noche"]]
+      .map(([k, t]) => `<label class="campo"><span>${t}</span><input type="time" required data-k="config.${pre}${k}" value="${de[k]}"></label>`).join("") +
+      `<label class="campo"><span>Una pausa cada</span>${elegir(`config.${pre}cada`, de.cada, [[45, "45 minutos"], [60, "60 minutos"], [90, "90 minutos"]], "Una pausa cada")}</label>`;
     const dias = (k, t) => `<div class="campo ancho"><span>${t}</span><div class="semana" role="group" aria-label="${t}">${SEMANA.map(([n, s]) =>
       `<button type="button" data-sem="${k}.${n}" aria-pressed="${c[k].includes(n)}">${s}</button>`).join("")}</div></div>`;
     return `<label class="campo"><span>Primer día del plan</span><input type="date" required data-k="config.inicio" value="${c.inicio}"></label>
-      ${hora("despertar", "Me despierto")}${hora("trabajo_desde", "Empiezo a trabajar")}${hora("almuerzo", "Almuerzo")}${hora("trabajo_hasta", "Termino de trabajar")}${hora("dormir", "Empiezo la rutina de la noche")}
-      <label class="campo"><span>Una pausa cada</span>${elegir("config.cada", c.cada, [[45, "45 minutos"], [60, "60 minutos"]], "Una pausa cada")}</label>
+      <h3 class="bloque">Los demás días</h3>${bloque(c, "")}
+      <h3 class="bloque">Cuando voy a la oficina</h3>${bloque(ofi, "porTipo.oficina.")}
+      <h3 class="bloque">Mi semana</h3>
       ${dias("oficina", "Días de oficina")}${dias("home", "Días de home office")}${dias("entreno", "Días de entrenamiento")}
       <button type="button" class="btn line wide" data-ics style="margin-top:12px">Descargar para mi calendario</button>
       <p class="nota">Ritmo no puede mandar notificaciones por su cuenta. Este archivo agrega las pausas y los avisos a tu calendario. En iPhone o Mac se abre y se agrega. Google Calendar lo importa desde la compu. Si después cambiás horarios, borrá los avisos viejos y volvé a agregarlo.</p>`;
@@ -279,7 +282,7 @@
       return cambiar(["dias", f, "r", r[0]], items, e.target.tagName === "SELECT");
     }
     if (q === "c") return cambiar(["consultas", r[0], r[1]], valor, false);
-    if (q === "config") { if (valor === null) return pintar(); return cambiar(["config", r[0]], r[0] === "cada" ? Number(v) : v, e.target.type !== "time"); }
+    if (q === "config") { if (valor === null) return pintar(); return cambiar(["config", ...r], r[r.length - 1] === "cada" ? Number(v) : v, e.target.type !== "time"); }
   });
 
   const guardado = local(CLAVE, null);

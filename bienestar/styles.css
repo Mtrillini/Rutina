@@ -39,13 +39,14 @@ select,.campo input,.campo textarea{min-height:44px;padding:8px 10px;background:
 .campo > span{flex:1;min-width:0;font-size:.9375rem}
 .campo small{display:block;color:var(--muted);font-size:.8125rem}
 .campo select,.campo input{flex:0 1 auto;max-width:54%}
+.bloque{margin:20px 0 4px}
 .campo.ancho{display:block}
 .campo.ancho > span{display:block;margin-bottom:6px}
 .campo.ancho input,.campo.ancho textarea{display:block;width:100%;max-width:none;resize:vertical}
 .item{border:1px solid var(--line);border-radius:var(--radius-sm);padding:4px 12px 8px;margin-bottom:12px}
 .item .linea h3{font-size:1rem}
-.semana{display:flex;flex-wrap:wrap;gap:4px}
-.semana button{min-width:44px;min-height:44px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);font-size:.875rem}
+.semana{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.semana button{min-height:44px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);font-size:.875rem}
 .semana [aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
 
 .alarma{border-color:var(--neg);background:var(--neg-wash)}
