@@ -21,6 +21,9 @@ const Bienestar = (function () {
   }
   const entrena = (d, f) => dia(d, f).entreno ?? d.config.entreno.includes(fecha(f).getDay());
 
+  // Horarios de ese día: los generales y, si hay, los propios de ese tipo de día (config.porTipo).
+  const horarios = (d, f) => ({ ...d.config, ...((d.config.porTipo || {})[tipoDe(d, f)] || {}) });
+
   // Horas de pausa: cada `cada` minutos de trabajo, sin la hora del almuerzo.
   function horasPausa(c) {
     const r = [], fin = aMin(c.trabajo_hasta), alm = aMin(c.almuerzo);
@@ -31,14 +34,15 @@ const Bienestar = (function () {
     }
     return r;
   }
-  const pausas = (d, f) => (tipoDe(d, f) === "descanso" ? [] : horasPausa(d.config));
+  const pausas = (d, f) => (tipoDe(d, f) === "descanso" ? [] : horasPausa(horarios(d, f)));
 
   // Tareas que tocan ese día, con la hora según los horarios y el texto según el tipo de día.
   function tareas(d, f) {
-    const n = numeroDia(d, f), tipo = tipoDe(d, f);
+    const n = numeroDia(d, f), tipo = tipoDe(d, f), c = horarios(d, f);
     return d.plan.tareas
       .filter((t) => n >= (t.desde || 1) && n <= (t.hasta || largo(d)) && (!t.solo || t.solo.includes(tipo)) && (!t.entreno || entrena(d, f)))
-      .map((t) => ({ ...t, ...((t.porTipo || {})[tipo] || {}), cuando: t.evento || aHora(aMin(d.config[t.hora.ref]) + (t.hora.mas || 0)), estado: (dia(d, f).t || {})[t.id] || "pendiente" }));
+      .map((t) => ({ ...t, ...((t.porTipo || {})[tipo] || {}) }))
+      .map((t) => ({ ...t, cuando: t.evento || aHora(aMin(c[t.hora.ref]) + (t.hora.mas || 0)), estado: (dia(d, f).t || {})[t.id] || "pendiente" }));
   }
   // Para el cumplimiento no cuentan lo opcional, lo que no correspondía ni lo suspendido por molestias.
   const cuenta = (t) => !t.opcional && t.estado !== "nocorresponde" && t.estado !== "molestias";
@@ -85,26 +89,30 @@ const Bienestar = (function () {
   // ---------- calendario (.ics) ----------
   // Horas locales sin zona: el calendario las toma en la hora del dispositivo.
   function ics(d, hoy) {
-    const c = d.config, desde = hoy > c.inicio ? hoy : c.inicio, fin = fechaDe(d, largo(d)), ev = [];
+    const inicio = d.config.inicio, desde = hoy > inicio ? hoy : inicio, fin = fechaDe(d, largo(d)), ev = [];
     const SEM = ["SU", "MO", "TU", "WE", "TH", "FR", "SA"];
     const txt = (s) => String(s).replace(/[\\;,]/g, "\\$&").replace(/\n/g, "\\n");
     const sello = (f, h) => f.replace(/-/g, "") + "T" + h.replace(":", "") + "00";
-    const evento = (id, nombre, hora, dur, toca, diasSem) => {
-      let f = desde;
-      while (f <= fin && !(diasSem.includes(fecha(f).getDay()) && toca(f))) f = sumar(f, 1);
-      if (f > fin) return;
-      const saltear = [];
-      for (let x = f; x <= fin; x = sumar(x, 1)) if (diasSem.includes(fecha(x).getDay()) && !toca(x)) saltear.push(sello(x, hora));
-      ev.push("BEGIN:VEVENT", `UID:ritmo-bienestar-${id}`, `DTSTAMP:${sello(hoy, "00:00")}Z`, `DTSTART:${sello(f, hora)}`, `DURATION:PT${dur}M`,
+    // Junta las fechas de cada aviso a la misma hora: los días de oficina pueden tener otros horarios.
+    const avisos = new Map();
+    const sumarAviso = (id, nombre, hora, dur, f) => {
+      const k = `${id}-${hora.replace(":", "")}`;
+      if (!avisos.has(k)) avisos.set(k, { nombre, hora, dur, fechas: [] });
+      avisos.get(k).fechas.push(f);
+    };
+    for (let f = desde; f <= fin; f = sumar(f, 1)) {
+      pausas(d, f).forEach((h) => sumarAviso("pausa", "Pausa activa", h, 5, f));
+      tareas(d, f).filter((t) => t.aviso && !t.evento).forEach((t) => sumarAviso(t.id, t.aviso, t.cuando, 10, f));
+      if (d.plan.avisoTurnos && fecha(f).getDay() === 1) sumarAviso("turnos", d.plan.avisoTurnos, "10:30", 10, f);
+    }
+    avisos.forEach(({ nombre, hora, dur, fechas }, id) => {
+      const diasSem = [...new Set(fechas.map((f) => fecha(f).getDay()))].sort(), saltear = [];
+      for (let x = fechas[0]; x <= fin; x = sumar(x, 1)) if (diasSem.includes(fecha(x).getDay()) && !fechas.includes(x)) saltear.push(sello(x, hora));
+      ev.push("BEGIN:VEVENT", `UID:ritmo-bienestar-${id}`, `DTSTAMP:${sello(hoy, "00:00")}Z`, `DTSTART:${sello(fechas[0], hora)}`, `DURATION:PT${dur}M`,
         `RRULE:FREQ=WEEKLY;BYDAY=${diasSem.map((s) => SEM[s]).join(",")};UNTIL=${sello(fin, "23:59")}`,
         ...saltear.map((s) => `EXDATE:${s}`), `SUMMARY:${txt(nombre)}`, "TRANSP:TRANSPARENT",
         "BEGIN:VALARM", "ACTION:DISPLAY", "TRIGGER:PT0M", `DESCRIPTION:${txt(nombre)}`, "END:VALARM", "END:VEVENT");
-    };
-    const laborales = [...new Set([...c.oficina, ...c.home])].sort();
-    if (laborales.length) horasPausa(c).forEach((h, i) => evento(`pausa-${i + 1}`, "Pausa activa", h, 5, (f) => tipoDe(d, f) !== "descanso", laborales));
-    d.plan.tareas.filter((t) => t.aviso && t.hora).forEach((t) =>
-      evento(t.id, t.aviso, aHora(aMin(c[t.hora.ref]) + (t.hora.mas || 0)), 10, (f) => tareas(d, f).some((x) => x.id === t.id), [0, 1, 2, 3, 4, 5, 6]));
-    if (d.plan.avisoTurnos) evento("turnos", d.plan.avisoTurnos, "10:30", 10, () => true, [1]);
+    });
     return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Ritmo//Bienestar//ES", "CALSCALE:GREGORIAN", ...ev, "END:VCALENDAR", ""].join("\r\n");
   }
 
