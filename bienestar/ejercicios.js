@@ -23,6 +23,15 @@ const EJERCICIOS = [
     "Talones sentada, 10 a 15 repeticiones: pies al ancho de caderas y rodillas a 90°. Subí los talones sin despegar las puntas y bajá lento.",
     "Puntas sentada, 10 a 15 repeticiones: con los talones apoyados, levantá los dedos y la parte de adelante del pie, y bajá lento.",
   ], cuidado: "Si estás cansada, hacé menos. No lo hagas si una pierna se hinchó de golpe o está caliente, roja o dolorida: eso necesita atención médica urgente." },
+  { id: "pies-viaje", nombre: "Pies y tobillos en el viaje", dura: "Unos 4 minutos, sentada", min: 4, pasos: [
+    "Acomodate con la espalda apoyada, las piernas sin cruzar y los dos pies en el piso. Dejá los tobillos libres, sin el bolso encima.",
+    "Talones, 15 veces: con las puntas apoyadas, subí los dos talones todo lo que te resulte cómodo, sostené un segundo y bajá lento. Tenés que sentir que trabaja la pantorrilla.",
+    "Puntas, 15 veces: con los talones apoyados, levantá los dedos y la parte de adelante del pie hacia la canilla, sostené un segundo y bajá lento.",
+    "Ida y vuelta, 20 veces: despegá apenas un pie del piso, llevá la punta hacia vos y después hacia adelante, como si pisaras y soltaras un pedal. Después, el otro pie.",
+    "Círculos, 5 para cada lado con cada pie: dibujá el círculo con la punta, moviendo solo el tobillo.",
+    "Dedos, 10 veces: dentro del zapato, encogé los dedos y después estiralos.",
+    "Respirá normal todo el tiempo. Si el viaje es largo, repetí la ronda a los 45 o 60 minutos.",
+  ], cuidado: "Siempre sentada, nunca de pie con el vehículo en movimiento. Tiene que sentirse suave: si duele o se acalambra, pará. No lo hagas si una pierna se hinchó de golpe o está caliente, roja o dolorida: eso necesita atención médica urgente." },
   { id: "elevacion", nombre: "Elevación de piernas", dura: "15 a 20 minutos", min: 15, pasos: [
     "Acostate boca arriba o recostate cómoda.",
     "Apoyá las pantorrillas sobre almohadones. Si te resulta cómodo, que queden un poco más altas que el corazón.",
