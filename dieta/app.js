@@ -15,7 +15,7 @@
   const FOTOS = [
     ["frutillas", /licuado de (\d+ )?frutillas(?!,)/i],
     ["lomo", /\blomo\b/i],
-    ["pollo", /pollo/i],
+    ["pollo", /\bpollo/i],
     ["pescado", /at[uú]n|caballa/i],
     ["desayuno", /(infusi[oó]n|caf[eé]).*revuelto/i],
   ];
@@ -91,6 +91,7 @@
       const remoto = await RutinaDB.leer("dieta");
       if (remoto && remoto.semanas) {
         const faltaSubir = sumarSuper(remoto, store);
+        remoto.semana = store.semana; // la base guarda la última elegida: no cambia la que está a la vista
         store = remoto;
         localStorage.setItem(KEY, JSON.stringify(store));
         render();
@@ -188,6 +189,21 @@
     $("#titulo").textContent = tab === "super" ? "Lista del súper" : tab === "resumen" ? "Resumen" : "Dieta";
     $("#volver").hidden = enDias;
     $("#tabs").hidden = !enDias;
+    renderAyudas();
+  }
+
+  // Básicos y reemplazos: cada semana puede traer los suyos; si no, van los low FODMAP de data.js.
+  function renderAyudas() {
+    const b = semana().basicos || { titulo: "Básicos: caldo, aceite de ajo y barbacoa", lista: BASICOS };
+    const r = semana().reemplazos || { titulo: "Reemplazos low FODMAP", lista: REEMPLAZOS };
+    $("#basicos-titulo").textContent = b.titulo;
+    $("#basicos").innerHTML = b.lista
+      .map((x) => `<div class="basico"><h4>${esc(x.titulo)}</h4><p>${esc(x.texto)}</p></div>`)
+      .join("");
+    $("#swaps-titulo").textContent = r.titulo;
+    $("#swaps").innerHTML = r.lista
+      .map(([antes, ahora]) => `<li>${esc(antes)}<span>${esc(ahora)}</span></li>`)
+      .join("");
   }
 
   function renderTabs() {
@@ -608,18 +624,8 @@ ${entrena(p, d.id) ? `
     toast("Semana en blanco");
   });
 
-  // básicos
-  $("#basicos").innerHTML = BASICOS
-    .map((b) => `<div class="basico"><h4>${esc(b.titulo)}</h4><p>${esc(b.texto)}</p></div>`)
-    .join("");
-
-  // reemplazos
-  $("#swaps").innerHTML = REEMPLAZOS
-    .map(([a, b]) => `<li>${esc(a)}<span>${esc(b)}</span></li>`)
-    .join("");
-
-  // inicio: siempre abre la semana más nueva, en el día de hoy
-  store.semana = SEMANAS[0].id;
+  // inicio: siempre abre la semana que corre, en el día de hoy
+  store.semana = semanaVigente().id;
   $("#volver").innerHTML = Ritmo.icono("volver");
   tab = location.hash === "#super" ? "super" : diaInicial(); // Inicio enlaza directo a la lista
   render();

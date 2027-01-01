@@ -146,6 +146,14 @@ const SEMANAS = [
   },
 ];
 
+// La semana que corre hoy: la más nueva que ya empezó. `desde` (AAAA-MM-DD, el lunes) permite cargar
+// una semana antes de que empiece sin que tape a la actual. Sin `desde`, cuenta como empezada.
+function semanaVigente() {
+  const d = new Date();
+  const hoy = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  return SEMANAS.find((w) => !w.desde || w.desde <= hoy) || SEMANAS[0];
+}
+
 const REEMPLAZOS = [
   ["Manzana, durazno, cerezas", "Naranja, mandarina, 2 kiwis, 10 frutillas, uvas o arándanos"],
   ["Banana madura", "Banana firme, apenas amarilla"],
