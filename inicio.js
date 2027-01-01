@@ -28,7 +28,7 @@
 
   // ---------- Dieta ----------
   function comidas() {
-    const w = SEMANAS[0]; // la más nueva, igual que al abrir Dieta
+    const w = semanaVigente(); // igual que al abrir Dieta
     const personas = w.personas || [0, 1];
     const guardada = (datos.dieta || {}).persona;
     const p = personas.includes(guardada) ? guardada : personas[0];
