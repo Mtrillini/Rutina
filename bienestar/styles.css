@@ -53,6 +53,9 @@ select,.campo input,.campo textarea{min-height:44px;padding:8px 10px;background:
 .alarma h2,.alarma h3{color:var(--neg)}
 .alarma ul{margin:8px 0 0 18px;font-size:.9375rem}
 
+.pasos{margin-top:4px}
+.pasos summary{min-height:44px;color:var(--accent);font-size:.9375rem;font-weight:600}
+.pasos[open]{padding-bottom:8px}
 .guia ol{margin:4px 0 0 20px;display:grid;gap:8px;font-size:.9375rem}
 .guia .dura{color:var(--muted);font-size:.875rem;font-weight:400;display:block}
 .guia .cuidado{margin-top:12px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--warn-wash);color:var(--warn);font-size:.9375rem}

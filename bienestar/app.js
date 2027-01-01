@@ -94,6 +94,14 @@
     ? `<section class="card alarma" role="alert"><h2>Anotaste una señal de alarma</h2><p>Dejá la rutina de hoy y buscá atención médica ahora. No esperes a la revisión semanal.</p>${alarmas()}
        <button type="button" class="btn" data-alarma="no" style="margin-top:12px">Ya lo resolví o fue un error</button></section>` : "");
 
+  // Paso a paso de un ejercicio: se usa igual en Hoy y en Guía.
+  const guiaDe = (id) => [...EJERCICIOS, ...d.plan.guias].find((g) => g.id === id);
+  const pasos = (g) => `<ol>${g.pasos.map((p) => `<li>${esc(p)}</li>`).join("")}</ol>${g.cuidado ? `<p class="cuidado">${esc(g.cuidado)}</p>` : ""}
+      ${g.min ? `<button type="button" class="btn line" data-min="${g.min}" data-de="${g.id}">${textoTimer(g)}</button>` : ""}`;
+  // guia de una tarea: un id o una lista de ids
+  const comoSeHace = (guia, donde) => [].concat(guia || []).map(guiaDe).filter(Boolean).map((g, i, todas) =>
+    `<details class="guia pasos" data-d="${donde}-${g.id}"><summary>${todas.length > 1 ? `Cómo se hace: ${esc(g.nombre).toLowerCase()}` : "Cómo se hace"}</summary>${pasos(g)}</details>`).join("");
+
   // ---------- Hoy ----------
   function verHoy() {
     const n = B.numeroDia(d, f), tipo = B.tipoDe(d, f), x = B.dia(d, f), a = B.avance(d, f);
@@ -109,14 +117,13 @@
       ${ps.length ? `<section class="card"><div class="linea"><h2>Pausas activas</h2><span class="num">${hechas.length} de ${ps.length}</span></div>
         <p class="sub">${tipo === "oficina" ? "Versión breve: caminá 2 o 3 minutos cuando puedas, o hacela sentada." : "De 3 a 5 minutos. Tocá la hora cuando la hagas."}</p>
         <div class="horas">${[...new Set([...ps, ...hechas])].sort().map((h) => `<button type="button" data-pausa="${h}" aria-pressed="${hechas.includes(h)}">${h}</button>`).join("")}</div>
-        <button type="button" class="link" data-guia="${tipo === "oficina" ? "pausa-sentada" : "pausa-pie"}">Cómo se hace</button></section>` : ""}
+        ${comoSeHace(["pausa-pie", "pausa-sentada"], "p")}</section>` : ""}
       <section class="card"><h2>Tareas del día</h2>${B.tareas(d, f).map((t) => `
         <div class="tarea${t.estado === "hecho" ? " lista" : ""}">
           <input type="checkbox" class="chk" data-hecho="${t.id}" aria-label="${esc(t.nombre)}, hecho" ${t.estado === "hecho" ? "checked" : ""}>
           <div><span class="cuando">${esc(t.cuando)}${t.opcional ? " · opcional" : ""}</span><h3>${esc(t.nombre)}</h3>${t.detalle ? `<p>${esc(t.detalle)}</p>` : ""}
           <div class="pie">${elegir(`t.${t.id}`, t.estado, Object.entries(B.ESTADOS), `Estado de ${t.nombre}`)}
-          ${t.guia ? `<button type="button" class="link" data-guia="${t.guia}">Cómo se hace</button>` : ""}
-          ${t.registro ? `<button type="button" class="link" data-vista="registro">Ir al registro</button>` : ""}</div></div></div>`).join("")}</section>
+          ${t.registro ? `<button type="button" class="link" data-vista="registro">Ir al registro</button>` : ""}</div>${comoSeHace(t.guia, `t-${t.id}`)}</div></div>`).join("")}</section>
       <details class="card plegable" data-d="horarios"><summary>Mis horarios y recordatorios</summary>${verHorarios()}</details>`;
   }
   const SEMANA = [[1, "Lu"], [2, "Ma"], [3, "Mi"], [4, "Ju"], [5, "Vi"], [6, "Sá"], [0, "Do"]];
@@ -155,8 +162,7 @@
   // ---------- Guía ----------
   function verGuia() {
     return [...EJERCICIOS, ...d.plan.guias].map((g) => `<details class="card plegable guia" id="g-${g.id}" data-d="g-${g.id}"><summary><span><h3>${esc(g.nombre)}</h3>${g.dura ? `<span class="dura">${esc(g.dura)}</span>` : ""}</span></summary>
-      <ol>${g.pasos.map((p) => `<li>${esc(p)}</li>`).join("")}</ol>${g.cuidado ? `<p class="cuidado">${esc(g.cuidado)}</p>` : ""}
-      ${g.min ? `<button type="button" class="btn line" data-min="${g.min}" data-de="${g.id}">${textoTimer(g)}</button>` : ""}</details>`).join("");
+      ${pasos(g)}</details>`).join("");
   }
   let timer = null; // { id, fin, int }
   function textoTimer(g) {
@@ -165,17 +171,17 @@
     return s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")} · Cortar` : "Listo";
   }
   function tocarTimer(b) {
-    const id = b.dataset.de, g = [...EJERCICIOS, ...d.plan.guias].find((x) => x.id === id);
+    const id = b.dataset.de, g = guiaDe(id);
+    const escribir = (de, texto) => document.querySelectorAll(`[data-de="${de}"]`).forEach((o) => { o.textContent = texto; }); // puede estar en más de una tarea
     const corria = timer && timer.id === id;
-    if (timer) { const ant = timer; clearInterval(ant.int); timer = null; const o = document.querySelector(`[data-de="${ant.id}"]`); if (o) o.textContent = `Empezar ${o.dataset.min} minutos`; }
+    if (timer) { const ant = timer; clearInterval(ant.int); timer = null; escribir(ant.id, textoTimer(guiaDe(ant.id))); }
     if (corria) return;
     timer = { id, fin: Date.now() + g.min * 60000 };
     timer.int = setInterval(() => {
-      const o = document.querySelector(`[data-de="${id}"]`);
-      if (o) o.textContent = textoTimer(g);
+      escribir(id, textoTimer(g));
       if (Date.now() >= timer.fin) { clearInterval(timer.int); if (navigator.vibrate) navigator.vibrate([120, 60, 120]); }
     }, 250);
-    b.textContent = textoTimer(g);
+    escribir(id, textoTimer(g));
   }
 
   // ---------- Evolución ----------
@@ -246,7 +252,6 @@
     if (!b || !d) return;
     const s = b.dataset;
     if (s.vista) return ir(s.vista);
-    if (s.guia) { ir("guia"); const g = $("g-" + s.guia); if (g) { g.open = true; g.scrollIntoView({ block: "start" }); } return; }
     if (s.ir) { f = B.sumar(f, Number(s.ir)); return pintar(); }
     if (s.tipo) return cambiar(["dias", f, "tipo"], s.tipo);
     if (s.pausa) { const p = B.dia(d, f).pausas || []; return cambiar(["dias", f, "pausas"], p.includes(s.pausa) ? p.filter((h) => h !== s.pausa) : [...p, s.pausa]); }
