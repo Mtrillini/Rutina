@@ -24,12 +24,12 @@
 .modulo .flecha{flex:none;margin:0 4px 0 0}
 @media (max-width:360px){.modulo{gap:12px}.modulo img{width:88px;height:96px}.modulo .flecha{display:none}}
 
-/* compu: tres columnas, con la foto arriba */
+/* compu: cuatro columnas, con la foto arriba */
 @media (min-width:1000px){
-  #modulos{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  #modulos{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
   .modulo{flex-direction:column;align-items:stretch;gap:0;padding:0;overflow:hidden}
   .modulo img{width:100%;height:auto;aspect-ratio:3/2;border-radius:0}
-  .modulo .txt{padding:20px 24px 24px}
+  .modulo .txt{padding:16px 20px 24px}
   .modulo h2{font-size:1.25rem;margin-bottom:12px}
   .modulo .flecha{position:absolute;right:20px;bottom:28px}
 }

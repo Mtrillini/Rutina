@@ -1,6 +1,6 @@
 /* Ritmo: sistema de diseño común a todas las pantallas.
    Acá viven los colores, las letras, los espacios y los componentes compartidos.
-   Cada módulo cambia solo su color: ritmo.js pone m-inicio, m-rutina, m-dieta o m-finanzas en <html>,
+   Cada módulo cambia solo su color: ritmo.js pone m-inicio, m-rutina, m-dieta, m-finanzas o m-bienestar en <html>,
    y cualquier elemento puede tomar el color de otro módulo con esa misma clase. */
 :root{
   --bg:#F8F5F0; --surface:#FFFFFF; --surface-2:#F5F2EC; --line:#E8E4DD; --line-strong:#B3ADA3;
@@ -34,10 +34,12 @@ html.dark{
 .m-rutina{--accent:#C34932;--on-accent:#FFFFFF;--accent-wash:#F5E4DC;--accent-ink:#743021;--panel:#B5412B}
 .m-dieta{--accent:#49672C;--on-accent:#FFFFFF;--accent-wash:#E7EBDD;--accent-ink:#283B20;--panel:#49672C}
 .m-finanzas{--accent:#3C4C90;--on-accent:#FFFFFF;--accent-wash:#E7EAF4;--accent-ink:#252A42;--panel:#3C4C90;--accent-2:#8089C2}
+.m-bienestar{--accent:#1F6868;--on-accent:#FFFFFF;--accent-wash:#DFEDEB;--accent-ink:#163F40;--panel:#1F6868}
 html.dark.m-inicio,html.dark .m-inicio{--accent:#F5F3EE;--on-accent:#191B1E;--accent-wash:#34383D;--accent-ink:#F5F3EE;--panel:#34383D}
 html.dark.m-rutina,html.dark .m-rutina{--accent:#FF947D;--on-accent:#191B1E;--accent-wash:#482923;--accent-ink:#FFB3A2;--panel:#73362A}
 html.dark.m-dieta,html.dark .m-dieta{--accent:#B6D48E;--on-accent:#191B1E;--accent-wash:#2B3826;--accent-ink:#D1E7B6;--panel:#3D5429}
 html.dark.m-finanzas,html.dark .m-finanzas{--accent:#A9B8FF;--on-accent:#191B1E;--accent-wash:#283253;--accent-ink:#CBD3FF;--panel:#303D78;--accent-2:#6474C4}
+html.dark.m-bienestar,html.dark .m-bienestar{--accent:#85D1CB;--on-accent:#191B1E;--accent-wash:#1F3B3C;--accent-ink:#B2E5E0;--panel:#235051}
 
 /* ---------- base ---------- */
 *{box-sizing:border-box;margin:0;padding:0}
@@ -109,7 +111,7 @@ details[open] > summary::after{transform:rotate(90deg)}
 /* ---------- navegación ---------- */
 .r-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;
   background:var(--surface);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
-.r-nav a{width:25%;max-width:128px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+.r-nav a{width:20%;max-width:128px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
   text-decoration:none;color:var(--muted);font-size:.75rem;line-height:1;font-weight:500;border-radius:var(--radius-sm)}
 .r-nav span{display:block}
 .r-nav .ico{width:24px;height:24px}

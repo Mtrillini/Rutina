@@ -2,7 +2,7 @@
 -- Ya está aplicada en el proyecto Supabase "rutina"; queda acá como referencia.
 create table if not exists public.datos (
   user_id     uuid not null default auth.uid() references auth.users (id) on delete cascade,
-  solapa      text not null check (solapa in ('finanzas', 'rutina', 'dieta')),
+  solapa      text not null check (solapa in ('finanzas', 'rutina', 'dieta', 'bienestar')),
   contenido   jsonb not null default '{}'::jsonb,
   actualizado timestamptz not null default now(),
   primary key (user_id, solapa)
