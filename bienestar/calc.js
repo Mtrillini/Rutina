@@ -36,11 +36,12 @@ const Bienestar = (function () {
   }
   const pausas = (d, f) => (tipoDe(d, f) === "descanso" ? [] : horasPausa(horarios(d, f)));
 
+  // dias: días de la semana en que toca (0 = domingo); sin dias, todos.
   // Tareas que tocan ese día, con la hora según los horarios y el texto según el tipo de día.
   function tareas(d, f) {
     const n = numeroDia(d, f), tipo = tipoDe(d, f), c = horarios(d, f);
     return d.plan.tareas
-      .filter((t) => n >= (t.desde || 1) && n <= (t.hasta || largo(d)) && (!t.solo || t.solo.includes(tipo)) && (!t.entreno || entrena(d, f)))
+      .filter((t) => n >= (t.desde || 1) && n <= (t.hasta || largo(d)) && (!t.solo || t.solo.includes(tipo)) && (!t.entreno || entrena(d, f)) && (!t.dias || t.dias.includes(fecha(f).getDay())))
       .map((t) => ({ ...t, ...((t.porTipo || {})[tipo] || {}) }))
       .map((t) => ({ ...t, cuando: t.evento || aHora(aMin(c[t.hora.ref]) + (t.hora.mas || 0)), estado: (dia(d, f).t || {})[t.id] || "pendiente" }));
   }

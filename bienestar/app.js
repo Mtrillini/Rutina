@@ -166,7 +166,7 @@
   }
   let timer = null; // { id, fin, int }
   function textoTimer(g) {
-    if (!timer || timer.id !== g.id) return `Empezar ${g.min} minutos`;
+    if (!timer || timer.id !== g.id) return `Empezar ${g.min} ${g.min === 1 ? "minuto" : "minutos"}${g.que ? ` de ${g.que}` : ""}`;
     const s = Math.max(0, Math.ceil((timer.fin - Date.now()) / 1000));
     return s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")} · Cortar` : "Listo";
   }
