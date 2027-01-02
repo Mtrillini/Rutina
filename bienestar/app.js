@@ -83,10 +83,9 @@
     return `<label class="campo ancho">${rot}<textarea rows="2" data-k="${k}">${esc(valor)}</textarea></label>`;
   }
   function cabecera() {
-    const n = B.numeroDia(d, f), ult = B.fechaDe(d, B.largo(d));
-    const tope = hoy() < ult ? hoy() : ult;
+    const n = B.numeroDia(d, f), tope = ultimoDia();
     return `<div class="dia"><button type="button" class="r-round ant" data-ir="-1" aria-label="Día anterior"${f <= d.config.inicio ? " disabled" : ""}>${Ritmo.icono("volver")}</button>
-      <div><strong>Día ${n} de ${B.largo(d)}</strong><span>${B.fecha(f).toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" })}</span></div>
+      <div><strong>${f > hoy() ? "Mañana · " : ""}Día ${n} de ${B.largo(d)}</strong><span>${B.fecha(f).toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" })}</span></div>
       <button type="button" class="r-round sig" data-ir="1" aria-label="Día siguiente"${f >= tope ? " disabled" : ""}>${Ritmo.icono("volver")}</button></div>`;
   }
   const alarmas = () => `<ul>${d.plan.alarmas.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>`;
@@ -106,7 +105,7 @@
   function verHoy() {
     const n = B.numeroDia(d, f), tipo = B.tipoDe(d, f), x = B.dia(d, f), a = B.avance(d, f);
     const fase = d.plan.fases.find((q) => n >= q.desde && n <= q.hasta);
-    const ps = B.pausas(d, f), hechas = x.pausas || [];
+    const ps = B.pausas(d, f), hechas = x.pausas || [], falta = f > hoy() ? " disabled" : ""; // lo de mañana se mira, no se marca
     return cabecera() + avisoAlarma() + `
       <section class="card"><div class="seg" role="group" aria-label="Tipo de día">${Object.entries(B.TIPOS).map(([k, t]) =>
         `<button type="button" data-tipo="${k}" aria-pressed="${k === tipo}">${t}</button>`).join("")}</div>
@@ -116,13 +115,13 @@
       ${fase ? `<section class="card fase"><h3>${esc(fase.nombre)}</h3><p>${esc(fase.texto)}</p></section>` : ""}
       ${ps.length ? `<section class="card"><div class="linea"><h2>Pausas activas</h2><span class="num">${hechas.length} de ${ps.length}</span></div>
         <p class="sub">${tipo === "oficina" ? "Versión breve: caminá 2 o 3 minutos cuando puedas, o hacela sentada." : "De 3 a 5 minutos. Tocá la hora cuando la hagas."}</p>
-        <div class="horas">${[...new Set([...ps, ...hechas])].sort().map((h) => `<button type="button" data-pausa="${h}" aria-pressed="${hechas.includes(h)}">${h}</button>`).join("")}</div>
+        <div class="horas">${[...new Set([...ps, ...hechas])].sort().map((h) => `<button type="button" data-pausa="${h}" aria-pressed="${hechas.includes(h)}"${falta}>${h}</button>`).join("")}</div>
         ${comoSeHace(["pausa-pie", "pausa-sentada"], "p")}</section>` : ""}
       <section class="card"><h2>Tareas del día</h2>${B.tareas(d, f).map((t) => `
         <div class="tarea${t.estado === "hecho" ? " lista" : ""}">
-          <input type="checkbox" class="chk" data-hecho="${t.id}" aria-label="${esc(t.nombre)}, hecho" ${t.estado === "hecho" ? "checked" : ""}>
+          <input type="checkbox" class="chk" data-hecho="${t.id}" aria-label="${esc(t.nombre)}, hecho" ${t.estado === "hecho" ? "checked" : ""}${falta}>
           <div><span class="cuando">${esc(t.cuando)}${t.opcional ? " · opcional" : ""}</span><h3>${esc(t.nombre)}</h3>${t.detalle ? `<p>${esc(t.detalle)}</p>` : ""}
-          <div class="pie">${elegir(`t.${t.id}`, t.estado, Object.entries(B.ESTADOS), `Estado de ${t.nombre}`)}
+          <div class="pie">${falta ? "" : elegir(`t.${t.id}`, t.estado, Object.entries(B.ESTADOS), `Estado de ${t.nombre}`)}
           ${t.registro ? `<button type="button" class="link" data-vista="registro">Ir al registro</button>` : ""}</div>${comoSeHace(t.guia, `t-${t.id}`)}</div></div>`).join("")}</section>
       <details class="card plegable" data-d="horarios"><summary>Mis horarios y recordatorios</summary>${verHorarios()}</details>`;
   }
@@ -227,9 +226,15 @@
 
   // ---------- pantalla ----------
   const VISTAS = { hoy: ["Hoy", verHoy], registro: ["Registro", verRegistro], guia: ["Guía", verGuia], evolucion: ["Evolución", verEvolucion], turnos: ["Turnos", verTurnos] };
+  // En Hoy se puede mirar también el día siguiente; en el resto, hasta hoy.
+  function ultimoDia() {
+    const ult = B.fechaDe(d, B.largo(d)), x = vista === "hoy" ? B.sumar(hoy(), 1) : hoy();
+    return x < ult ? x : ult;
+  }
   function acomodarDia() {
-    const ult = B.fechaDe(d, B.largo(d)), tope = hoy() < ult ? hoy() : ult;
-    if (!f || f > tope) f = tope;
+    const tope = ultimoDia();
+    if (!f) f = hoy();
+    if (f > tope) f = tope;
     if (f < d.config.inicio) f = d.config.inicio;
   }
   function pintar() {
@@ -299,5 +304,10 @@
   window.addEventListener("online", subir);
   // al volver a la app otro día, pasa sola a la fecha nueva
   let visto = hoy();
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && visto !== hoy()) { visto = hoy(); f = null; sincronizar(); } });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) return;
+    if (visto !== hoy()) { visto = hoy(); f = null; }
+    else if (guardando || /^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName)) return; // no corta lo que está escribiendo
+    sincronizar(); // trae lo que haya cambiado mientras la app estaba abierta de fondo
+  });
 })();

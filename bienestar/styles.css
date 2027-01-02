@@ -22,6 +22,7 @@
 
 .horas{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .horas button{min-height:44px;min-width:72px;padding:0 12px;border:1px solid var(--line-strong);border-radius:var(--radius-sm);font-weight:500;font-variant-numeric:tabular-nums}
+button:disabled,.chk:disabled{opacity:.45;cursor:default}
 .horas [aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
 
 .tarea{display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 8px;padding:12px 0;border-top:1px solid var(--line);margin-left:-9px}
